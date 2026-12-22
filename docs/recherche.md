@@ -79,8 +79,8 @@ Stand: 22.12.2026. Grundlage für den Trainingsplan dieser App. Zielgruppe: erfa
 
 ## 6. Was daraus für den Plan folgt
 
-1. Rücken 17, Schultern 22,5 (davon 10 Sätze Seitheben) und Bauch 12 anteilige Sätze pro Woche. Mehr Umfang über Zusatzsätze oder einen fünften Tag.
+1. Rücken 19, Schultern 22,5 (davon 10 Sätze Seitheben) und Bauch 13 anteilige Sätze pro Woche. Mehr Umfang über Zusatzsätze oder einen fünften Tag.
 2. Sprünge immer zuerst und ausgeruht, zweimal pro Woche, 24 bis 40 je Einheit.
-3. Schwere Kniebeuge einmal, einbeinige Kniebeuge einmal pro Woche. Kein klassisches Kreuzheben.
-4. Fortschritt beim Springen ohne Zentimeter: Liste "Am Korb", geschaffte Sprungeinheiten, Kraft in der Kniebeuge.
+3. Eine schwere Beinübung (Kniebeuge empfohlen) und eine einbeinige pro Woche. Klassisches Kreuzheben ohne Empfehlung.
+4. Fortschritt beim Springen ohne Zentimeter: Liste "Am Korb", geschaffte Sprungeinheiten, Kraft in der Beinübung von Tag A.
 5. Basketball zählt als Sprungbelastung [P].

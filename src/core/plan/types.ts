@@ -32,9 +32,8 @@ export interface SlotDef {
   cat: CategoryId;
   range: RepRange;
   sets: number;
+  /** Sortiert die Uebungsauswahl (passende zuerst). Die Uebung selbst gibt der Plan nie vor. */
   focus?: Focus;
-  /** Vorschlag, solange nichts anderes gewaehlt ist. */
-  exercise: string;
 }
 
 export interface Limits {
@@ -42,6 +41,8 @@ export interface Limits {
   maxSetsPerSlot: number;
   /** Dauer jeder normalen Einheit in Minuten [min, max]. */
   sessionMinutes: [number, number];
+  /** Kraftuebungen jeder normalen Einheit [min, max]. */
+  exercisesPerSession: [number, number];
   /** Prio-3-Muskeln: Mindesthaeufigkeit und anteilige Mindestsaetze pro Woche. */
   minFrequencyPrio3: number;
   minWeeklySetsPrio3: number;
@@ -105,8 +106,6 @@ export interface PlanRow {
   repRange: RepRange;
   sets: number;
   focus?: Focus;
-  /** Vorgeschlagene Uebung. */
-  exercise: string;
 }
 
 export interface PlanDay {

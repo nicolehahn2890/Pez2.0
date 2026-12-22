@@ -3,7 +3,7 @@
 Trainings-App (installierbare Web-App, iPhone zuerst): V-Form (Schultern, Rücken, Bauch) und Sprungkraft für Basketball, mit Steigerung in 12-Wochen-Zyklen. Nur deutsch, nur hell, alle Daten bleiben auf dem Gerät.
 
 - Live: https://nicolehahn2890.github.io/Pez2.0/ (GitHub Pages, baut bei jedem Push auf `main`, siehe `.github/workflows/ci.yml`)
-- Trainingsplan mit Begründung: `docs/plan.md`, Belege: `docs/recherche.md`, freigegebener Entwurf: `docs/entwurf.png`
+- Trainingsplan mit Begründung: `docs/plan.md`, Belege: `docs/recherche.md`, erster Entwurf (noch mit festen Übungen): `docs/entwurf.png`
 
 ## Befehle
 
@@ -31,8 +31,10 @@ npm run lighthouse # Barrierefreiheit und Best Practices mindestens 0,95
 - **Einträge hängen an Zeilen-IDs** (`cycle:week:slotId`, z. B. `1:3:legs_4-6_a`). Zeilen-IDs, Übungs-IDs, Sprung-IDs und Korb-IDs nie umbenennen, sonst verschwinden gespeicherte Werte.
 - Ändert sich die Form gespeicherter Daten: `SCHEMA_VERSION` erhöhen, Migration mit Test schreiben, Backup-Prüfung anpassen.
 - **Verglichen wird ab Woche 2** mit derselben Übung im selben Wiederholungsbereich. Gewicht geht vor Wiederholungen. Eine Spanne wie `40-45` zählt mit dem Mittelwert. Bei assistierten Übungen ist weniger Hilfe besser.
-- **Sprungteil** steht immer zuerst (Tag A und C). Basketball gestern oder heute halbiert ihn, ab zwei Spielen in 7 Tagen entfällt der zweite der Woche. Sobald der erste Satz abgehakt ist, bleibt der Umfang, wie er ist.
-- Keine Sprunghöhe in Zentimetern abfragen. Fortschritt zeigen „Am Korb“ und die Kniebeuge.
-- Keine Hip Thrusts, Kickbacks, Abduktion oder Ähnliches (`validateLibrary` lehnt sie ab). Klassisches Kreuzheben steht in der Auswahl, wird aber nicht vorgeschlagen.
+- **Der Plan gibt keine Übungen vor, nur Muskelgruppen** (Wunsch, wie Peach). Eine Zeile ohne eigene Wahl bleibt leer („Übung wählen“); die Wahl gilt für die nächsten Wochen und den nächsten Zyklus. `focus` in `data/plan.json` sortiert nur die Auswahl. Empfehlungen sind Sterne, nie eine Vorbelegung.
+- **7 Kraftübungen an jedem Tag** (`exercisesPerSession`). Der Sprungteil kommt dazu und zählt nirgends als Kraftübung mit.
+- **Sprungteil** steht immer zuerst (Tag A und C). Basketball gestern oder heute halbiert ihn, ab zwei Spielen in 7 Tagen entfällt der zweite der Woche. Sobald der erste Satz abgehakt oder ein Kraftwert eingetragen ist, bleibt der Umfang, wie er ist; eine Übung nur auszuwählen, legt ihn nicht fest.
+- Keine Sprunghöhe in Zentimetern abfragen. Fortschritt zeigen „Am Korb“ und die Beinübung von Tag A.
+- Keine Hip Thrusts, Kickbacks, Abduktion oder Ähnliches (`validateLibrary` lehnt sie ab). Klassisches Kreuzheben steht in der Auswahl, hat aber keinen Stern.
 - Das Repository ist öffentlich: keine Namen, Körperdaten oder Trainingswerte von Personen einchecken.
 - Schriftgröße in Eingabefeldern mindestens 16 px, sonst zoomt iOS.

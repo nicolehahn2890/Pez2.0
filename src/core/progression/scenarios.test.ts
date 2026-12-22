@@ -82,12 +82,16 @@ describe('Vorschlaege und Uebungswechsel', () => {
   const state = (data: Entry[], week: number) => rowState(context(data), row, at(3, week));
   const swapped = (week: number, once: boolean): Entry => ({ ...applyExercise(createEntry(row, { cycle: 3, week, day: 0 }, BS, 0), HS, once, BS), weight: '90', reps: [6] });
 
-  it('ohne Eintrag steht der Vorschlag des Plans da', () => {
-    expect(state([], 1)).toMatchObject({ exerciseId: BS, inheritedExerciseId: undefined, started: false });
+  it('der Plan gibt keine Uebung vor: ohne eigene Wahl bleibt jede Zeile leer', () => {
+    expect(state([], 1)).toMatchObject({ exerciseId: '', inheritedExerciseId: undefined, previous: null, totalSets: 4, started: false, done: false, increaseDue: false });
+    for (const days of [3, 4, 5] as const) for (const d of plans[days].dayPlans) for (const r of d.rows) expect(rowState(context([]), r, at(1, 1)).exerciseId, r.slotId).toBe('');
   });
 
-  it('jeder Vorschlag passt zu seiner Zeile', () => {
-    for (const days of [3, 4, 5] as const) for (const d of plans[days].dayPlans) for (const r of d.rows) expect(categoryOf(r.exercise), r.slotId).toBe(r.category);
+  it('eine Wahl ohne Werte gilt in den naechsten Wochen und im naechsten Zyklus, eine entfernte nicht', () => {
+    const chosen = [entry(3, 1, SQUAT, BS, '', [])];
+    expect(state(chosen, 2)).toMatchObject({ exerciseId: BS, inheritedExerciseId: BS });
+    expect(carryOver(chosen, 4, plans[4], categoryOf)[SQUAT]).toBe(BS);
+    expect(state([...chosen, entry(3, 2, SQUAT, '', '', [])], 3).exerciseId).toBe('');
   });
 
   it('Woche 2 erbt, eine andere Wahl fragt nach', () => {
@@ -214,23 +218,30 @@ describe('Woche und Tag', () => {
     expect(pausedSlotsWithValues(data, 1, 3, plans[5])).toEqual([]);
   });
 
-  it('Tagesstand zaehlt Kraft und Spruenge; Kurzfassung ohne die ausgelassenen Uebungen', () => {
+  it('Tagesstand zaehlt nur Kraft, fertig ist der Tag erst mit dem Sprungteil; Kurzfassung ohne die ausgelassenen Uebungen', () => {
     const day = plans[4].dayPlans[0];
     if (!day) throw new Error('Tag fehlt');
     const items = jumpItems(jumpData, 3, 1, 'full');
     const rec = (extra: Partial<JumpRecord>): JumpRecord => ({ cycle: 1, week: 3, unit: 1, mode: 'full', date: '2026-12-22', done: {}, finished: false, ...extra });
     const data = [entry(1, 3, SQUAT, BS, '100', [6, 6, 6, 6])];
-    expect(dayProgress(context([]), day, at(1, 3), { items, record: undefined })).toEqual({ done: 0, total: 7, started: false });
-    expect(dayProgress(context(data), day, at(1, 3), { items, record: rec({ done: { box_jump: 4 } }) })).toEqual({ done: 2, total: 7, started: true });
-    // Sprungteil vorzeitig beendet zaehlt als fertig
-    expect(dayProgress(context(data), day, at(1, 3), { items, record: rec({ done: { box_jump: 1 }, finished: true }) }).done).toBe(3);
+    expect(dayProgress(context([]), day, at(1, 3), { items, record: undefined })).toEqual({ done: 0, total: 7, jump: true, complete: false, started: false });
+    expect(dayProgress(context(data), day, at(1, 3), { items, record: rec({ done: { box_jump: 4 } }) })).toEqual({ done: 1, total: 7, jump: true, complete: false, started: true });
+    expect(dayProgress(context([]), day, at(1, 3), { items, record: rec({ done: { box_jump: 4 } }) })).toMatchObject({ done: 0, started: true });
     const skipped = day.rows.filter((r) => !day.short.includes(r.slotId)).map((r) => r.slotId);
-    expect(dayProgress(context(data, {}, skipped), day, at(1, 3), { items, record: undefined })).toEqual({ done: 1, total: 4, started: true });
+    expect(dayProgress(context(data, {}, skipped), day, at(1, 3), { items, record: undefined })).toEqual({ done: 1, total: 2, jump: true, complete: false, started: true });
+    // Sprungteil vorzeitig beendet zaehlt als fertig, ohne Sprungteil (Basketball) zaehlt nur die Kraft
+    const both = [...data, entry(1, 3, 'shoulders_12-15_a', 'lateral_raise_cable', '10', [15, 15, 15])];
+    const complete = (jump: { items: typeof items; record: JumpRecord | undefined }) => dayProgress(context(both, {}, skipped), day, at(1, 3), jump).complete;
+    expect(complete({ items, record: rec({ done: { box_jump: 1 } }) })).toBe(false);
+    expect(complete({ items, record: rec({ done: { box_jump: 1 }, finished: true }) })).toBe(true);
+    expect(complete({ items: [], record: undefined })).toBe(true);
   });
 
-  it('Zahl der Uebungen je Tag wie im Entwurf: 7, 6, 8, 7', () => {
-    const totals = plans[4].dayPlans.map((d) => dayProgress(context([]), d, at(1, 1), { items: d.jump ? jumpItems(jumpData, 1, d.jump, 'full') : [], record: undefined }).total);
-    expect(totals).toEqual([7, 6, 8, 7]);
+  it('7 Kraftuebungen an jedem Tag, der Sprungteil kommt dazu', () => {
+    for (const days of [3, 4, 5] as const) {
+      const totals = plans[days].dayPlans.map((d) => dayProgress(context([]), d, at(1, 1), { items: d.jump ? jumpItems(jumpData, 1, d.jump, 'full') : [], record: undefined }).total);
+      expect(totals).toEqual(Array(days).fill(7));
+    }
   });
 
   it('nach Woche 12 beginnt der naechste Zyklus; Startwoche ist die juengste mit Werten oder Spruengen', () => {

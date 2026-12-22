@@ -16,14 +16,13 @@ export interface RowContext {
   isTimed: (exerciseId: string) => boolean;
   /** Vorbelegung, solange im Zyklus nichts gespeichert ist: Uebung aus dem Zyklus davor. */
   carried: (slotId: string) => string | undefined;
-  /** Vorschlag des Plans (passend zum Studio). */
-  proposal: (row: PlanRow) => string;
   /** Kurzfassung dieser Woche: heute ausgelassene Zeilen. */
   skipped: ReadonlySet<string>;
 }
 
 export interface RowState {
   slotId: string;
+  /** Leer, solange nichts gewaehlt ist: Der Plan gibt nur die Muskelgruppe vor. */
   exerciseId: string;
   /** Vererbte Uebung (fruehere Woche oder Vorzyklus); Grundlage fuer die Wechsel-Rueckfrage. */
   inheritedExerciseId: string | undefined;
@@ -54,7 +53,7 @@ export function rowState(ctx: RowContext, row: PlanRow, q: { cycle: number; week
   const at = { ...q, slotId: row.slotId };
   const raw = getEntry(ctx.index, q.cycle, q.week, row.slotId);
   const inherited = inheritExercise(ctx.index, at) ?? ctx.carried(row.slotId);
-  const exerciseId = raw ? raw.exerciseId : (inherited ?? ctx.proposal(row));
+  const exerciseId = raw ? raw.exerciseId : (inherited ?? '');
   const extraSets = raw ? raw.extraSets : inheritExtraSets(ctx.index, at);
   // Bereich und Basis-Saetze, mit denen die Woche trainiert wurde, stehen im Eintrag; ohne Werte gilt der Plan
   const trained = raw && hasValues(raw) ? raw : undefined;

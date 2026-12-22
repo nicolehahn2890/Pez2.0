@@ -32,7 +32,6 @@ export function context(entries: Entry[], carried: Record<string, string> = {}, 
     loadOf: (id) => byId.get(id)?.load ?? 'normal',
     isTimed: (id) => byId.get(id)?.timed ?? false,
     carried: (slotId) => carried[slotId],
-    proposal: (row) => row.exercise,
     skipped: new Set(skipped),
   };
 }

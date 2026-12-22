@@ -1,5 +1,5 @@
 // Prueft Plan und Uebungsbibliothek gegen data/plan.json: Dauer jeder Einheit, Saetze je Muskel und Einheit,
-// Zeilen je Kategorie und Tag, Haeufigkeit und Mindestvolumen der Prio-3-Muskeln, Wochenziele, Kurzfassung.
+// Zeilen je Tag und je Kategorie, Haeufigkeit und Mindestvolumen der Prio-3-Muskeln, Wochenziele, Kurzfassung.
 import type { CategoryDef, ExercisesData, Plan, PlanData, PlanDay, PlanRow, SlotDef, Timing } from './types';
 
 type Counted = Pick<PlanRow, 'category' | 'focus' | 'sets'>;
@@ -53,6 +53,8 @@ export function validatePlan(data: PlanData, plan: Plan): string[] {
     const minutes = sessionMinutes(day.rows, timing, startMinutes(day, timing));
     const [min, max] = limits.sessionMinutes;
     if (minutes < min || minutes > max) error(`${at}: ${minutes.toFixed(1)} Min. (${min}-${max})`);
+    const [fewest, most] = limits.exercisesPerSession;
+    if (day.rows.length < fewest || day.rows.length > most) error(`${at}: ${day.rows.length} Kraftuebungen (${fewest}-${most})`);
 
     const perCategory = new Map<string, number>();
     for (const row of day.rows) {
@@ -134,7 +136,7 @@ export function validateLibrary(plan: PlanData, data: ExercisesData): string[] {
     if (!new RegExp(`^${s.cat}_${s.range}_[a-z]$`).test(s.id)) issues.push(`Zeile ${s.id} passt nicht zu ${s.cat}/${s.range}`);
     const pool = exercisesForSlot(data, s);
     if (pool.length < 3) issues.push(`Zeile ${s.id}: nur ${pool.length} Uebungen zur Auswahl`);
-    if (!pool.find((e) => e.id === s.exercise)?.star) issues.push(`Zeile ${s.id}: Vorschlag ${s.exercise} passt nicht oder hat keinen Stern`);
+    if (!pool.some((e) => e.star)) issues.push(`Zeile ${s.id}: keine empfohlene Uebung zur Auswahl`);
   }
   return issues;
 }

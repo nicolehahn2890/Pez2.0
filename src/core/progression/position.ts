@@ -11,18 +11,23 @@ export interface Position {
 }
 
 export interface DayProgress {
-  /** Fertige Uebungen samt Sprungteil. */
+  /** Fertige Kraftuebungen. Der Sprungteil zaehlt hier nicht mit. */
   done: number;
-  /** Uebungen des Tages; in der Kurzfassung ohne die ausgelassenen (ausser sie wurden doch eingetragen). */
+  /** Kraftuebungen des Tages; in der Kurzfassung ohne die ausgelassenen (ausser sie wurden doch eingetragen). */
   total: number;
+  /** Heute gehoert ein Sprungteil dazu. */
+  jump: boolean;
+  /** Alle Kraftuebungen und der Sprungteil sind fertig. */
+  complete: boolean;
   /** Mindestens ein Wert oder Sprungsatz eingetragen = Tag trainiert. */
   started: boolean;
 }
 
 export function dayProgress(ctx: RowContext, day: PlanDay, q: Position, jump: { items: JumpItem[]; record: JumpRecord | undefined }): DayProgress {
   const { items, record } = jump;
-  let done = items.filter((i) => record && (record.finished || (record.done[i.exercise.id] ?? 0) >= i.sets)).length;
-  let total = items.length;
+  const jumpDone = items.every((i) => record && (record.finished || (record.done[i.exercise.id] ?? 0) >= i.sets));
+  let done = 0;
+  let total = 0;
   let started = jumpStarted(record);
   for (const row of day.rows) {
     const st = rowState(ctx, row, q);
@@ -31,7 +36,7 @@ export function dayProgress(ctx: RowContext, day: PlanDay, q: Position, jump: { 
     if (st.done) done++;
     if (st.started) started = true;
   }
-  return { done, total, started };
+  return { done, total, jump: items.length > 0, complete: total > 0 && done === total && jumpDone, started };
 }
 
 export const isBefore = (a: Position, b: Position) => a.cycle < b.cycle || (a.cycle === b.cycle && a.week < b.week);

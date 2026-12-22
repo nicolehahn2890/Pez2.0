@@ -16,7 +16,7 @@ import { PlusMinus } from '../components/PlusMinus';
 import { Sheet } from '../components/Sheet';
 import { StatusPill } from '../components/StatusPill';
 import { entryForEdit, saveEntry, withExtraSets, withReps } from '../state/actions';
-import { exerciseName, incrementFor, type AppModel } from '../state/model';
+import { categoryLabel, exerciseName, incrementFor, type AppModel } from '../state/model';
 import { store } from '../state/store';
 
 interface Props {
@@ -32,7 +32,10 @@ interface Props {
 const LETTERS = 'ABCDE';
 const t = text.workout;
 
-/** Eine Kraftuebung: ein Gewicht, je Satz die Wiederholungen, darunter Pause und alles Weitere zum Aufklappen. */
+/**
+ * Eine Zeile im Kraftteil: Der Plan gibt Muskelgruppe, Saetze und Wiederholungen vor, die Uebung waehlt man selbst.
+ * Danach: ein Gewicht, je Satz die Wiederholungen, darunter Pause und alles Weitere zum Aufklappen.
+ */
 export function ExerciseCard({ model, ctx, pos, day, row, today, onRest }: Props) {
   const [open, setOpen] = useState(false);
   const [picker, setPicker] = useState(false);
@@ -40,6 +43,8 @@ export function ExerciseCard({ model, ctx, pos, day, row, today, onRest }: Props
 
   const st = rowState(ctx, row, pos);
   const ex = model.exercises.get(st.exerciseId);
+  const chosen = !!st.exerciseId;
+  const category = categoryLabel(row.category);
   const name = exerciseName(model, st.exerciseId);
   const prev = st.previous?.entry;
   const note = model.data.notes.find((n) => n.exerciseId === st.exerciseId);
@@ -57,12 +62,12 @@ export function ExerciseCard({ model, ctx, pos, day, row, today, onRest }: Props
 
   const pick = (next: string) => {
     setPicker(false);
-    const decision = exerciseChange(getEntry(model.index, pos.cycle, pos.week, row.slotId), pos.week, st.inheritedExerciseId ?? st.exerciseId, next);
+    const decision = exerciseChange(getEntry(model.index, pos.cycle, pos.week, row.slotId), pos.week, st.inheritedExerciseId, next);
     if (decision === 'ask') setPending(next);
     else if (decision === 'set') edit((e) => applyExercise(e, next, false, st.inheritedExerciseId));
   };
   const confirm = (once: boolean) => {
-    if (pending !== null) edit((e) => applyExercise(e, pending, once, st.inheritedExerciseId ?? st.exerciseId));
+    if (pending !== null) edit((e) => applyExercise(e, pending, once, st.inheritedExerciseId));
     setPending(null);
   };
 
@@ -74,7 +79,7 @@ export function ExerciseCard({ model, ctx, pos, day, row, today, onRest }: Props
   return (
     <li className={`exercise-card${st.skipped && !st.started ? ' optional' : ''}`}>
       <div className="exercise-head">
-        <h3 className="exercise-name">{name}</h3>
+        <h3 className="exercise-group">{category}</h3>
         <span className="exercise-badges">
           {st.once && <span className="pill pill-dashed">{t.once}</span>}
           {st.status ? (
@@ -89,96 +94,105 @@ export function ExerciseCard({ model, ctx, pos, day, row, today, onRest }: Props
           )}
         </span>
       </div>
+      <button
+        type="button"
+        className={`exercise-pick${chosen ? '' : ' empty'}`}
+        aria-haspopup="dialog"
+        aria-label={chosen ? fmt(t.swapAria, { name }) : fmt(t.chooseAria, { group: category })}
+        onClick={() => setPicker(true)}
+      >
+        {chosen ? name : t.choose}
+        <Chevron open={false} />
+      </button>
       <p className="exercise-meta">
         {[st.totalSets === 1 ? t.set : fmt(t.sets, { sets: st.totalSets }), st.timed ? t.hold : fmt(t.reps, { range: range(st.repRange) }), lastText(st)].filter(Boolean).join(', ')}
         {st.increaseDue && <strong className="exercise-suggest">{suggestText(st, suggested)}</strong>}
       </p>
 
-      <div className="exercise-fields" role="group" aria-label={name}>
-        {!st.timed && (
-          <input
-            className="input field-weight"
-            inputMode="decimal"
-            autoComplete="off"
-            aria-label={weightLabel}
-            placeholder={placeholder}
-            value={st.weight}
-            onChange={(e) => edit((x) => ({ ...x, weight: e.target.value }))}
-          />
-        )}
-        {Array.from({ length: st.totalSets }, (_, i) => {
-          const value = st.reps[i] ?? null;
-          const zone = st.timed ? null : repZone(value, st.repRange);
-          return (
-            <input
-              key={i}
-              className={`input field-reps${zone ? ` rep-${zone}` : ''}`}
-              inputMode="numeric"
-              pattern="[0-9]*"
-              autoComplete="off"
-              aria-label={fmt(st.timed ? t.secondsField : t.repsField, { n: i + 1 })}
-              placeholder={st.previous?.orientation ? '' : `${prev?.reps[i] ?? ''}`}
-              value={value ?? ''}
-              onChange={(e) => {
-                const n = parseInt(e.target.value, 10);
-                edit((x) => withReps(x, i, Number.isNaN(n) ? null : n));
-              }}
-            />
-          );
-        })}
-      </div>
-
-      <div className="exercise-foot">
-        <button type="button" className="btn btn-mini" onClick={() => onRest(restSeconds)}>
-          {fmt(t.restStart, { time: mmss(restSeconds) })}
-        </button>
-        <button type="button" className="exercise-more" aria-expanded={open} aria-controls={panelId} aria-label={fmt(t.detailsAria, { name })} onClick={() => setOpen(!open)}>
-          {t.details}
-          <Chevron open={open} />
-        </button>
-      </div>
-
-      {open && (
-        <div className="exercise-panel" id={panelId}>
-          {ex?.tip && <p className="tip-text">{ex.tip}</p>}
-          {st.load !== 'normal' && <p className="muted">{st.load === 'assisted' ? t.assistedHint : t.bodyHint}</p>}
-          {st.autoExtra > 0 && <p className="muted">{fmt(t.autoSet, { weeks: planData.progression.stagnationComparisons })}</p>}
-          {prev && (
-            <p className="muted">
-              {fmt(t.source, { cycle: prev.cycle, week: prev.week, day: LETTERS[prev.day] ?? '', value: entryText(prev) })}
-              {st.previous?.orientation && ` ${fmt(t.orientation, { range: range(prev.repRange) })}`}
-            </p>
-          )}
-          <div className="row exercise-actions">
-            <button type="button" className="btn btn-small" onClick={() => setPicker(true)}>
-              {t.swap}
-            </button>
-            <span className="row sets-stepper">
-              <button type="button" className="btn btn-icon" aria-label={t.removeSet} disabled={st.extraSets === 0} onClick={() => changeSets(-1)}>
-                <PlusMinus sign="minus" />
-              </button>
-              <span className="field-label">{t.setsLabel}</span>
-              <button type="button" className="btn btn-icon btn-add" aria-label={t.addSet} disabled={st.totalSets >= planData.limits.maxSetsPerSlot} onClick={() => changeSets(1)}>
-                <PlusMinus sign="plus" />
-              </button>
-            </span>
+      {chosen && (
+        <>
+          <div className="exercise-fields" role="group" aria-label={name}>
+            {!st.timed && (
+              <input
+                className="input field-weight"
+                inputMode="decimal"
+                autoComplete="off"
+                aria-label={weightLabel}
+                placeholder={placeholder}
+                value={st.weight}
+                onChange={(e) => edit((x) => ({ ...x, weight: e.target.value }))}
+              />
+            )}
+            {Array.from({ length: st.totalSets }, (_, i) => {
+              const value = st.reps[i] ?? null;
+              const zone = st.timed ? null : repZone(value, st.repRange);
+              return (
+                <input
+                  key={i}
+                  className={`input field-reps${zone ? ` rep-${zone}` : ''}`}
+                  inputMode="numeric"
+                  pattern="[0-9]*"
+                  autoComplete="off"
+                  aria-label={fmt(st.timed ? t.secondsField : t.repsField, { n: i + 1 })}
+                  placeholder={st.previous?.orientation ? '' : `${prev?.reps[i] ?? ''}`}
+                  value={value ?? ''}
+                  onChange={(e) => {
+                    const n = parseInt(e.target.value, 10);
+                    edit((x) => withReps(x, i, Number.isNaN(n) ? null : n));
+                  }}
+                />
+              );
+            })}
           </div>
-          <label className="field-label">
-            {t.setting}
-            <input className="input" placeholder={t.settingPlaceholder} value={note?.setting ?? ''} onChange={(e) => saveNote({ setting: e.target.value })} />
-          </label>
-          <label className="field-label">
-            {t.note}
-            <textarea className="textarea" rows={2} value={note?.note ?? ''} onChange={(e) => saveNote({ note: e.target.value })} />
-          </label>
-        </div>
+
+          <div className="exercise-foot">
+            <button type="button" className="btn btn-mini" onClick={() => onRest(restSeconds)}>
+              {fmt(t.restStart, { time: mmss(restSeconds) })}
+            </button>
+            <button type="button" className="exercise-more" aria-expanded={open} aria-controls={panelId} aria-label={fmt(t.detailsAria, { name })} onClick={() => setOpen(!open)}>
+              {t.details}
+              <Chevron open={open} />
+            </button>
+          </div>
+
+          {open && (
+            <div className="exercise-panel" id={panelId}>
+              {ex?.tip && <p className="tip-text">{ex.tip}</p>}
+              {st.load !== 'normal' && <p className="muted">{st.load === 'assisted' ? t.assistedHint : t.bodyHint}</p>}
+              {st.autoExtra > 0 && <p className="muted">{fmt(t.autoSet, { weeks: planData.progression.stagnationComparisons })}</p>}
+              {prev && (
+                <p className="muted">
+                  {fmt(t.source, { cycle: prev.cycle, week: prev.week, day: LETTERS[prev.day] ?? '', value: entryText(prev) })}
+                  {st.previous?.orientation && ` ${fmt(t.orientation, { range: range(prev.repRange) })}`}
+                </p>
+              )}
+              <div className="row sets-stepper">
+                <button type="button" className="btn btn-icon" aria-label={t.removeSet} disabled={st.extraSets === 0} onClick={() => changeSets(-1)}>
+                  <PlusMinus sign="minus" />
+                </button>
+                <span className="field-label">{t.setsLabel}</span>
+                <button type="button" className="btn btn-icon btn-add" aria-label={t.addSet} disabled={st.totalSets >= planData.limits.maxSetsPerSlot} onClick={() => changeSets(1)}>
+                  <PlusMinus sign="plus" />
+                </button>
+              </div>
+              <label className="field-label">
+                {t.setting}
+                <input className="input" placeholder={t.settingPlaceholder} value={note?.setting ?? ''} onChange={(e) => saveNote({ setting: e.target.value })} />
+              </label>
+              <label className="field-label">
+                {t.note}
+                <textarea className="textarea" rows={2} value={note?.note ?? ''} onChange={(e) => saveNote({ note: e.target.value })} />
+              </label>
+            </div>
+          )}
+        </>
       )}
 
       {picker && <ExercisePicker model={model} row={row} current={st.exerciseId} onPick={pick} onClose={() => setPicker(false)} />}
 
       {pending !== null && (
         <Sheet title={text.change.title} onClose={() => setPending(null)}>
-          <p className="sheet-text">{fmt(text.change.text, { next: exerciseName(model, pending), current: exerciseName(model, st.inheritedExerciseId ?? st.exerciseId) })}</p>
+          <p className="sheet-text">{fmt(text.change.text, { next: exerciseName(model, pending), current: exerciseName(model, st.inheritedExerciseId ?? '') })}</p>
           <div className="stack">
             <button type="button" className="btn btn-block" onClick={() => confirm(true)}>
               {text.change.once}

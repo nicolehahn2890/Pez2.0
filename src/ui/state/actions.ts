@@ -40,12 +40,15 @@ function fixWeek(model: AppModel, pos: Position): void {
   if (!weekOf(model, pos)) void store.putWeek({ ...pos, days: planFor(model, pos).days });
 }
 
-/** Speichert den Eintrag. An einem Sprungtag steht damit auch der Umfang des Sprungteils fest. */
+/**
+ * Speichert den Eintrag. An einem Sprungtag steht mit dem ersten Wert auch der Umfang des Sprungteils fest; wer nur
+ * vorab Uebungen auswaehlt, legt ihn noch nicht fest (Basketball kann noch dazwischenkommen).
+ */
 export function saveEntry(model: AppModel, entry: Entry, today: string): void {
   const pos = { cycle: entry.cycle, week: entry.week };
   fixWeek(model, pos);
   const unit = planFor(model, pos).dayPlans[entry.day]?.jump;
-  if (unit) {
+  if (unit && hasValues(entry)) {
     const jump = jumpFor(model, pos, unit, today);
     if (!jump.record) void store.putJump(recordOf(pos, jump, today));
   }

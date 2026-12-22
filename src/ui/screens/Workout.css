@@ -168,12 +168,41 @@
   gap: 8px;
 }
 
-.exercise-name {
+.exercise-group {
   min-width: 0;
-  font-size: 15px;
+  font-family: var(--font-display);
+  font-size: var(--fs-card-title);
   line-height: 22px;
+  font-weight: 400;
+}
+
+/* Uebungsauswahl: wie ein Feld, damit klar ist, dass man die Uebung selbst bestimmt */
+.exercise-pick {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 8px 12px;
+  background: var(--field-bg);
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--r-sm);
+  text-align: left;
+  font-size: 15px;
+  line-height: 20px;
   font-weight: 700;
   overflow-wrap: anywhere;
+}
+
+.exercise-pick.empty {
+  background: var(--action);
+  box-shadow: var(--sh-xs);
+}
+
+.exercise-pick.empty:active {
+  box-shadow: var(--sh-press);
 }
 
 .exercise-badges {
@@ -187,7 +216,7 @@
 }
 
 .exercise-meta {
-  margin-top: 2px;
+  margin-top: 6px;
   font-size: var(--fs-label);
   line-height: 18px;
   font-weight: 500;
@@ -286,16 +315,7 @@
   line-height: 21px;
 }
 
-.exercise-actions {
-  flex-wrap: wrap;
-  justify-content: space-between;
-}
-
-.exercise-actions .btn-small {
-  min-height: 44px;
-}
-
-.exercise-actions .btn-icon {
+.sets-stepper .btn-icon {
   width: 44px;
   height: 44px;
 }
@@ -340,7 +360,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Uebung tauschen */
+/* Uebungsauswahl */
 .star {
   display: inline-flex;
   flex-shrink: 0;
@@ -379,8 +399,16 @@
   display: block;
 }
 
+.picker-group {
+  margin: 14px 0 -4px;
+}
+
 .picker-other {
-  margin: 18px 0 -4px;
+  margin-top: 18px;
+}
+
+.picker-clear {
+  margin-bottom: 12px;
 }
 
 .picker-empty {

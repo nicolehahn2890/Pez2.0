@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "_doc": "Trainingsplan (docs/plan.md, Belege docs/recherche.md). muscles = anteilige Zählung: Hauptmuskel 1, Mitarbeit 0,5. Zeilen-IDs (Kategorie_Bereich_Buchstabe) sind der Schlüssel der gespeicherten Einträge: nie umbenennen. exercise = Vorschlag, in der App tauschbar. short = Zeilen der Kurzfassung.",
+  "_doc": "Trainingsplan (docs/plan.md, Belege docs/recherche.md). muscles = anteilige Zählung: Hauptmuskel 1, Mitarbeit 0,5. Zeilen-IDs (Kategorie_Bereich_Buchstabe) sind der Schlüssel der gespeicherten Einträge: nie umbenennen. Die Zeilen geben nur Muskelgruppe, Bereich und Sätze vor, die Übung wählt die Person selbst; focus sortiert die Auswahl (passende zuerst). short = Zeilen der Kurzfassung.",
   "ranges": ["4-6", "6-10", "8-12", "12-15"],
-  "limits": {"maxFractionalSetsPerMusclePerSession": 10, "maxSetsPerSlot": 5, "sessionMinutes": [60,90], "minFrequencyPrio3": 2, "minWeeklySetsPrio3": 10},
+  "limits": {"maxFractionalSetsPerMusclePerSession": 10, "maxSetsPerSlot": 5, "sessionMinutes": [60,90], "exercisesPerSession": [7,8], "minFrequencyPrio3": 2, "minWeeklySetsPrio3": 10},
   "progression": {"cycleWeeks": 12, "compareFromWeek": 2, "stagnationComparisons": 3, "autoExtraSets": 1, "nextCycleLighterPct": [5,10]},
   "timing": {"setSeconds": 45, "restSeconds": {"4-6": 180, "6-10": 150, "8-12": 120, "12-15": 90}, "exerciseSeconds": {"4-6": 240, "6-10": 180, "8-12": 120, "12-15": 90}, "jumpMinutes": 14, "shoulderMinutes": 5},
   "shortMaxMinutes": 45,
@@ -21,61 +21,65 @@
   },
   "targets": {"shoulders": [18,30], "back": [12,24], "abs": [10,16], "quads": [7,10], "hams": [3,8], "calves": [3,8], "chest": [4,10], "biceps": [5,16], "triceps": [3,12]},
   "slots": [
-    {"id": "legs_4-6_a", "cat": "legs", "range": "4-6", "sets": 4, "focus": "squat", "exercise": "back_squat_barbell"},
-    {"id": "legs_6-10_a", "cat": "legs", "range": "6-10", "sets": 3, "focus": "single", "exercise": "bulgarian_split_squat"},
-    {"id": "hams_8-12_a", "cat": "hams", "range": "8-12", "sets": 3, "exercise": "leg_curl_lying"},
-    {"id": "posterior_8-12_a", "cat": "posterior", "range": "8-12", "sets": 3, "exercise": "back_extension"},
-    {"id": "calves_8-12_a", "cat": "calves", "range": "8-12", "sets": 4, "exercise": "calf_raise_standing"},
-    {"id": "calves_12-15_a", "cat": "calves", "range": "12-15", "sets": 3, "exercise": "calf_raise_leg_press"},
-    {"id": "back_6-10_a", "cat": "back", "range": "6-10", "sets": 4, "focus": "vertical", "exercise": "pull_up"},
-    {"id": "back_8-12_a", "cat": "back", "range": "8-12", "sets": 4, "focus": "horizontal", "exercise": "chest_supported_row_dumbbell"},
-    {"id": "back_8-12_b", "cat": "back", "range": "8-12", "sets": 3, "focus": "pullover", "exercise": "straight_arm_pulldown"},
-    {"id": "back_8-12_c", "cat": "back", "range": "8-12", "sets": 3, "focus": "vertical", "exercise": "lat_pulldown_wide"},
-    {"id": "back_8-12_d", "cat": "back", "range": "8-12", "sets": 3, "focus": "horizontal", "exercise": "cable_row_close"},
-    {"id": "back_8-12_e", "cat": "back", "range": "8-12", "sets": 3, "focus": "vertical", "exercise": "lat_pulldown_close"},
-    {"id": "back_8-12_f", "cat": "back", "range": "8-12", "sets": 3, "focus": "horizontal", "exercise": "row_machine"},
-    {"id": "shoulders_12-15_a", "cat": "shoulders", "range": "12-15", "sets": 3, "focus": "lateral", "exercise": "lateral_raise_cable"},
-    {"id": "shoulders_12-15_b", "cat": "shoulders", "range": "12-15", "sets": 4, "focus": "lateral", "exercise": "lateral_raise_dumbbell"},
-    {"id": "shoulders_12-15_c", "cat": "shoulders", "range": "12-15", "sets": 3, "focus": "rear", "exercise": "reverse_fly_machine"},
-    {"id": "shoulders_12-15_d", "cat": "shoulders", "range": "12-15", "sets": 3, "focus": "rear", "exercise": "reverse_fly_cable"},
-    {"id": "shoulders_12-15_e", "cat": "shoulders", "range": "12-15", "sets": 3, "focus": "lateral", "exercise": "lateral_raise_machine"},
-    {"id": "shoulders_12-15_f", "cat": "shoulders", "range": "12-15", "sets": 4, "focus": "lateral", "exercise": "lateral_raise_cable"},
-    {"id": "shoulders_6-10_a", "cat": "shoulders", "range": "6-10", "sets": 3, "focus": "press", "exercise": "overhead_press_dumbbell"},
-    {"id": "shoulders_8-12_a", "cat": "shoulders", "range": "8-12", "sets": 3, "focus": "press", "exercise": "shoulder_press_machine"},
-    {"id": "chest_6-10_a", "cat": "chest", "range": "6-10", "sets": 4, "focus": "incline", "exercise": "incline_press_dumbbell"},
-    {"id": "chest_8-12_a", "cat": "chest", "range": "8-12", "sets": 3, "focus": "press", "exercise": "chest_press_machine"},
-    {"id": "biceps_8-12_a", "cat": "biceps", "range": "8-12", "sets": 2, "exercise": "incline_curl_dumbbell"},
-    {"id": "biceps_8-12_b", "cat": "biceps", "range": "8-12", "sets": 3, "exercise": "bayesian_curl"},
-    {"id": "triceps_8-12_a", "cat": "triceps", "range": "8-12", "sets": 2, "exercise": "overhead_extension_cable"},
-    {"id": "triceps_8-12_b", "cat": "triceps", "range": "8-12", "sets": 3, "exercise": "pushdown_rope"},
-    {"id": "abs_8-12_a", "cat": "abs", "range": "8-12", "sets": 4, "exercise": "cable_crunch"},
-    {"id": "abs_8-12_b", "cat": "abs", "range": "8-12", "sets": 4, "exercise": "hanging_leg_raise"},
-    {"id": "abs_8-12_c", "cat": "abs", "range": "8-12", "sets": 4, "exercise": "ab_crunch_machine"},
-    {"id": "abs_8-12_d", "cat": "abs", "range": "8-12", "sets": 3, "exercise": "cable_crunch"}
+    {"id": "legs_4-6_a", "cat": "legs", "range": "4-6", "sets": 4, "focus": "squat"},
+    {"id": "legs_6-10_a", "cat": "legs", "range": "6-10", "sets": 3, "focus": "single"},
+    {"id": "hams_8-12_a", "cat": "hams", "range": "8-12", "sets": 3},
+    {"id": "posterior_8-12_a", "cat": "posterior", "range": "8-12", "sets": 3},
+    {"id": "calves_8-12_a", "cat": "calves", "range": "8-12", "sets": 4},
+    {"id": "calves_12-15_a", "cat": "calves", "range": "12-15", "sets": 3},
+    {"id": "back_6-10_a", "cat": "back", "range": "6-10", "sets": 4, "focus": "vertical"},
+    {"id": "back_8-12_a", "cat": "back", "range": "8-12", "sets": 4, "focus": "horizontal"},
+    {"id": "back_8-12_b", "cat": "back", "range": "8-12", "sets": 3, "focus": "pullover"},
+    {"id": "back_8-12_c", "cat": "back", "range": "8-12", "sets": 3, "focus": "vertical"},
+    {"id": "back_8-12_d", "cat": "back", "range": "8-12", "sets": 3, "focus": "horizontal"},
+    {"id": "back_8-12_e", "cat": "back", "range": "8-12", "sets": 3, "focus": "vertical"},
+    {"id": "back_8-12_f", "cat": "back", "range": "8-12", "sets": 3, "focus": "horizontal"},
+    {"id": "back_8-12_g", "cat": "back", "range": "8-12", "sets": 3, "focus": "horizontal"},
+    {"id": "shoulders_12-15_a", "cat": "shoulders", "range": "12-15", "sets": 3, "focus": "lateral"},
+    {"id": "shoulders_12-15_b", "cat": "shoulders", "range": "12-15", "sets": 4, "focus": "lateral"},
+    {"id": "shoulders_12-15_c", "cat": "shoulders", "range": "12-15", "sets": 3, "focus": "rear"},
+    {"id": "shoulders_12-15_d", "cat": "shoulders", "range": "12-15", "sets": 3, "focus": "rear"},
+    {"id": "shoulders_12-15_e", "cat": "shoulders", "range": "12-15", "sets": 3, "focus": "lateral"},
+    {"id": "shoulders_12-15_f", "cat": "shoulders", "range": "12-15", "sets": 4, "focus": "lateral"},
+    {"id": "shoulders_6-10_a", "cat": "shoulders", "range": "6-10", "sets": 3, "focus": "press"},
+    {"id": "shoulders_8-12_a", "cat": "shoulders", "range": "8-12", "sets": 3, "focus": "press"},
+    {"id": "chest_6-10_a", "cat": "chest", "range": "6-10", "sets": 4, "focus": "incline"},
+    {"id": "chest_8-12_a", "cat": "chest", "range": "8-12", "sets": 3, "focus": "press"},
+    {"id": "biceps_8-12_a", "cat": "biceps", "range": "8-12", "sets": 2},
+    {"id": "biceps_8-12_b", "cat": "biceps", "range": "8-12", "sets": 3},
+    {"id": "biceps_8-12_c", "cat": "biceps", "range": "8-12", "sets": 2},
+    {"id": "triceps_8-12_a", "cat": "triceps", "range": "8-12", "sets": 2},
+    {"id": "triceps_8-12_b", "cat": "triceps", "range": "8-12", "sets": 3},
+    {"id": "triceps_8-12_c", "cat": "triceps", "range": "8-12", "sets": 2},
+    {"id": "abs_8-12_a", "cat": "abs", "range": "8-12", "sets": 4},
+    {"id": "abs_8-12_b", "cat": "abs", "range": "8-12", "sets": 4},
+    {"id": "abs_8-12_c", "cat": "abs", "range": "8-12", "sets": 4},
+    {"id": "abs_8-12_d", "cat": "abs", "range": "8-12", "sets": 3},
+    {"id": "abs_8-12_e", "cat": "abs", "range": "8-12", "sets": 3}
   ],
   "weeks": {
     "3": {
       "days": [
-        {"name": "Sprung, Beine & Rücken", "jump": 1, "slots": ["legs_4-6_a", "back_6-10_a",{"id": "shoulders_12-15_a", "sets": 4}, "abs_8-12_a", "calves_12-15_a"], "short": ["legs_4-6_a", "shoulders_12-15_a"]},
-        {"name": "Schultern, Brust & Rücken", "slots": ["shoulders_6-10_a", "back_8-12_a", "chest_6-10_a",{"id": "shoulders_12-15_b", "sets": 3},{"id": "shoulders_12-15_c", "sets": 2},{"id": "abs_8-12_c", "sets": 3}], "short": ["shoulders_6-10_a", "back_8-12_a", "shoulders_12-15_b", "shoulders_12-15_c"]},
-        {"name": "Sprung, Rücken & Schultern", "jump": 2, "slots": ["legs_6-10_a", "posterior_8-12_a",{"id": "back_8-12_c", "sets": 4}, "shoulders_12-15_e", "shoulders_12-15_d",{"id": "abs_8-12_b", "sets": 3}], "short": ["legs_6-10_a", "back_8-12_c"]}
+        {"name": "Sprung, Beine & Rücken", "jump": 1, "slots": ["legs_4-6_a", {"id": "back_6-10_a", "sets": 3}, "shoulders_12-15_a", "biceps_8-12_c", "triceps_8-12_c", "calves_12-15_a", {"id": "abs_8-12_a", "sets": 3}], "short": ["legs_4-6_a", "shoulders_12-15_a"]},
+        {"name": "Schultern, Brust & Rücken", "slots": ["shoulders_6-10_a", "back_8-12_a", "chest_6-10_a", {"id": "shoulders_12-15_b", "sets": 3}, {"id": "shoulders_12-15_c", "sets": 2}, "biceps_8-12_a", "abs_8-12_c"], "short": ["shoulders_6-10_a", "back_8-12_a", "shoulders_12-15_b", "shoulders_12-15_c"]},
+        {"name": "Sprung, Rücken & Schultern", "jump": 2, "slots": ["legs_6-10_a", "posterior_8-12_a", {"id": "back_8-12_c", "sets": 4}, "back_8-12_g", "shoulders_12-15_e", "shoulders_12-15_d", {"id": "abs_8-12_b", "sets": 3}], "short": ["legs_6-10_a", "back_8-12_c"]}
       ]
     },
     "4": {
       "days": [
-        {"name": "Sprung & Beine", "jump": 1, "slots": ["legs_4-6_a", "hams_8-12_a", "shoulders_12-15_a", "calves_8-12_a", "abs_8-12_a"], "short": ["legs_4-6_a", "shoulders_12-15_a"]},
-        {"name": "Rücken & Schultern", "slots": ["back_6-10_a", "chest_6-10_a", "back_8-12_a", "shoulders_12-15_b", "shoulders_12-15_c", "biceps_8-12_a"], "short": ["back_6-10_a", "back_8-12_a", "shoulders_12-15_b"]},
-        {"name": "Sprung, Beine & Rücken", "jump": 2, "slots": ["legs_6-10_a", "posterior_8-12_a", "back_8-12_b", "shoulders_12-15_d", "calves_12-15_a", "abs_8-12_b"], "short": ["legs_6-10_a", "back_8-12_b", "shoulders_12-15_d"]},
+        {"name": "Sprung, Beine & Arme", "jump": 1, "slots": ["legs_4-6_a", "hams_8-12_a", "shoulders_12-15_a", {"id": "calves_8-12_a", "sets": 3}, "biceps_8-12_c", "triceps_8-12_c", {"id": "abs_8-12_a", "sets": 3}], "short": ["legs_4-6_a", "shoulders_12-15_a"]},
+        {"name": "Rücken & Schultern", "slots": ["back_6-10_a", "chest_6-10_a", {"id": "back_8-12_a", "sets": 3}, "shoulders_12-15_b", "shoulders_12-15_c", "biceps_8-12_a", "abs_8-12_e"], "short": ["back_6-10_a", "back_8-12_a", "shoulders_12-15_b"]},
+        {"name": "Sprung, Beine & Rücken", "jump": 2, "slots": ["legs_6-10_a", "posterior_8-12_a", "back_8-12_g", "back_8-12_b", "shoulders_12-15_d", "calves_12-15_a", {"id": "abs_8-12_b", "sets": 3}], "short": ["legs_6-10_a", "back_8-12_b", "shoulders_12-15_d"]},
         {"name": "Schultern, Brust & Rücken", "slots": ["shoulders_6-10_a", "back_8-12_c", "chest_8-12_a", "back_8-12_d", "shoulders_12-15_e", "triceps_8-12_a", "abs_8-12_c"], "short": ["shoulders_6-10_a", "back_8-12_c", "back_8-12_d", "shoulders_12-15_e"]}
       ]
     },
     "5": {
       "days": [
-        {"name": "Sprung & Beine", "jump": 1, "slots": ["legs_4-6_a", "hams_8-12_a", "shoulders_12-15_a", "calves_8-12_a", "abs_8-12_a"], "short": ["legs_4-6_a", "shoulders_12-15_a"]},
-        {"name": "Rücken & Schultern", "slots": ["back_6-10_a", "chest_6-10_a", "back_8-12_a", "shoulders_12-15_b", "shoulders_12-15_c", "biceps_8-12_a"], "short": ["back_6-10_a", "back_8-12_a", "shoulders_12-15_b"]},
-        {"name": "Sprung, Beine & Rücken", "jump": 2, "slots": ["legs_6-10_a", "posterior_8-12_a", "back_8-12_b", "shoulders_12-15_d", "calves_12-15_a", "abs_8-12_b"], "short": ["legs_6-10_a", "back_8-12_b", "shoulders_12-15_d"]},
+        {"name": "Sprung, Beine & Arme", "jump": 1, "slots": ["legs_4-6_a", "hams_8-12_a", "shoulders_12-15_a", {"id": "calves_8-12_a", "sets": 3}, "biceps_8-12_c", "triceps_8-12_c", {"id": "abs_8-12_a", "sets": 3}], "short": ["legs_4-6_a", "shoulders_12-15_a"]},
+        {"name": "Rücken & Schultern", "slots": ["back_6-10_a", {"id": "chest_6-10_a", "sets": 3}, {"id": "back_8-12_a", "sets": 3}, "shoulders_12-15_b", "shoulders_12-15_c", "biceps_8-12_a", "abs_8-12_e"], "short": ["back_6-10_a", "back_8-12_a", "shoulders_12-15_b"]},
+        {"name": "Sprung, Beine & Rücken", "jump": 2, "slots": ["legs_6-10_a", "posterior_8-12_a", {"id": "back_8-12_g", "sets": 2}, "back_8-12_b", "shoulders_12-15_d", "calves_12-15_a", {"id": "abs_8-12_b", "sets": 3}], "short": ["legs_6-10_a", "back_8-12_b", "shoulders_12-15_d"]},
         {"name": "Schultern, Brust & Rücken", "slots": ["shoulders_6-10_a", "back_8-12_c", "chest_8-12_a", "back_8-12_d", "shoulders_12-15_e", "triceps_8-12_a", "abs_8-12_c"], "short": ["shoulders_6-10_a", "back_8-12_c", "back_8-12_d", "shoulders_12-15_e"]},
-        {"name": "Oberkörper extra", "slots": ["back_8-12_e", "back_8-12_f", "shoulders_8-12_a", "shoulders_12-15_f", "biceps_8-12_b", "triceps_8-12_b", "abs_8-12_d"], "short": ["back_8-12_e", "back_8-12_f", "shoulders_8-12_a", "shoulders_12-15_f"]}
+        {"name": "Oberkörper extra", "slots": ["back_8-12_e", {"id": "back_8-12_f", "sets": 2}, "shoulders_8-12_a", "shoulders_12-15_f", {"id": "biceps_8-12_b", "sets": 2}, {"id": "triceps_8-12_b", "sets": 2}, "abs_8-12_d"], "short": ["back_8-12_e", "back_8-12_f", "shoulders_8-12_a", "shoulders_12-15_f"]}
       ]
     }
   }

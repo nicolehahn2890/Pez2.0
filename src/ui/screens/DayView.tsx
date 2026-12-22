@@ -26,14 +26,13 @@ interface Props {
 /** Ende einer Pause als Zeitstempel (ausserhalb der Komponente, damit das Rendern rein bleibt). */
 const until = (seconds: number) => Date.now() + seconds * 1000;
 
-/** Trainingstag: erst der Sprungteil, dann alle Kraftuebungen untereinander. */
+/** Trainingstag: erst der Sprungteil, dann je Zeile eine Muskelgruppe, die Uebung waehlt man selbst. */
 export function DayView({ model, pos, day, today, restEndsAt, onRest, onBack }: Props) {
   const t = text.workout;
   const ctx = rowContext(model, pos);
   const jump = jumpOfDay(model, pos, day, today);
   const progress = progressOf(model, ctx, day, pos, today);
   const short = isShortDay(model, pos, day);
-  const done = progress.total > 0 && progress.done === progress.total;
   const stats = weekStats(ctx, [day], pos);
   // In der Kurzfassung stehen ausgelassene Uebungen unten, bis doch etwas eingetragen ist
   const optional = (row: PlanRow) => {
@@ -91,7 +90,7 @@ export function DayView({ model, pos, day, today, restEndsAt, onRest, onBack }: 
       <h2 className="section-title">{t.strength}</h2>
       <ol className="exercise-list">{day.rows.filter((r) => !rest.includes(r)).map(card)}</ol>
 
-      {done && (
+      {progress.complete && (
         <FishMoment title={t.dayDone}>
           {stats.total > 0 ? fmt(t.dayDoneImproved, { improved: stats.improved, total: stats.total }) : fmt(t.dayDoneText, { done: progress.done, total: progress.total })}
         </FishMoment>

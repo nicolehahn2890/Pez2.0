@@ -19,7 +19,22 @@ const openDay = async (page: Page, letter: string) => {
   await tab(page, 'Plan');
   await page.locator('.day-row', { has: page.locator('.day-letter', { hasText: letter }) }).click();
 };
-const card = (page: Page, name: string) => page.locator('.exercise-card', { has: page.getByRole('heading', { name, exact: true }) });
+/** Karte mit der gewaehlten Uebung. */
+const card = (page: Page, name: string) => page.locator('.exercise-card', { has: page.getByRole('button', { name: `${name}, Übung wechseln`, exact: true }) });
+/** Karten einer Muskelgruppe in der Reihenfolge des Tages. */
+const group = (page: Page, name: string) => page.locator('.exercise-card', { has: page.getByRole('heading', { name, exact: true }) });
+const pick = (c: Locator) => c.locator('.exercise-pick');
+const option = (page: Page, name: string) => page.getByRole('dialog').locator('.picker-option', { has: page.getByText(name, { exact: true }) });
+
+/** Uebung in der n-ten Zeile der Muskelgruppe waehlen. */
+async function choose(page: Page, muscle: string, exercise: string, n = 0): Promise<Locator> {
+  const c = group(page, muscle).nth(n);
+  await pick(c).click();
+  await option(page, exercise).click();
+  await expect(pick(c)).toHaveText(exercise);
+  return c;
+}
+const SQUAT = 'Kniebeuge (Langhantel)';
 const weight = (c: Locator) => c.locator('.field-weight');
 const reps = (c: Locator) => c.locator('.field-reps');
 
@@ -34,8 +49,14 @@ async function fillCard(c: Locator, kg: string, values: number[]) {
   for (const [i, v] of values.entries()) await reps(c).nth(i).fill(`${v}`);
 }
 
-/** Alle Kraftfelder des offenen Tages ausfuellen. */
+/** In leeren Zeilen des offenen Tages die oberste Uebung waehlen, dann alle Kraftfelder ausfuellen. */
 async function fillDay(page: Page, kg: string, value: string) {
+  const empty = page.locator('.exercise-card:not(.optional) .exercise-pick.empty');
+  for (let left = await empty.count(); left > 0; left--) {
+    await empty.first().click();
+    await page.getByRole('dialog').locator('.picker-option').first().click();
+    await expect(empty).toHaveCount(left - 1);
+  }
   for (const field of await page.locator('.exercise-card:not(.optional) .field-weight').all()) await field.fill(kg);
   for (const field of await page.locator('.exercise-card:not(.optional) .field-reps').all()) await field.fill(value);
 }
@@ -94,6 +115,11 @@ for (const days of [3, 4, 5]) {
     await check('Start');
     for (const letter of 'ABCDE'.slice(0, days)) {
       await openDay(page, letter);
+      await expect(page.locator('.exercise-pick.empty')).toHaveCount(7);
+      await check(`Tag ${letter}, leer`);
+      await pick(page.locator('.exercise-card').first()).click();
+      await check(`Auswahl Tag ${letter}`);
+      await page.getByRole('dialog').locator('.picker-option').first().click();
       await page.locator('.exercise-more').first().click();
       await check(`Tag ${letter}`);
       await page.getByRole('button', { name: 'Zurück' }).click();
@@ -109,7 +135,7 @@ for (const days of [3, 4, 5]) {
 test('Training: Werte bleiben nach Neuladen, Woche 2 schlaegt mehr Gewicht vor und bewertet', async ({ page }) => {
   await begin(page);
   await page.getByRole('button', { name: 'Training starten' }).click();
-  const squat = card(page, 'Kniebeuge (Langhantel)');
+  const squat = await choose(page, 'Beine', SQUAT);
   await expect(squat).toContainText('4 Sätze, 4\u20136 Wdh.');
   await fillCard(squat, '100', [6, 6, 5, 3]);
   await expect(reps(squat).nth(0)).toHaveClass(/rep-top/);
@@ -137,7 +163,7 @@ test('Training: Werte bleiben nach Neuladen, Woche 2 schlaegt mehr Gewicht vor u
   await fillCard(squat, '102,5', [5]);
 
   await tab(page, 'Verlauf');
-  const trend = page.locator('.progress-card', { hasText: 'Kniebeuge (Langhantel)' });
+  const trend = page.locator('.progress-card', { hasText: SQUAT });
   await expect(trend.getByText('+2,5 kg')).toBeVisible();
   await expect(trend.locator('.bar-fill')).toHaveCount(2);
   await expect(page.getByText('Woche 2: 1 von 1 Übungen gesteigert')).toBeVisible();
@@ -148,7 +174,7 @@ test('Training: Werte bleiben nach Neuladen, Woche 2 schlaegt mehr Gewicht vor u
 test('Klimmzug: Zusatzgewicht freiwillig, ohne Zusatz zaehlen die Wiederholungen', async ({ page }) => {
   await begin(page);
   await openDay(page, 'B');
-  const pullUp = card(page, 'Klimmzug');
+  const pullUp = await choose(page, 'Rücken', 'Klimmzug');
   await expect(weight(pullUp)).toHaveAttribute('aria-label', 'Zusatzgewicht in kg');
   await fillCard(pullUp, '', [8, 8, 7, 6]);
   await expect(pullUp.locator('.done-dot')).toBeVisible();
@@ -159,53 +185,101 @@ test('Klimmzug: Zusatzgewicht freiwillig, ohne Zusatz zaehlen die Wiederholungen
   await expect(pullUp.getByText('Mehr Wdh.')).toBeVisible();
 });
 
-test('Uebung tauschen: Woche 1 direkt, ab Woche 2 Rueckfrage; eigene Uebung; keine Hip Thrusts', async ({ page }) => {
+test('Nur Muskelgruppen: Keine Uebung ist vorgegeben, die Wahl bleibt gespeichert und gilt weiter', async ({ page }) => {
+  await begin(page);
+  await expect(page.locator('.next-meta')).toHaveText(/^Sprungteil und 7 Kraftübungen, ca\. \d+ Min\.$/);
+  await openDay(page, 'B');
+  await expect(page.locator('.exercise-group')).toHaveText(['Rücken', 'Brust', 'Rücken', 'Schultern', 'Schultern', 'Bizeps', 'Bauch']);
+  await expect(pick(page.locator('.exercise-card'))).toHaveText(Array(7).fill('Übung wählen'));
+  await expect(page.locator('.field-weight, .field-reps, .exercise-foot')).toHaveCount(0);
+  await expect(group(page, 'Schultern').nth(1)).toContainText('3 Sätze, 12\u201315 Wdh.');
+
+  // Passendes und Empfohlenes steht oben, der Rest der Muskelgruppe darunter
+  await pick(group(page, 'Schultern').nth(1)).click();
+  const dialog = page.getByRole('dialog', { name: 'Schultern' });
+  await expect(dialog.getByRole('heading', { level: 3 })).toHaveText(['Passt hier am besten: hintere Schulter', 'Weitere']);
+  await expect(dialog.locator('.picker-option').first().getByRole('img', { name: 'Empfohlen' })).toBeVisible();
+  await expect(dialog.getByRole('button', { name: 'Übung entfernen' })).toHaveCount(0);
+  await option(page, 'Face Pull').click();
+  await expect(page.locator('.exercise-pick.empty')).toHaveCount(6);
+  await page.reload();
+  const pull = card(page, 'Face Pull');
+  await expect(reps(pull)).toHaveCount(3);
+  await fillCard(pull, '20', [15, 15, 15]);
+  await expect(page.locator('.day-top .count-pill')).toHaveText('1/7');
+
+  await goToWeek(page, 2);
+  await openDay(page, 'B');
+  await expect(pull).toContainText('zuletzt 20 kg');
+  await expect(page.locator('.exercise-pick.empty')).toHaveCount(6);
+  await goToWeek(page, 1);
+  await openDay(page, 'B');
+  await pick(pull).click();
+  await page.getByRole('button', { name: 'Übung entfernen' }).click();
+  await expect(page.locator('.exercise-pick.empty')).toHaveCount(7);
+  await expect(page.locator('.day-top .count-pill')).toHaveText('0/7');
+});
+
+test('Uebung wechseln: Woche 1 direkt, ab Woche 2 Rueckfrage; eigene Uebung; keine Hip Thrusts', async ({ page }) => {
   await begin(page);
   await openDay(page, 'A');
   const first = page.locator('.exercise-card').first();
-  const swap = async () => {
-    if (!(await first.getByRole('button', { name: 'Übung tauschen' }).isVisible())) await first.locator('.exercise-more').click();
-    await first.getByRole('button', { name: 'Übung tauschen' }).click();
-  };
-  await swap();
+  await pick(first).click();
   const dialog = page.getByRole('dialog');
   await dialog.getByLabel('Suchen').fill('thrust');
   await expect(dialog.getByText('Keine Treffer')).toBeVisible();
   await dialog.getByLabel('Suchen').fill('front');
-  await dialog.getByRole('button', { name: /Frontkniebeuge/ }).click();
-  await expect(first.locator('.exercise-name')).toHaveText('Frontkniebeuge (Langhantel)');
+  await option(page, 'Frontkniebeuge (Langhantel)').click();
+  await expect(pick(first)).toHaveText('Frontkniebeuge (Langhantel)');
+  await expect(pick(first)).toBeFocused();
   await fillCard(first, '80', [6, 6, 6, 6]);
 
   await goToWeek(page, 2);
   await openDay(page, 'A');
-  await expect(first.locator('.exercise-name')).toHaveText('Frontkniebeuge (Langhantel)');
-  await swap();
+  await expect(pick(first)).toHaveText('Frontkniebeuge (Langhantel)');
+  await pick(first).click();
   await page.getByLabel('Eigene Übung anlegen').fill('Schlitten schieben');
   await page.getByRole('button', { name: 'Anlegen', exact: true }).click();
   await expect(page.getByRole('dialog', { name: 'Übung wechseln' })).toContainText('Schlitten schieben statt Frontkniebeuge (Langhantel)');
   await page.getByRole('button', { name: 'Nur diese Woche' }).click();
-  await expect(first.locator('.exercise-name')).toHaveText('Schlitten schieben');
+  await expect(pick(first)).toHaveText('Schlitten schieben');
   await expect(first.getByText('nur diese Woche')).toBeVisible();
   await fillCard(first, '60', [6, 6, 6, 6]);
 
   await goToWeek(page, 3);
   await openDay(page, 'A');
-  await expect(first.locator('.exercise-name')).toHaveText('Frontkniebeuge (Langhantel)');
-  await swap();
-  await dialog.getByRole('button', { name: /^Kniebeuge \(Langhantel\)/ }).click();
+  await expect(pick(first)).toHaveText('Frontkniebeuge (Langhantel)');
+  await pick(first).click();
+  await option(page, SQUAT).click();
   await page.getByRole('button', { name: 'Ab jetzt' }).click();
   await fillCard(first, '100', [6, 6, 6, 6]);
   await goToWeek(page, 4);
   await openDay(page, 'A');
-  await expect(first.locator('.exercise-name')).toHaveText('Kniebeuge (Langhantel)');
+  await expect(pick(first)).toHaveText(SQUAT);
   await tab(page, 'Mehr');
   await expect(page.locator('.custom-list')).toContainText('Schlitten schieben');
+});
+
+test('Uebungen vorab waehlen legt den Sprungteil nicht fest: Basketball am Abend zaehlt noch', async ({ page }) => {
+  await begin(page);
+  await openDay(page, 'A');
+  await choose(page, 'Beine', SQUAT);
+  await tab(page, 'Plan');
+  await eintragen(page);
+  await tapGameDay(page, /^Dienstag, 22/);
+  await close(page);
+  await page.clock.setFixedTime(new Date('2026-12-23T09:00:00'));
+  await page.reload();
+  await openDay(page, 'A');
+  await expect(card(page, SQUAT)).toHaveCount(1);
+  await expect(page.locator('.jump-card').getByText('Basketball gestern')).toBeVisible();
+  await expect(page.locator('.jump-line')).toHaveText(/^Heute \d+ statt \d+ Sprünge\./);
 });
 
 test('Saetze: hinzufuegen und entfernen, entfernte Werte sind weg; Notiz und Einstellung bleiben je Uebung', async ({ page }) => {
   await begin(page);
   await openDay(page, 'A');
-  const squat = card(page, 'Kniebeuge (Langhantel)');
+  const squat = await choose(page, 'Beine', SQUAT);
   await squat.locator('.exercise-more').click();
   await squat.getByRole('button', { name: 'Satz hinzufügen' }).click();
   await expect(reps(squat)).toHaveCount(5);
@@ -238,7 +312,7 @@ test('Sprungteil: voller Umfang, Saetze abhaken, fertig melden, Sprung-Seite zae
   await expect(jump.getByText('Sprungteil fertig.')).toBeVisible();
   await page.reload();
   await expect(jump.getByText('Sprungteil fertig.')).toBeVisible();
-  await expect(page.locator('.day-top .count-pill')).toHaveText('2/7');
+  await expect(page.locator('.day-top .count-pill')).toHaveText('0/7');
 
   await tab(page, 'Sprung');
   await expect(page.locator('.phase-count')).toHaveText('1 von 8 Sprungeinheiten geschafft');
@@ -252,6 +326,7 @@ test('Sprungteil: voller Umfang, Saetze abhaken, fertig melden, Sprung-Seite zae
 test('Antippen und sofort schliessen: Werte bleiben, auch wenn die Datenbank gerade besetzt ist', async ({ page, context }) => {
   await begin(page);
   await openDay(page, 'A');
+  const squat = await choose(page, 'Beine', SQUAT);
   const other = await context.newPage();
   await other.goto('./favicon.png');
   /** Eine zweite Seite haelt die Datenbank besetzt, damit das Speichern beim Neuladen sicher noch laeuft. */
@@ -274,7 +349,6 @@ test('Antippen und sofort schliessen: Werte bleiben, auch wenn die Datenbank ger
           };
         }),
     );
-  const squat = card(page, 'Kniebeuge (Langhantel)');
   await holdDatabase();
   await weight(squat).fill('102,5');
   await page.reload();
@@ -384,24 +458,24 @@ test('Kurzfassung: hoechstens 45 Minuten, der Rest ist freiwillig; Training gesc
 test('Woche umstellen: fragt nach, wenn Werte wegfallen; Zurueckstellen bringt sie wieder', async ({ page }) => {
   await begin(page);
   await openDay(page, 'D');
-  const press = card(page, 'Brustpresse (Maschine)');
+  const press = await choose(page, 'Brust', 'Brustpresse (Maschine)');
   await fillCard(press, '70', [12, 12]);
   await tab(page, 'Plan');
-  const choose = async (days: number) => {
+  const setDays = async (days: number) => {
     await page.getByRole('button', { name: /^Trainingstage in dieser Woche/ }).click();
     await page.getByRole('dialog').getByRole('button', { name: `${days} Tage` }).click();
   };
-  await choose(3);
+  await setDays(3);
   await expect(page.getByRole('dialog', { name: 'Woche 1 auf 3 Tage umstellen?' })).toBeVisible();
   await page.getByRole('button', { name: 'Abbrechen' }).click();
   await expect(page.locator('.day-row')).toHaveCount(4);
-  await choose(3);
+  await setDays(3);
   await page.getByRole('button', { name: 'Umstellen' }).click();
   await expect(page.locator('.day-row')).toHaveCount(3);
   await goToWeek(page, 2);
   await expect(page.locator('.day-row')).toHaveCount(3);
   await goToWeek(page, 1);
-  await choose(4);
+  await setDays(4);
   await openDay(page, 'D');
   await expect(weight(press)).toHaveValue('70');
 
@@ -415,16 +489,18 @@ test('Woche umstellen: fragt nach, wenn Werte wegfallen; Zurueckstellen bringt s
   await expect(page.locator('.day-row')).toHaveCount(3);
 });
 
-test('Ausstattung: Ohne Langhantel schlaegt der Plan etwas anderes vor; eigene Schrittweite gilt', async ({ page }) => {
+test('Ausstattung: Ohne Langhantel rutschen ihre Uebungen nach unten; eigene Schrittweite gilt', async ({ page }) => {
   await begin(page);
   await tab(page, 'Mehr');
   await page.getByLabel('Kurzhanteln').last().fill('1');
   await page.getByRole('checkbox', { name: 'Langhantel und SZ-Stange' }).click();
   await openDay(page, 'A');
-  await expect(card(page, 'Kniebeuge (Langhantel)')).toHaveCount(0);
-  await expect(page.locator('.exercise-card')).toHaveCount(5);
+  await pick(group(page, 'Beine').first()).click();
+  await expect(page.getByRole('dialog').getByRole('button', { name: /^Kniebeuge \(Langhantel\)/ })).toContainText('nicht in deinem Studio');
+  await expect(page.locator('.picker-option').first()).not.toContainText('nicht in deinem Studio');
+  await close(page);
   await openDay(page, 'B');
-  const raise = card(page, 'Seitheben (Kurzhantel)');
+  const raise = await choose(page, 'Schultern', 'Seitheben (Kurzhantel)');
   await fillCard(raise, '12', [15, 15, 15, 15]);
   await goToWeek(page, 2);
   await openDay(page, 'B');
@@ -449,7 +525,8 @@ test('Woche geschafft, Zyklus-Ende und Start von Zyklus 2', async ({ page }) => 
   await expect(page.getByRole('button', { name: /^Zyklus 2, Woche 1 von 12/ })).toBeVisible();
   await expect(page.getByText('Zyklus 2 beginnt: Nimm 5 bis 10 % weniger Gewicht als zuletzt und steigere dich wieder.')).toBeVisible();
   await openDay(page, 'A');
-  await expect(card(page, 'Kniebeuge (Langhantel)')).toContainText('zuletzt 50 kg');
+  await expect(card(page, SQUAT)).toContainText('zuletzt 50 kg');
+  await expect(page.locator('.exercise-pick.empty')).toHaveCount(0);
 });
 
 test('Pausentimer laeuft ueber die Uhrzeit weiter und meldet das Ende', async ({ page }) => {
@@ -458,7 +535,7 @@ test('Pausentimer laeuft ueber die Uhrzeit weiter und meldet das Ende', async ({
   await page.getByRole('button', { name: "Los geht's" }).click();
   await page.getByRole('button', { name: 'Training starten' }).click();
   await expect(page.getByRole('timer')).toHaveCount(0);
-  await card(page, 'Kniebeuge (Langhantel)').getByRole('button', { name: 'Pause 3:00' }).click();
+  await (await choose(page, 'Beine', SQUAT)).getByRole('button', { name: 'Pause 3:00' }).click();
   await expect(page.getByRole('timer')).toContainText('Pause');
   await page.clock.fastForward(170_000);
   await page.getByRole('timer').getByRole('button', { name: '+30 Sek.' }).click();
@@ -472,7 +549,7 @@ test('Pausentimer laeuft ueber die Uhrzeit weiter und meldet das Ende', async ({
 test('Backup: falscher Text wird abgelehnt, Einspielen ersetzt alles, alter Stand ist wiederherstellbar', async ({ page }) => {
   await begin(page);
   await openDay(page, 'A');
-  await fillCard(card(page, 'Kniebeuge (Langhantel)'), '100', [6]);
+  await fillCard(await choose(page, 'Beine', SQUAT), '100', [6]);
   await tab(page, 'Mehr');
   const download = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Als Datei sichern' }).click();
@@ -483,7 +560,7 @@ test('Backup: falscher Text wird abgelehnt, Einspielen ersetzt alles, alter Stan
 
   await importBackup(page, { rim: [{ id: 'dunk', cycle: 1, week: 1 }] });
   await openDay(page, 'A');
-  await expect(weight(card(page, 'Kniebeuge (Langhantel)'))).toHaveValue('');
+  await expect(page.locator('.exercise-pick.empty')).toHaveCount(7);
   await tab(page, 'Sprung');
   await expect(page.getByRole('button', { name: 'Dunk' })).toHaveAttribute('aria-pressed', 'true');
 
@@ -491,7 +568,7 @@ test('Backup: falscher Text wird abgelehnt, Einspielen ersetzt alles, alter Stan
   await page.getByRole('button', { name: 'Wiederherstellen' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Wiederherstellen' }).click();
   await openDay(page, 'A');
-  await expect(weight(card(page, 'Kniebeuge (Langhantel)'))).toHaveValue('100');
+  await expect(weight(card(page, SQUAT))).toHaveValue('100');
 });
 
 test('Wortmarke fuehrt zurueck zum Start; Reiter und offener Tag bleiben nach Neuladen', async ({ page }) => {

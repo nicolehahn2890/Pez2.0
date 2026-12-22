@@ -18,7 +18,6 @@ export function buildPlan(data: PlanData, days: DaysPerWeek): Plan {
         category: slot.cat,
         repRange: slot.range,
         sets: sets ?? slot.sets,
-        exercise: slot.exercise,
         ...(slot.focus && { focus: slot.focus }),
       };
     });

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { PlanRow } from '../../core/plan/types';
-import { text } from '../../i18n';
-import { slotLabel, type AppModel, type ExerciseInfo } from '../state/model';
+import { fmt, text } from '../../i18n';
+import { categoryLabel, type AppModel, type ExerciseInfo } from '../state/model';
 import { store } from '../state/store';
 import { Sheet } from './Sheet';
 import { Star } from './Star';
@@ -10,11 +10,12 @@ interface Props {
   model: AppModel;
   row: PlanRow;
   current: string;
+  /** Leer = Auswahl entfernen. */
   onPick: (exerciseId: string) => void;
   onClose: () => void;
 }
 
-/** Auswahl fuer eine Zeile: passende Uebungen zuerst (Empfehlungen oben, Fehlendes im Studio unten), dann der Rest der Muskelgruppe. */
+/** Auswahl fuer eine Zeile, alle Uebungen ihrer Muskelgruppe: passende Uebungen zuerst (Empfehlungen oben, Fehlendes im Studio unten), dann der Rest. */
 export function ExercisePicker({ model, row, current, onPick, onClose }: Props) {
   const t = text.picker;
   const [query, setQuery] = useState('');
@@ -40,12 +41,12 @@ export function ExercisePicker({ model, row, current, onPick, onClose }: Props) 
   };
 
   return (
-    <Sheet title={slotLabel(row)} onClose={onClose}>
+    <Sheet title={categoryLabel(row.category)} onClose={onClose}>
       <input className="input" type="search" placeholder={t.search} aria-label={t.search} value={query} onChange={(e) => setQuery(e.target.value)} />
       {shown.map((group, i) =>
         group.length ? (
           <div key={i}>
-            {i === 1 && <h3 className="field-label picker-other">{t.other}</h3>}
+            {row.focus && <h3 className={`field-label picker-group${i ? ' picker-other' : ''}`}>{i ? t.other : fmt(t.fits, { focus: text.focus[row.focus] })}</h3>}
             <ul className="picker-list">
               {group.map((e) => (
                 <li key={e.id}>
@@ -63,6 +64,11 @@ export function ExercisePicker({ model, row, current, onPick, onClose }: Props) 
         ) : null,
       )}
       {!shown.some((g) => g.length) && <p className="muted picker-empty">{t.none}</p>}
+      {current && (
+        <button type="button" className="btn-quiet btn-block picker-clear" onClick={() => onPick('')}>
+          {t.clear}
+        </button>
+      )}
       <div className="picker-custom">
         <label className="field-label" htmlFor="custom-name">
           {t.custom}

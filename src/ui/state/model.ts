@@ -5,14 +5,13 @@ import { countJumps, jumpItems, jumpStarted } from '../../core/jump/jump';
 import type { JumpItem, JumpMode, JumpRecord } from '../../core/jump/types';
 import { buildPlan } from '../../core/plan/buildPlan';
 import { exerciseData, jumpData, planData } from '../../core/plan/data';
-import { DAY_COUNTS, type CategoryId, type DaysPerWeek, type Exercise, type JumpUnit, type Plan, type PlanDay, type PlanRow, type Profile, type Week } from '../../core/plan/types';
+import { DAY_COUNTS, type CategoryId, type DaysPerWeek, type Exercise, type JumpUnit, type Plan, type PlanDay, type Profile, type Week } from '../../core/plan/types';
 import { roundMinutes, sessionMinutes } from '../../core/plan/validate';
 import { carryOver } from '../../core/progression/cycle';
 import { indexEntries, type EntryIndex } from '../../core/progression/entries';
 import { dayProgress, isBefore, latestWeek, type DayProgress, type Position } from '../../core/progression/position';
 import { rowState, type RowContext } from '../../core/progression/state';
 import { weekDays } from '../../core/progression/week';
-import { text } from '../../i18n';
 import type { StoredData } from '../../storage/interface';
 
 export interface ExerciseInfo extends Exercise {
@@ -43,14 +42,6 @@ export const weekOf = (model: AppModel, pos: Position): Week | undefined => mode
 
 export const planFor = (model: AppModel, pos: Position): Plan => model.plans[weekDays(model.data.weeks, pos.cycle, pos.week, model.profile.days)];
 
-/** Vorschlag der Zeile; fehlt die Ausstattung im Studio, die erste empfohlene Uebung, die dort geht. */
-export function proposalFor(model: AppModel, row: Pick<PlanRow, 'category' | 'focus' | 'exercise'>): string {
-  const usable = (e: ExerciseInfo | undefined) => !!e && e.equipment.every((q) => model.profile.equipment.includes(q));
-  if (usable(model.exercises.get(row.exercise))) return row.exercise;
-  const options = [...model.exercises.values()].filter((e) => !e.custom && e.category === row.category && (!row.focus || e.focus.includes(row.focus)) && usable(e));
-  return (options.find((e) => e.star) ?? options[0])?.id ?? row.exercise;
-}
-
 export function rowContext(model: AppModel, pos: Position): RowContext {
   const plan = planFor(model, pos);
   const key = `${pos.cycle}:${plan.days}`;
@@ -68,7 +59,6 @@ export function rowContext(model: AppModel, pos: Position): RowContext {
     loadOf: (id) => model.exercises.get(id)?.load ?? 'normal',
     isTimed: (id) => model.exercises.get(id)?.timed ?? false,
     carried: (slotId) => carriedMap[slotId],
-    proposal: (row) => proposalFor(model, row),
     skipped: new Set(plan.dayPlans.filter((d) => short.includes(d.letter)).flatMap((d) => d.rows.filter((r) => !d.short.includes(r.slotId)).map((r) => r.slotId))),
   };
 }
@@ -123,9 +113,6 @@ export function dayMinutes(model: AppModel, ctx: RowContext, day: PlanDay, pos: 
 export const isShortDay = (model: AppModel, pos: Position, day: PlanDay) => weekOf(model, pos)?.short?.includes(day.letter) ?? false;
 
 export const categoryLabel = (id: CategoryId) => planData.categories[id]?.label ?? id;
-
-/** Muskelgruppe der Zeile mit Schwerpunkt: "Rücken, Rudern". */
-export const slotLabel = (row: Pick<PlanRow, 'category' | 'focus'>) => (row.focus ? `${categoryLabel(row.category)}, ${text.focus[row.focus]}` : categoryLabel(row.category));
 
 export const exerciseName = (model: AppModel, id: string) => model.exercises.get(id)?.name ?? '';
 

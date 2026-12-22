@@ -1,19 +1,20 @@
 import { phaseOf, phaseUnits } from '../../core/jump/jump';
 import { jumpData, planData } from '../../core/plan/data';
 import type { Position } from '../../core/progression/position';
+import { rowState } from '../../core/progression/state';
 import { slotTrend } from '../../core/progression/trend';
 import { fmt, num, text } from '../../i18n';
 import { AppHeader } from '../components/AppHeader';
 import { Ball } from '../components/Ball';
 import { Check } from '../components/Check';
 import { tapRim } from '../state/actions';
-import { exerciseName, planFor, proposalFor, type AppModel } from '../state/model';
+import { categoryLabel, exerciseName, planFor, rowContext, type AppModel } from '../state/model';
 import './Jump.css';
 
-/** Kniebeuge von Tag A: Die Kraft dort ist die Grundlage fuer den Sprung. */
+/** Schwere Beinuebung von Tag A, am besten eine Kniebeuge: Die Kraft dort ist die Grundlage fuer den Sprung. */
 const STRENGTH_SLOT = 'legs_4-6_a';
 
-/** Sprungkraft ohne Zentimeter: Phase, was am Korb klappt, Kraftzuwachs in der Kniebeuge. */
+/** Sprungkraft ohne Zentimeter: Phase, was am Korb klappt, Kraftzuwachs in der Beinuebung von Tag A. */
 export function Jump({ model, pos }: { model: AppModel; pos: Position }) {
   const t = text.jump;
   const { index, phase } = phaseOf(jumpData, pos.week);
@@ -29,7 +30,8 @@ export function Jump({ model, pos }: { model: AppModel; pos: Position }) {
   const trend = slotTrend(model.index, planData.progression.cycleWeeks, { cycle: pos.cycle, slotId: STRENGTH_SLOT }, (id) => model.exercises.get(id)?.load ?? 'normal');
   const row = planFor(model, pos).dayPlans.flatMap((d) => d.rows).find((r) => r.slotId === STRENGTH_SLOT);
   // Ohne Zusatz in Klammern, damit der Zuwachs daneben passt: "Kniebeuge (Langhantel)" -> "Kniebeuge"
-  const strengthName = exerciseName(model, trend ? trend.latest.exerciseId : row ? proposalFor(model, row) : '').replace(/ \(.*\)$/, '');
+  const strengthId = trend ? trend.latest.exerciseId : row ? rowState(rowContext(model, pos), row, pos).exerciseId : '';
+  const strengthName = exerciseName(model, strengthId).replace(/ \(.*\)$/, '');
   const gain = trend?.unit === 'kg' ? trend.gain : null;
 
   return (
@@ -82,7 +84,7 @@ export function Jump({ model, pos }: { model: AppModel; pos: Position }) {
         <p className="next-label">{t.strength}</p>
         <div className="row-between">
           <h2 id="strength-title" className="card-title">
-            {strengthName}
+            {strengthName || categoryLabel(row?.category ?? '')}
           </h2>
           {gain !== null && trend?.since && (
             <span className={`pill pill-big ${gain > 0 ? 'status-w' : ''}`}>
@@ -90,7 +92,7 @@ export function Jump({ model, pos }: { model: AppModel; pos: Position }) {
             </span>
           )}
         </div>
-        {gain === null && <p className="muted-ink">{t.strengthEmpty}</p>}
+        {gain === null && <p className="muted-ink">{strengthId ? t.strengthEmpty : t.strengthChoose}</p>}
       </section>
     </main>
   );

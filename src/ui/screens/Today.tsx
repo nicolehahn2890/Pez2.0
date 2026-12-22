@@ -43,7 +43,7 @@ export function Today({ model, pos, today, onOpenDay, onGoToWeek }: Props) {
   const progress = plan.dayPlans.map((d) => progressOf(model, ctx, d, pos, today));
   // Erst Tage, die noch nicht begonnen sind; sind alle begonnen, der erste unvollstaendige
   const fresh = suggestDay(plan.dayPlans, (i) => !progress[i]?.started, model.data.games, today);
-  const suggestion = fresh.index !== null ? fresh : suggestDay(plan.dayPlans, (i) => (progress[i]?.done ?? 0) < (progress[i]?.total ?? 0), [], today);
+  const suggestion = fresh.index !== null ? fresh : suggestDay(plan.dayPlans, (i) => !progress[i]?.complete, [], today);
   const next = suggestion.index === null ? undefined : plan.dayPlans[suggestion.index];
   const nextProgress = next && progress[next.index];
   const stats = weekStats(ctx, plan.dayPlans, pos);
@@ -72,7 +72,7 @@ export function Today({ model, pos, today, onOpenDay, onGoToWeek }: Props) {
               <h1 id="next-day-title" className="next-title">
                 {fmt(t.dayTitle, { letter: next.letter, name: next.name })}
               </h1>
-              <p className="next-meta">{fmt(t.meta, { n: nextProgress.total, min: dayMinutes(model, ctx, next, pos, today) })}</p>
+              <p className="next-meta">{fmt(nextProgress.jump ? t.metaJump : t.meta, { n: nextProgress.total, min: dayMinutes(model, ctx, next, pos, today) })}</p>
               {suggestion.because && <p className="next-because">{suggestion.because === 'today' ? t.upperToday : t.upperTomorrow}</p>}
             </div>
           </section>
@@ -117,7 +117,7 @@ export function Today({ model, pos, today, onOpenDay, onGoToWeek }: Props) {
                 <span className="count-pill" style={{ color }}>
                   {p?.done ?? 0}/{p?.total ?? 0}
                 </span>
-                {p && p.done === p.total && (
+                {p?.complete && (
                   <span className="done-dot">
                     <Check />
                   </span>
