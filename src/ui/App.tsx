@@ -3,7 +3,6 @@ import { isoDate } from '../core/jump/dates';
 import type { Position } from '../core/progression/position';
 import { text } from '../i18n';
 import { TabBar } from './components/TabBar';
-import { DayView } from './screens/DayView';
 import { Jump } from './screens/Jump';
 import { More } from './screens/More';
 import { Progress } from './screens/Progress';
@@ -11,10 +10,10 @@ import { Today } from './screens/Today';
 import { Welcome } from './screens/Welcome';
 import { newProfile } from './state/actions';
 import { HomeContext } from './state/home';
-import { planFor, type AppModel } from './state/model';
+import type { AppModel } from './state/model';
 import { store, useAppState } from './state/store';
 import { useToday } from './state/today';
-import { useUiState } from './state/ui';
+import { useUiState, type UiState } from './state/ui';
 
 export function App() {
   const state = useAppState();
@@ -43,14 +42,14 @@ function Shell({ model, saveError }: { model: AppModel; saveError: boolean }) {
   const [ui, setUi] = useUiState();
   const today = useToday();
   const pos: Position = ui.cycle !== null && ui.week !== null ? { cycle: ui.cycle, week: ui.week } : model.latest;
-  const day = ui.day !== null && ui.tab === 'plan' ? planFor(model, pos).dayPlans[ui.day] : undefined;
 
-  useEffect(() => {
+  /** Andere Seite: von oben zeigen. Ein aufgeklappter Tag holt sich danach selbst ins Bild (Today). */
+  const go = (patch: Partial<UiState>) => {
     window.scrollTo(0, 0);
-  }, [ui.tab, ui.day]);
-
-  const goHome = () => setUi({ tab: 'plan', day: null });
-  const goToWeek = (p: Position) => setUi({ ...p, day: null });
+    setUi(patch);
+  };
+  const goHome = () => go({ tab: 'plan', day: null });
+  const goToWeek = (p: Position) => go({ ...p, day: null });
 
   return (
     <HomeContext.Provider value={goHome}>
@@ -59,18 +58,25 @@ function Shell({ model, saveError }: { model: AppModel; saveError: boolean }) {
           {text.app.saveError}
         </p>
       )}
-      {day ? (
-        <DayView key={`${pos.cycle}:${pos.week}:${day.index}`} model={model} pos={pos} day={day} today={today} restEndsAt={ui.restEndsAt} onRest={(restEndsAt) => setUi({ restEndsAt })} onBack={goHome} />
-      ) : ui.tab === 'jump' ? (
+      {ui.tab === 'jump' ? (
         <Jump model={model} pos={pos} />
       ) : ui.tab === 'progress' ? (
         <Progress model={model} pos={pos} onGoToWeek={goToWeek} />
       ) : ui.tab === 'more' ? (
         <More model={model} pos={pos} />
       ) : (
-        <Today model={model} pos={pos} today={today} onOpenDay={(d) => setUi({ day: d })} onGoToWeek={goToWeek} />
+        <Today
+          model={model}
+          pos={pos}
+          today={today}
+          openDay={ui.day}
+          onOpenDay={(day) => setUi({ day })}
+          onGoToWeek={goToWeek}
+          restEndsAt={ui.restEndsAt}
+          onRest={(restEndsAt) => setUi({ restEndsAt })}
+        />
       )}
-      <TabBar tab={ui.tab} onChange={(tab) => setUi(tab === 'plan' ? { tab, day: null } : { tab })} />
+      <TabBar tab={ui.tab} onChange={(tab) => go({ tab })} />
     </HomeContext.Provider>
   );
 }

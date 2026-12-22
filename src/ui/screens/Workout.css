@@ -1,15 +1,23 @@
-.day-top {
-  margin-bottom: 14px;
+/* Aufgeklappter Tag (steht in der Tagesfarbe, deshalb Text immer in Tinte) */
+.day-panel {
+  padding: 4px 9px 6px;
+  animation: dropIn var(--dur-drop) var(--ease);
 }
 
-.day-top .btn-quiet {
-  min-height: 44px;
+.day-panel > .section-title {
+  margin: 18px 0 8px;
+  font-size: 18px;
+  line-height: 24px;
 }
 
-.workout .screen-title {
-  margin-bottom: 14px;
-  font-size: 26px;
-  line-height: 32px;
+.day-panel > .fish-moment {
+  margin-top: 14px;
+}
+
+.day-close {
+  min-height: 48px;
+  margin: 16px 0 4px;
+  background: transparent;
 }
 
 .day-time {
@@ -26,16 +34,16 @@
   min-height: 44px;
 }
 
-.workout .section-title {
-  margin: 22px 0 10px;
-  font-size: 18px;
-  line-height: 24px;
+.day-time .muted {
+  color: var(--text);
+  font-weight: 600;
 }
 
 /* Sprungteil */
+/* Cyan, damit sich der Sprungteil von Tag A (pink) und Tag C (gelb) abhebt */
 .jump-card {
   padding: 14px;
-  background: var(--pink);
+  background: var(--cyan);
   border-radius: var(--r-lg);
 }
 
@@ -74,7 +82,7 @@
   text-align: left;
 }
 
-.jump-name h3 {
+.jump-name h5 {
   flex: 1;
   min-width: 0;
   font-size: var(--fs-body);
@@ -148,6 +156,10 @@
   gap: 11px;
 }
 
+.exercise-list > li {
+  min-width: 0;
+}
+
 .exercise-card {
   padding: 12px 12px 6px;
   background: var(--surface);
@@ -212,7 +224,7 @@
   align-items: center;
   justify-content: flex-end;
   gap: 6px;
-  max-width: 55%;
+  max-width: 50%;
 }
 
 .exercise-meta {
@@ -329,10 +341,6 @@
   margin-top: 4px;
 }
 
-.workout .fish-moment {
-  margin-top: 16px;
-}
-
 .rest-timer {
   position: sticky;
   bottom: calc(80px + env(safe-area-inset-bottom));
@@ -366,11 +374,44 @@
   flex-shrink: 0;
 }
 
-.picker-list {
+/* Klappt in der Karte unter dem Feld auf, die Liste scrollt fuer sich */
+.picker {
+  margin-top: 6px;
+  /* frei von Kopf und Reiterleiste */
+  scroll-margin: calc(env(safe-area-inset-top) + 190px) 0 calc(env(safe-area-inset-bottom) + 92px);
+  overflow: hidden;
+  background: var(--field-bg);
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--r-md);
+  box-shadow: var(--sh-sm);
+  animation: dropIn var(--dur-drop) var(--ease);
+}
+
+.picker-search {
+  padding: 8px;
+  background: var(--surface);
+  border-bottom: 2px solid var(--ink);
+}
+
+.picker-scroll {
+  max-height: 270px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.picker-scroll ul {
   list-style: none;
-  display: grid;
-  gap: 8px;
-  margin: 12px 0;
+}
+
+.picker-group {
+  position: sticky;
+  top: 0;
+  padding: 6px 12px;
+  background: var(--accent);
+  border-bottom: 1.5px solid var(--ink);
+  font-size: var(--fs-meta);
+  line-height: 16px;
+  font-weight: 700;
 }
 
 .picker-option {
@@ -379,43 +420,53 @@
   justify-content: space-between;
   gap: 8px;
   width: 100%;
-  min-height: 48px;
-  padding: 10px 12px;
+  min-height: 46px;
+  padding: 8px 12px;
   background: var(--field-bg);
-  border: 2px solid var(--ink);
-  border-radius: var(--r-md);
+  border: none;
+  border-bottom: 1.5px solid var(--ink);
   text-align: left;
   font-size: var(--fs-body);
   line-height: 19px;
   font-weight: 500;
 }
 
+.picker-option:focus-visible {
+  outline-offset: -4px;
+}
+
 .picker-option[aria-pressed='true'] {
-  background: var(--accent);
+  background: var(--action);
   font-weight: 700;
 }
 
 .picker-missing {
   display: block;
-}
-
-.picker-group {
-  margin: 14px 0 -4px;
-}
-
-.picker-other {
-  margin-top: 18px;
-}
-
-.picker-clear {
-  margin-bottom: 12px;
+  font-size: var(--fs-meta);
+  line-height: 16px;
+  color: var(--text-mid);
 }
 
 .picker-empty {
-  padding: 12px 4px;
+  padding: 14px 12px;
+  font-size: var(--fs-body);
 }
 
-.picker-custom {
-  padding-top: 12px;
-  border-top: 2px dashed var(--ink);
+.picker-foot {
+  margin-top: -1.5px;
+  padding: 0 12px;
+  background: var(--surface);
+  border-top: 2px solid var(--ink);
+}
+
+.picker-foot summary {
+  min-height: 44px;
+  font-size: var(--fs-label);
+  line-height: 44px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.picker-foot .row {
+  padding-bottom: 12px;
 }

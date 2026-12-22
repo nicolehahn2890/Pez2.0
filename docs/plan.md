@@ -1,33 +1,88 @@
 # Trainingsplan
 
-Sätze x Wiederholungen. **Der Plan gibt nur die Muskelgruppe vor, die Übung wird in der App gewählt** (wie in Peach). In Klammern steht der Schwerpunkt der Zeile: Er sortiert die Auswahl, passende Übungen stehen oben, Empfehlungen haben einen Stern. Belege: `docs/recherche.md`.
+Sätze x Wiederholungen. **Der Plan gibt nur die Muskelgruppe vor, die Übung wird in der App gewählt** (wie in Peach). Der Schwerpunkt der Zeile sortiert die Auswahl: Passende Übungen stehen oben, Empfehlungen haben einen Stern. Belege: `docs/recherche.md`.
+
+## Sätze pro Woche je Muskel
+
+Gezählt wird jede Muskelpartie einzeln: Hauptmuskel 1 Satz, mitarbeitender Muskel 0,5 (so zählt auch Pelland 2026). Fett sind die Partien, auf die das Ziel V-Form gerichtet ist.
+
+| Muskel | 3 Tage | 4 Tage | 5 Tage | Zielbereich (3 Tage: Untergrenze) |
+|---|---|---|---|---|
+| **Seitliche Schulter** | 13 | 14 | 19,5 | 12 bis 20 |
+| **Hintere Schulter** | 11 | 12 | 13 | 12 bis 20 (ab 10) |
+| **Latissimus** | 12 | 15 | 18 | 12 bis 20 |
+| **Oberer Rücken** | 15,5 | 16 | 19 | 12 bis 20 |
+| **Bauch** | 11 | 14 | 16 | 12 bis 20 (ab 10) |
+| Brust | 8 | 10 | 10 | 10 bis 16 (ab 8) |
+| Quadrizeps | 8 | 11 | 11 | 10 bis 16 (ab 8) |
+| Bizeps | 11 | 14 | 18 | 10 bis 20 |
+| Trizeps | 9 | 13 | 16,5 | 10 bis 20 (ab 8) |
+| Vordere Schulter | 8 | 9 | 12 | 8 bis 14 |
+| Beinbeuger | 4 | 8 | 8 | 8 bis 14 (ab 4) |
+| Waden | 3 | 8 | 8 | 8 bis 14 (ab 3) |
+
+So kommen die Zielbereiche zustande:
+
+- **Schultern, Rücken, Bauch: 12 bis 20.** Der bei Trainierten am besten belegte Bereich. Gemessen wurde er an Oberschenkel und Armen, für Rücken, Schultern und Bauch ist er übertragen. Ab 18 bis 20 Sätzen wird der Zusatznutzen klein.
+- **Brust und Quadrizeps: 10 bis 16, Arme 10 bis 20.** Ab ca. 10 Sätzen ist Muskelaufbau gut belegt. Diese Partien sollen wachsen, aber nicht auf Kosten von Rücken und Schultern.
+- **Beinbeuger und Waden: 8 bis 14, vordere Schulter 8 bis 14.** Unterer Rand. Die vordere Schulter arbeitet bei jedem Drücken mit.
+- **3-Tage-Woche:** Die Zeit reicht nicht für alles. Schultern und Rücken bleiben im Zielbereich. Beinbeuger (4) und Waden (3) werden nur gehalten, nicht aufgebaut.
+- **Je Einheit höchstens 11 Sätze pro Muskel**, darüber ist kein Zusatznutzen erkennbar. Im Plan sind es höchstens 8.
+- Der bisherige Umfang der Person ist nicht bekannt. Liegt er höher, passen 5 Tage oder Zusatzsätze (bis 5 je Übung).
+
+`src/core/plan/validate.ts` prüft diese Bereiche für jede Wochenart.
 
 ## Standardwoche: 4 Tage
 
-Jeder Tag hat **7 Kraftübungen**. Der Sprungteil kommt dazu und zählt nicht mit.
+Jeder Tag hat **7 Kraftübungen**. Der Sprungteil kommt dazu und zählt nicht mit. Zusammen 106 Sätze.
 
 | Tag A: Sprung, Beine & Arme | Tag B: Rücken & Schultern | Tag C: Sprung, Beine & Rücken | Tag D: Schultern, Brust & Rücken |
 |---|---|---|---|
 | Sprungteil | Schulter-Aufwärmen | Sprungteil | Schulter-Aufwärmen |
-| Beine (Kniebeuge) 4 x 4-6 | Rücken (von oben ziehen) 4 x 6-10 | Beine (einbeinig) 3 x 6-10 | Schultern (Drücken) 3 x 6-10 |
-| Beinbeuger 3 x 8-12 | Brust (Schrägbank) 4 x 6-10 | Rückenstrecker 3 x 8-12 | Rücken (von oben ziehen) 3 x 8-12 |
-| Schultern (Seitheben) 3 x 12-15 | Rücken (Rudern) 3 x 8-12 | Rücken (Rudern) 3 x 8-12 | Brust (Drücken) 3 x 8-12 |
-| Waden 3 x 8-12 | Schultern (Seitheben) 4 x 12-15 | Rücken (Überzug) 3 x 8-12 | Rücken (Rudern) 3 x 8-12 |
-| Bizeps 2 x 8-12 | Schultern (hintere) 3 x 12-15 | Schultern (hintere) 3 x 12-15 | Schultern (Seitheben) 3 x 12-15 |
-| Trizeps 2 x 8-12 | Bizeps 2 x 8-12 | Waden 3 x 12-15 | Trizeps 2 x 8-12 |
-| Bauch 3 x 8-12 | Bauch 3 x 8-12 | Bauch 3 x 8-12 | Bauch 4 x 8-12 |
-| 20 Sätze, ca. 87 Min. | 23 Sätze, ca. 84 Min. | 21 Sätze, ca. 84 Min. | 21 Sätze, ca. 77 Min. |
-
-**85 Sätze pro Woche.** Anteilig gezählt: Schultern 22,5 (davon 10 Seitheben), Rücken 19, Bauch 13, Bizeps 12, Trizeps 9, Quadrizeps 7, Brust 7, Waden 6, Beinbeuger 6.
+| Beine 4 x 4-6 | Latissimus 4 x 6-10 | Beine (einbeinig) 4 x 6-10 | Vordere Schulter 4 x 6-10 |
+| Beinbeuger 4 x 8-12 | Obere Brust 5 x 6-10 | Beinbeuger & unterer Rücken 4 x 8-12 | Latissimus 4 x 8-12 |
+| Seitliche Schulter 4 x 12-15 | Oberer Rücken 4 x 8-12 | Latissimus 3 x 8-12 | Brust 5 x 8-12 |
+| Waden 4 x 8-12 | Seitliche Schulter 4 x 12-15 | Hintere Schulter 4 x 12-15 | Oberer Rücken 4 x 8-12 |
+| Bizeps 3 x 8-12 | Hintere Schulter 4 x 12-15 | Quadrizeps 3 x 8-12 | Seitliche Schulter 4 x 12-15 |
+| Trizeps 3 x 8-12 | Bizeps 3 x 8-12 | Waden 4 x 12-15 | Trizeps 3 x 8-12 |
+| Bauch 3 x 8-12 | Bauch 3 x 8-12 | Bauch 4 x 8-12 | Bauch 4 x 8-12 |
+| **25 Sätze, ca. 90 Min.** | **27 Sätze, ca. 85 Min.** | **26 Sätze, ca. 90 Min.** | **28 Sätze, ca. 85 Min.** |
 
 Nicht im Plan und nicht in der Auswahl: Hip Thrust, Glute Bridge, Kickbacks, Abduktion, Adduktion. Klassisches Kreuzheben steht in der Auswahl, hat aber keinen Stern.
 
+**Pausen:** 3 Min. bei 4 bis 6 Wiederholungen, 2 Min. bei 6 bis 10, 90 Sek. bei allem darüber. Für Muskelaufbau ist über ca. 90 Sekunden kein weiterer Vorteil belegt, so passen mehr Sätze in 90 Minuten.
+
 ## Andere Wochen
 
-Jede einzelne Woche lässt sich umstellen.
+Jede einzelne Woche lässt sich umstellen. Auch hier hat jeder Tag 7 Kraftübungen.
 
-- **3 Tage** (64 Sätze, 82 bis 88 Min. je Tag, je 7 Kraftübungen): Schultern 19, Rücken 14, Bauch 10.
-- **5 Tage** (102 Sätze, je 7 Kraftübungen): wie 4 Tage mit etwas weniger Brust (Tag B 3 Sätze) und Rudern (Tag C 2 Sätze), dazu Tag E mit Rücken (von oben ziehen) 3, Rücken (Rudern) 2, Schultern (Drücken) 3, Schultern (Seitheben) 4, Bizeps 2, Trizeps 2, Bauch 3. 69 bis 87 Min. je Tag. Ergibt Schultern 29, Rücken 23, Bauch 16. Der Zusatznutzen wird in diesem Bereich kleiner.
+### 3 Tage (78 Sätze)
+
+| Tag A: Sprung, Beine & Oberkörper | Tag B: Schultern, Brust & Rücken | Tag C: Sprung, Rücken & Schultern |
+|---|---|---|
+| Sprungteil | Schulter-Aufwärmen | Sprungteil |
+| Beine 4 x 4-6 | Vordere Schulter 4 x 6-10 | Beine (einbeinig) 4 x 6-10 |
+| Latissimus 4 x 6-10 | Oberer Rücken 4 x 8-12 | Beinbeuger & unterer Rücken 4 x 8-12 |
+| Seitliche Schulter 4 x 12-15 | Obere Brust 5 x 6-10 | Latissimus 4 x 8-12 |
+| Brust 3 x 8-12 | Seitliche Schulter 4 x 12-15 | Oberer Rücken 4 x 8-12 |
+| Trizeps 3 x 8-12 | Hintere Schulter 4 x 12-15 | Seitliche Schulter 3 x 12-15 |
+| Waden 3 x 12-15 | Bizeps 3 x 8-12 | Hintere Schulter 3 x 12-15 |
+| Bauch 3 x 8-12 | Bauch 4 x 8-12 | Bauch 4 x 8-12 |
+| **24 Sätze, ca. 90 Min.** | **28 Sätze, ca. 90 Min.** | **26 Sätze, ca. 90 Min.** |
+
+### 5 Tage (123 Sätze)
+
+| Tag A: Sprung, Beine & Arme | Tag B: Rücken & Schultern | Tag C: Sprung, Beine & Rücken | Tag D: Schultern, Brust & Rücken | Tag E: Oberkörper extra |
+|---|---|---|---|---|
+| Sprungteil | Schulter-Aufwärmen | Sprungteil | Schulter-Aufwärmen | Schulter-Aufwärmen |
+| Beine 4 x 4-6 | Latissimus 4 x 6-10 | Beine (einbeinig) 4 x 6-10 | Vordere Schulter 4 x 6-10 | Latissimus 3 x 8-12 |
+| Beinbeuger 4 x 8-12 | Obere Brust 5 x 6-10 | Beinbeuger & unterer Rücken 4 x 8-12 | Latissimus 3 x 8-12 | Oberer Rücken 3 x 8-12 |
+| Seitliche Schulter 4 x 12-15 | Oberer Rücken 4 x 8-12 | Latissimus 3 x 8-12 | Brust 5 x 8-12 | Vordere Schulter 3 x 8-12 |
+| Waden 4 x 8-12 | Seitliche Schulter 4 x 12-15 | Hintere Schulter 4 x 12-15 | Oberer Rücken 3 x 8-12 | Seitliche Schulter 4 x 12-15 |
+| Bizeps 3 x 8-12 | Hintere Schulter 4 x 12-15 | Quadrizeps 3 x 8-12 | Seitliche Schulter 4 x 12-15 | Bizeps 2 x 8-12 |
+| Trizeps 3 x 8-12 | Bizeps 3 x 8-12 | Waden 4 x 12-15 | Trizeps 3 x 8-12 | Trizeps 2 x 8-12 |
+| Bauch 3 x 8-12 | Bauch 3 x 8-12 | Bauch 4 x 8-12 | Bauch 3 x 8-12 | Bauch 3 x 8-12 |
+| **25 Sätze, ca. 90 Min.** | **27 Sätze, ca. 85 Min.** | **26 Sätze, ca. 90 Min.** | **25 Sätze, ca. 80 Min.** | **20 Sätze, ca. 65 Min.** |
 
 ## Steigerung
 

@@ -1,5 +1,5 @@
 // Prueft Plan und Uebungsbibliothek gegen data/plan.json: Dauer jeder Einheit, Saetze je Muskel und Einheit,
-// Zeilen je Tag und je Kategorie, Haeufigkeit und Mindestvolumen der Prio-3-Muskeln, Wochenziele, Kurzfassung.
+// Zeilen je Tag und je Kategorie, Wochenziele je Muskelpartie, Haeufigkeit der wichtigsten Partien, Kurzfassung.
 import type { CategoryDef, ExercisesData, Plan, PlanData, PlanDay, PlanRow, SlotDef, Timing } from './types';
 
 type Counted = Pick<PlanRow, 'category' | 'focus' | 'sets'>;
@@ -42,7 +42,6 @@ export function validatePlan(data: PlanData, plan: Plan): string[] {
   const { limits, categories, ranges, timing, targets } = data;
   const issues: string[] = [];
   const error = (message: string) => issues.push(`${plan.days} Tage: ${message}`);
-  const frequency = new Map<string, Set<number>>();
   const names = new Set<string>();
 
   for (const day of plan.dayPlans) {
@@ -52,7 +51,7 @@ export function validatePlan(data: PlanData, plan: Plan): string[] {
 
     const minutes = sessionMinutes(day.rows, timing, startMinutes(day, timing));
     const [min, max] = limits.sessionMinutes;
-    if (minutes < min || minutes > max) error(`${at}: ${minutes.toFixed(1)} Min. (${min}-${max})`);
+    if (roundMinutes(minutes) < min || roundMinutes(minutes) > max) error(`${at}: ${minutes.toFixed(1)} Min. (${min}-${max})`);
     const [fewest, most] = limits.exercisesPerSession;
     if (day.rows.length < fewest || day.rows.length > most) error(`${at}: ${day.rows.length} Kraftuebungen (${fewest}-${most})`);
 
@@ -62,7 +61,6 @@ export function validatePlan(data: PlanData, plan: Plan): string[] {
       if (!ranges.includes(row.repRange)) error(`${at}: Bereich ${row.repRange} unbekannt`);
       if (row.sets > limits.maxSetsPerSlot) error(`${row.slotId}: ${row.sets} Saetze > ${limits.maxSetsPerSlot}`);
       perCategory.set(row.category, (perCategory.get(row.category) ?? 0) + 1);
-      frequency.set(row.category, (frequency.get(row.category) ?? new Set()).add(day.index));
     }
     for (const [cat, n] of perCategory) {
       const max = categories[cat]?.maxPerDay ?? 1;
@@ -83,18 +81,14 @@ export function validatePlan(data: PlanData, plan: Plan): string[] {
 
   const weekly = weeklyMuscles(data, plan);
   for (const muscle of Object.keys(weekly)) if (!targets[muscle]) error(`${muscle}: kein Wochenziel`);
-  for (const [muscle, [min, max]] of Object.entries(targets)) {
+  for (const [muscle, [standard, max]] of Object.entries(targets)) {
+    const min = (plan.days === 3 ? data.targetMinThreeDays[muscle] : undefined) ?? standard;
     const value = weekly[muscle] ?? 0;
     if (value < min || value > max) error(`${muscle}: ${value} anteilige Saetze pro Woche (${min}-${max})`);
   }
-  for (const [id, cat] of Object.entries(categories)) {
-    if (cat.priority !== 3) continue;
-    const times = frequency.get(id)?.size ?? 0;
-    if (times < limits.minFrequencyPrio3) error(`Prio 3 ${id} nur ${times}x pro Woche`);
-    for (const [muscle, share] of Object.entries(cat.muscles)) {
-      const value = weekly[muscle] ?? 0;
-      if (share === 1 && value < limits.minWeeklySetsPrio3) error(`Prio 3 ${id}: ${muscle} ${value} < ${limits.minWeeklySetsPrio3}`);
-    }
+  for (const muscle of data.priorityMuscles) {
+    const direct = plan.dayPlans.filter((d) => d.rows.some((r) => musclesOf(categories, r)[muscle] === 1)).length;
+    if (direct < limits.minFrequencyPriority) error(`${muscle} nur ${direct}x pro Woche direkt trainiert`);
   }
   return issues;
 }

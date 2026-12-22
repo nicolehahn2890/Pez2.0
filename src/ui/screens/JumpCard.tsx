@@ -31,9 +31,9 @@ export function JumpCard({ model, pos, jump, today, onRest }: Props) {
   return (
     <section className="card jump-card" aria-labelledby="jump-title">
       <div className="row-between">
-        <h2 id="jump-title" className="card-title">
+        <h4 id="jump-title" className="card-title">
           {t.title}
-        </h2>
+        </h4>
         {badge && (
           <span className="pill pill-ball">
             <Ball size={14} />
@@ -60,7 +60,7 @@ export function JumpCard({ model, pos, jump, today, onRest }: Props) {
         return (
           <article key={exercise.id} className="jump-item">
             <button type="button" className="jump-name" aria-expanded={open} onClick={() => setTip(open ? null : exercise.id)}>
-              <h3>{exercise.name}</h3>
+              <h5>{exercise.name}</h5>
               <span className="jump-sets">{fmt(exercise.perLeg ? t.perLeg : t.sets, { sets, reps })}</span>
               <Chevron open={open} />
             </button>

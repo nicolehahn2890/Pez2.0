@@ -145,22 +145,32 @@
   gap: 9px;
 }
 
+/* Ein Tag: Zeile zum Antippen, darunter klappt der Inhalt in der Tagesfarbe auf */
+.day-item {
+  min-width: 0;
+  /* Hoehe des klebenden Kopfes, damit die Zeile nicht darunter verschwindet */
+  scroll-margin-top: calc(max(12px, env(safe-area-inset-top)) + 74px);
+  background: var(--surface);
+  border: var(--border-w) solid var(--ink);
+  border-radius: 14px;
+  box-shadow: var(--sh-sm);
+}
+
+.day-item:has(> h3 > .day-row:active) {
+  box-shadow: var(--sh-press);
+}
+
 .day-row {
   display: flex;
   align-items: center;
   gap: 12px;
   width: 100%;
-  min-height: 57px;
-  padding: 10px 12px;
-  background: var(--surface);
-  border: var(--border-w) solid var(--ink);
-  border-radius: 14px;
-  box-shadow: var(--sh-sm);
+  min-height: 52px;
+  padding: 8px 12px;
+  background: none;
+  border: none;
+  border-radius: 12px;
   text-align: left;
-}
-
-.day-row:active {
-  box-shadow: var(--sh-press);
 }
 
 .day-letter {
@@ -169,6 +179,7 @@
   place-items: center;
   width: 32px;
   height: 32px;
+  background: var(--surface);
   border: var(--border-w) solid var(--ink);
   border-radius: var(--r-round);
   font-family: var(--font-display);

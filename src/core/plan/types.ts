@@ -7,8 +7,7 @@ export type DaysPerWeek = (typeof DAY_COUNTS)[number];
 export type CategoryId = string;
 /** Wdh.-Bereich als "min-max" aus data/plan.json `ranges` (z. B. "8-12"). */
 export type RepRange = string;
-export type Priority = 1 | 2 | 3;
-export const FOCI = ['squat', 'single', 'vertical', 'horizontal', 'pullover', 'press', 'incline', 'lateral', 'rear'] as const;
+export const FOCI = ['squat', 'single', 'vertical', 'horizontal', 'pullover', 'press', 'incline', 'lateral', 'rear', 'extension', 'hinge'] as const;
 export type Focus = (typeof FOCI)[number];
 
 /** Erste oder zweite Sprungeinheit der Woche. */
@@ -18,10 +17,11 @@ export type JumpUnit = 1 | 2;
 
 export interface CategoryDef {
   label: string;
-  priority: Priority;
+  /** Genauere Muskelgruppe fuer Zeilen mit diesem Schwerpunkt (z. B. "Hintere Schulter"); sonst gilt label. */
+  focusLabels?: Partial<Record<Focus, string>>;
   /** Zeilen dieser Kategorie, die an einem Tag stehen duerfen. */
   maxPerDay: number;
-  /** Anteilige Zaehlung je Muskel (Hauptmuskel 1, Mitarbeit 0,5). */
+  /** Anteilige Zaehlung je Muskelpartie (Hauptmuskel 1, Mitarbeit 0,5). */
   muscles: Record<string, number>;
   /** Abweichende Zaehlung fuer Zeilen mit diesem Schwerpunkt (z. B. Schulterdruecken mit Trizeps). */
   focusMuscles?: Partial<Record<Focus, Record<string, number>>>;
@@ -43,9 +43,8 @@ export interface Limits {
   sessionMinutes: [number, number];
   /** Kraftuebungen jeder normalen Einheit [min, max]. */
   exercisesPerSession: [number, number];
-  /** Prio-3-Muskeln: Mindesthaeufigkeit und anteilige Mindestsaetze pro Woche. */
-  minFrequencyPrio3: number;
-  minWeeklySetsPrio3: number;
+  /** An so vielen Tagen pro Woche muessen die Muskeln aus priorityMuscles direkt trainiert werden. */
+  minFrequencyPriority: number;
 }
 
 export interface ProgressionRules {
@@ -91,8 +90,12 @@ export interface PlanData {
   shortMaxMinutes: number;
   shoulderWarmup: string[];
   categories: Record<CategoryId, CategoryDef>;
-  /** Wochenziele je Muskel (anteilig) als [min, max]; jede Wochenart muss darin liegen. */
+  /** Muskelpartien, auf die das Ziel (V-Form) gerichtet ist. */
+  priorityMuscles: string[];
+  /** Saetze pro Woche je Muskelpartie (anteilig) als [min, max]; jede Wochenart muss darin liegen. */
   targets: Record<string, [number, number]>;
+  /** Niedrigere Untergrenzen der 3-Tage-Woche: Dort reicht die Zeit nicht fuer alle Muskeln. */
+  targetMinThreeDays: Record<string, number>;
   slots: SlotDef[];
   weeks: Record<`${DaysPerWeek}`, { days: TemplateDayDef[] }>;
 }

@@ -8,7 +8,6 @@
     "saveError": "Speichern ist fehlgeschlagen. Lade die Seite neu und prüfe dein Backup."
   },
   "common": {
-    "back": "Zurück",
     "cancel": "Abbrechen",
     "close": "Schließen",
     "days": "{n} Tage"
@@ -111,8 +110,8 @@
     "strengthSame": "wie in Woche {week}"
   },
   "workout": {
-    "context": "Tag {letter}, Woche {week}",
     "strength": "Kraft",
+    "close": "Tag {letter} zuklappen",
     "shoulderWarmup": "Schultern aufwärmen (ca. {min} Min.)",
     "time": "Zeit heute",
     "timeNormal": "Normal",
@@ -187,7 +186,9 @@
     "press": "Drücken",
     "incline": "Schrägbank",
     "lateral": "Seitheben",
-    "rear": "hintere Schulter"
+    "rear": "hintere Schulter",
+    "extension": "Beinstrecker",
+    "hinge": "Hüftbeuge"
   },
   "picker": {
     "search": "Suchen",

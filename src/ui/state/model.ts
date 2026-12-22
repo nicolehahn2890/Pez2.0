@@ -5,7 +5,7 @@ import { countJumps, jumpItems, jumpStarted } from '../../core/jump/jump';
 import type { JumpItem, JumpMode, JumpRecord } from '../../core/jump/types';
 import { buildPlan } from '../../core/plan/buildPlan';
 import { exerciseData, jumpData, planData } from '../../core/plan/data';
-import { DAY_COUNTS, type CategoryId, type DaysPerWeek, type Exercise, type JumpUnit, type Plan, type PlanDay, type Profile, type Week } from '../../core/plan/types';
+import { DAY_COUNTS, type CategoryId, type DaysPerWeek, type Exercise, type JumpUnit, type Plan, type PlanDay, type PlanRow, type Profile, type Week } from '../../core/plan/types';
 import { roundMinutes, sessionMinutes } from '../../core/plan/validate';
 import { carryOver } from '../../core/progression/cycle';
 import { indexEntries, type EntryIndex } from '../../core/progression/entries';
@@ -113,6 +113,9 @@ export function dayMinutes(model: AppModel, ctx: RowContext, day: PlanDay, pos: 
 export const isShortDay = (model: AppModel, pos: Position, day: PlanDay) => weekOf(model, pos)?.short?.includes(day.letter) ?? false;
 
 export const categoryLabel = (id: CategoryId) => planData.categories[id]?.label ?? id;
+
+/** Muskelgruppe einer Zeile, so genau wie der Plan sie meint ("Hintere Schulter" statt "Schultern"). */
+export const muscleLabel = (row: Pick<PlanRow, 'category' | 'focus'>) => (row.focus && planData.categories[row.category]?.focusLabels?.[row.focus]) || categoryLabel(row.category);
 
 export const exerciseName = (model: AppModel, id: string) => model.exercises.get(id)?.name ?? '';
 

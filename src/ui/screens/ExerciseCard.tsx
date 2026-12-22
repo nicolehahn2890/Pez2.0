@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { planData } from '../../core/plan/data';
 import type { Entry, PlanRow } from '../../core/plan/types';
 import { filledReps, repZone } from '../../core/progression/compare';
@@ -16,7 +16,7 @@ import { PlusMinus } from '../components/PlusMinus';
 import { Sheet } from '../components/Sheet';
 import { StatusPill } from '../components/StatusPill';
 import { entryForEdit, saveEntry, withExtraSets, withReps } from '../state/actions';
-import { categoryLabel, exerciseName, incrementFor, type AppModel } from '../state/model';
+import { exerciseName, incrementFor, muscleLabel, type AppModel } from '../state/model';
 import { store } from '../state/store';
 
 interface Props {
@@ -26,6 +26,9 @@ interface Props {
   day: number;
   row: PlanRow;
   today: string;
+  /** Uebungsauswahl dieser Zeile ist aufgeklappt. */
+  picking: boolean;
+  onPicking: (open: boolean) => void;
   onRest: (seconds: number) => void;
 }
 
@@ -36,19 +39,20 @@ const t = text.workout;
  * Eine Zeile im Kraftteil: Der Plan gibt Muskelgruppe, Saetze und Wiederholungen vor, die Uebung waehlt man selbst.
  * Danach: ein Gewicht, je Satz die Wiederholungen, darunter Pause und alles Weitere zum Aufklappen.
  */
-export function ExerciseCard({ model, ctx, pos, day, row, today, onRest }: Props) {
+export function ExerciseCard({ model, ctx, pos, day, row, today, picking, onPicking, onRest }: Props) {
   const [open, setOpen] = useState(false);
-  const [picker, setPicker] = useState(false);
   const [pending, setPending] = useState<string | null>(null);
+  const pickButton = useRef<HTMLButtonElement>(null);
 
   const st = rowState(ctx, row, pos);
   const ex = model.exercises.get(st.exerciseId);
   const chosen = !!st.exerciseId;
-  const category = categoryLabel(row.category);
+  const muscle = muscleLabel(row);
   const name = exerciseName(model, st.exerciseId);
   const prev = st.previous?.entry;
   const note = model.data.notes.find((n) => n.exerciseId === st.exerciseId);
   const panelId = `panel-${row.slotId}`;
+  const pickerId = `picker-${row.slotId}`;
   const restSeconds = planData.timing.restSeconds[st.repRange] ?? 0;
   const suggested = st.increaseDue && prev ? suggestWeight(prev.weight, incrementFor(model, st.exerciseId), st.load) : null;
 
@@ -60,8 +64,12 @@ export function ExerciseCard({ model, ctx, pos, day, row, today, onRest }: Props
     edit((e) => withExtraSets(e, extraSets, total));
   };
 
+  const closePicker = () => {
+    onPicking(false);
+    pickButton.current?.focus({ preventScroll: true });
+  };
   const pick = (next: string) => {
-    setPicker(false);
+    closePicker();
     const decision = exerciseChange(getEntry(model.index, pos.cycle, pos.week, row.slotId), pos.week, st.inheritedExerciseId, next);
     if (decision === 'ask') setPending(next);
     else if (decision === 'set') edit((e) => applyExercise(e, next, false, st.inheritedExerciseId));
@@ -79,7 +87,7 @@ export function ExerciseCard({ model, ctx, pos, day, row, today, onRest }: Props
   return (
     <li className={`exercise-card${st.skipped && !st.started ? ' optional' : ''}`}>
       <div className="exercise-head">
-        <h3 className="exercise-group">{category}</h3>
+        <h5 className="exercise-group">{muscle}</h5>
         <span className="exercise-badges">
           {st.once && <span className="pill pill-dashed">{t.once}</span>}
           {st.status ? (
@@ -94,16 +102,21 @@ export function ExerciseCard({ model, ctx, pos, day, row, today, onRest }: Props
           )}
         </span>
       </div>
-      <button
-        type="button"
-        className={`exercise-pick${chosen ? '' : ' empty'}`}
-        aria-haspopup="dialog"
-        aria-label={chosen ? fmt(t.swapAria, { name }) : fmt(t.chooseAria, { group: category })}
-        onClick={() => setPicker(true)}
-      >
-        {chosen ? name : t.choose}
-        <Chevron open={false} />
-      </button>
+      <div onKeyDown={(e) => picking && e.key === 'Escape' && closePicker()}>
+        <button
+          type="button"
+          ref={pickButton}
+          className={`exercise-pick${chosen ? '' : ' empty'}`}
+          aria-expanded={picking}
+          aria-controls={picking ? pickerId : undefined}
+          aria-label={chosen ? fmt(t.swapAria, { name }) : fmt(t.chooseAria, { group: muscle })}
+          onClick={() => onPicking(!picking)}
+        >
+          {chosen ? name : t.choose}
+          <Chevron open={picking} />
+        </button>
+        {picking && <ExercisePicker id={pickerId} label={fmt(t.chooseAria, { group: muscle })} model={model} row={row} current={st.exerciseId} onPick={pick} />}
+      </div>
       <p className="exercise-meta">
         {[st.totalSets === 1 ? t.set : fmt(t.sets, { sets: st.totalSets }), st.timed ? t.hold : fmt(t.reps, { range: range(st.repRange) }), lastText(st)].filter(Boolean).join(', ')}
         {st.increaseDue && <strong className="exercise-suggest">{suggestText(st, suggested)}</strong>}
@@ -187,8 +200,6 @@ export function ExerciseCard({ model, ctx, pos, day, row, today, onRest }: Props
           )}
         </>
       )}
-
-      {picker && <ExercisePicker model={model} row={row} current={st.exerciseId} onPick={pick} onClose={() => setPicker(false)} />}
 
       {pending !== null && (
         <Sheet title={text.change.title} onClose={() => setPending(null)}>

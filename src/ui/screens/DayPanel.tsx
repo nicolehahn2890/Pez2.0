@@ -1,12 +1,11 @@
+import { useState } from 'react';
 import { planData } from '../../core/plan/data';
 import type { PlanDay, PlanRow } from '../../core/plan/types';
 import type { Position } from '../../core/progression/position';
 import { rowState, weekStats } from '../../core/progression/state';
 import { fmt, text } from '../../i18n';
-import { AppHeader } from '../components/AppHeader';
-import { Arrow } from '../components/Arrow';
+import { Chevron } from '../components/Chevron';
 import { FishMoment } from '../components/FishMoment';
-import { RestTimer } from '../components/RestTimer';
 import { setShort } from '../state/actions';
 import { dayMinutes, isShortDay, jumpOfDay, progressOf, rowContext, type AppModel } from '../state/model';
 import { ExerciseCard } from './ExerciseCard';
@@ -18,17 +17,18 @@ interface Props {
   pos: Position;
   day: PlanDay;
   today: string;
-  restEndsAt: number | null;
-  onRest: (endsAt: number | null) => void;
-  onBack: () => void;
+  onRest: (endsAt: number) => void;
+  onClose: () => void;
 }
 
 /** Ende einer Pause als Zeitstempel (ausserhalb der Komponente, damit das Rendern rein bleibt). */
 const until = (seconds: number) => Date.now() + seconds * 1000;
 
-/** Trainingstag: erst der Sprungteil, dann je Zeile eine Muskelgruppe, die Uebung waehlt man selbst. */
-export function DayView({ model, pos, day, today, restEndsAt, onRest, onBack }: Props) {
+/** Inhalt eines aufgeklappten Tages: erst der Sprungteil, dann je Zeile eine Muskelgruppe, die Uebung waehlt man selbst. */
+export function DayPanel({ model, pos, day, today, onRest, onClose }: Props) {
   const t = text.workout;
+  /** Zeile mit aufgeklappter Uebungsauswahl; hoechstens eine. */
+  const [picking, setPicking] = useState<string | null>(null);
   const ctx = rowContext(model, pos);
   const jump = jumpOfDay(model, pos, day, today);
   const progress = progressOf(model, ctx, day, pos, today);
@@ -41,22 +41,23 @@ export function DayView({ model, pos, day, today, restEndsAt, onRest, onBack }: 
   };
   const rest = day.rows.filter(optional);
 
-  const card = (row: PlanRow) => <ExerciseCard key={row.slotId} model={model} ctx={ctx} pos={pos} day={day.index} row={row} today={today} onRest={(seconds) => onRest(until(seconds))} />;
+  const card = (row: PlanRow) => (
+    <ExerciseCard
+      key={row.slotId}
+      model={model}
+      ctx={ctx}
+      pos={pos}
+      day={day.index}
+      row={row}
+      today={today}
+      picking={picking === row.slotId}
+      onPicking={(open) => setPicking(open ? row.slotId : null)}
+      onRest={(seconds) => onRest(until(seconds))}
+    />
+  );
 
   return (
-    <main className="screen workout">
-      <AppHeader context={fmt(t.context, { letter: day.letter, week: pos.week })} />
-      <div className="row-between day-top">
-        <button type="button" className="btn-quiet" onClick={onBack}>
-          <Arrow dir="left" />
-          {text.common.back}
-        </button>
-        <span className="count-pill" style={{ color: `var(--day-${day.letter.toLowerCase()})` }}>
-          {progress.done}/{progress.total}
-        </span>
-      </div>
-      <h1 className="screen-title">{day.name}</h1>
-
+    <div className="day-panel" id={`day-panel-${day.index}`}>
       <section className="day-time" aria-labelledby="day-time-label">
         <p className="row-between">
           <span id="day-time-label" className="field-label">
@@ -87,22 +88,25 @@ export function DayView({ model, pos, day, today, restEndsAt, onRest, onBack }: 
         </details>
       )}
 
-      <h2 className="section-title">{t.strength}</h2>
+      <h4 className="section-title">{t.strength}</h4>
       <ol className="exercise-list">{day.rows.filter((r) => !rest.includes(r)).map(card)}</ol>
 
       {progress.complete && (
-        <FishMoment title={t.dayDone}>
+        <FishMoment title={t.dayDone} level="h4">
           {stats.total > 0 ? fmt(t.dayDoneImproved, { improved: stats.improved, total: stats.total }) : fmt(t.dayDoneText, { done: progress.done, total: progress.total })}
         </FishMoment>
       )}
 
       {rest.length > 0 && (
         <>
-          <h2 className="section-title">{t.skippedTitle}</h2>
+          <h4 className="section-title">{t.skippedTitle}</h4>
           <ol className="exercise-list">{rest.map(card)}</ol>
         </>
       )}
-      {restEndsAt !== null && <RestTimer endsAt={restEndsAt} onChange={onRest} />}
-    </main>
+      <button type="button" className="btn-quiet btn-block day-close" onClick={onClose}>
+        {fmt(t.close, { letter: day.letter })}
+        <Chevron open />
+      </button>
+    </div>
   );
 }

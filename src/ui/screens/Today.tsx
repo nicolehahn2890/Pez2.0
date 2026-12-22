@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { addDays } from '../../core/jump/dates';
 import { suggestDay, unconfirmed } from '../../core/jump/basketball';
 import { planData } from '../../core/plan/data';
@@ -11,32 +11,58 @@ import fish from '../brand/pez.webp';
 import { AppHeader } from '../components/AppHeader';
 import { Ball } from '../components/Ball';
 import { Check } from '../components/Check';
+import { Chevron } from '../components/Chevron';
 import { DaysChoice } from '../components/DaysChoice';
 import { FishMoment } from '../components/FishMoment';
 import { GameSheet } from '../components/GameSheet';
+import { RestTimer } from '../components/RestTimer';
 import { Sheet } from '../components/Sheet';
 import { WeekSheet } from '../components/WeekSheet';
 import { confirmGame, saveWeekDays } from '../state/actions';
 import { dayMinutes, planFor, progressOf, rowContext, type AppModel } from '../state/model';
 import { isStandalone } from '../state/standalone';
+import { DayPanel } from './DayPanel';
 import './Today.css';
 
 interface Props {
   model: AppModel;
   pos: Position;
   today: string;
-  onOpenDay: (day: number) => void;
+  /** Aufgeklappter Tag; hoechstens einer. */
+  openDay: number | null;
+  onOpenDay: (day: number | null) => void;
   onGoToWeek: (pos: Position) => void;
+  restEndsAt: number | null;
+  onRest: (endsAt: number | null) => void;
 }
 
-/** Startseite: naechstes Training, Basketball, Stand der Woche. */
-export function Today({ model, pos, today, onOpenDay, onGoToWeek }: Props) {
+/**
+ * Holt die Zeile eines Tages ins Bild, wenn sie unter dem Kopf verschwunden ist (der Tag darueber ist zugeklappt)
+ * oder beim Aufklappen in der unteren Haelfte steht: Sonst waere vom Inhalt kaum etwas zu sehen.
+ */
+function reveal(day: number, opened: boolean) {
+  const el = document.getElementById(`day-${day}`);
+  if (!el) return;
+  const { top } = el.getBoundingClientRect();
+  if (top < parseFloat(getComputedStyle(el).scrollMarginTop) - 1 || (opened && top > window.innerHeight / 2)) el.scrollIntoView({ block: 'start' });
+}
+
+/** Startseite: naechstes Training, Basketball und die Tage der Woche zum Aufklappen. */
+export function Today({ model, pos, today, openDay, onOpenDay, onGoToWeek, restEndsAt, onRest }: Props) {
   const t = text.today;
   const rules = planData.progression;
   const { cycle, week } = pos;
   const [sheet, setSheet] = useState<'week' | 'days' | 'games' | null>(null);
   const [confirmDays, setConfirmDays] = useState<DaysPerWeek | null>(null);
   const close = () => setSheet(null);
+
+  const shown = useRef<number | null>(null);
+  useLayoutEffect(() => {
+    if (openDay !== null) reveal(openDay, true);
+    else if (shown.current !== null) reveal(shown.current, false);
+    shown.current = openDay;
+  }, [openDay]);
+  const start = (day: number) => (day === openDay ? reveal(day, true) : onOpenDay(day));
 
   const plan = planFor(model, pos);
   const ctx = rowContext(model, pos);
@@ -76,7 +102,7 @@ export function Today({ model, pos, today, onOpenDay, onGoToWeek }: Props) {
               {suggestion.because && <p className="next-because">{suggestion.because === 'today' ? t.upperToday : t.upperTomorrow}</p>}
             </div>
           </section>
-          <button type="button" className="btn btn-primary btn-large btn-block" onClick={() => onOpenDay(next.index)}>
+          <button type="button" className="btn btn-primary btn-large btn-block" onClick={() => start(next.index)}>
             {nextProgress.started ? t.resume : t.start}
           </button>
         </>
@@ -107,22 +133,27 @@ export function Today({ model, pos, today, onOpenDay, onGoToWeek }: Props) {
         {plan.dayPlans.map((day) => {
           const p = progress[day.index];
           const color = `var(--day-${day.letter.toLowerCase()})`;
+          const open = day.index === openDay;
           return (
-            <li key={day.index}>
-              <button type="button" className="day-row" onClick={() => onOpenDay(day.index)}>
-                <span className="day-letter" style={{ background: color }}>
-                  {day.letter}
-                </span>
-                <span className="day-row-name">{day.name}</span>
-                <span className="count-pill" style={{ color }}>
-                  {p?.done ?? 0}/{p?.total ?? 0}
-                </span>
-                {p?.complete && (
-                  <span className="done-dot">
-                    <Check />
+            <li key={day.index} id={`day-${day.index}`} className={`day-item${open ? ' open' : ''}`} style={open ? { background: color } : undefined}>
+              <h3>
+                <button type="button" className="day-row" aria-expanded={open} aria-controls={open ? `day-panel-${day.index}` : undefined} onClick={() => onOpenDay(open ? null : day.index)}>
+                  <span className="day-letter" style={open ? undefined : { background: color }}>
+                    {day.letter}
                   </span>
-                )}
-              </button>
+                  <span className="day-row-name">{day.name}</span>
+                  <span className="count-pill" style={{ color }}>
+                    {p?.done ?? 0}/{p?.total ?? 0}
+                  </span>
+                  {p?.complete && (
+                    <span className="done-dot">
+                      <Check />
+                    </span>
+                  )}
+                  <Chevron open={open} />
+                </button>
+              </h3>
+              {open && <DayPanel key={`${cycle}:${week}`} model={model} pos={pos} day={day} today={today} onRest={onRest} onClose={() => onOpenDay(null)} />}
             </li>
           );
         })}
@@ -173,6 +204,8 @@ export function Today({ model, pos, today, onOpenDay, onGoToWeek }: Props) {
           </div>
         </Sheet>
       )}
+
+      {restEndsAt !== null && <RestTimer endsAt={restEndsAt} onChange={onRest} />}
     </main>
   );
 }

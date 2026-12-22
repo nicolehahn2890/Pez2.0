@@ -19,12 +19,12 @@ describe('Trainingsplan (docs/plan.md)', () => {
       };
     };
     expect(week(4)).toEqual({
-      sets: 85,
-      minutes: [87, 84, 84, 77],
-      muscles: { shoulders: 22.5, back: 19, abs: 13, biceps: 12, triceps: 9, quads: 7, chest: 7, calves: 6, hams: 6 },
+      sets: 106,
+      minutes: [92, 85, 89, 85],
+      muscles: { side: 14, rear: 12, lats: 15, upperBack: 16, abs: 14, quads: 11, chest: 10, biceps: 14, triceps: 13, front: 9, hams: 8, calves: 8 },
     });
-    expect(week(3)).toMatchObject({ sets: 64, minutes: [88, 82, 87], muscles: { shoulders: 19, back: 14, abs: 10 } });
-    expect(week(5)).toMatchObject({ sets: 102, minutes: [87, 81, 82, 77, 69], muscles: { shoulders: 29, back: 23, abs: 16 } });
+    expect(week(3)).toMatchObject({ sets: 78, minutes: [92, 88, 89], muscles: { side: 13, rear: 11, lats: 12, upperBack: 15.5, abs: 11, quads: 8, chest: 8, hams: 4, calves: 3 } });
+    expect(week(5)).toMatchObject({ sets: 123, minutes: [92, 85, 89, 78, 64], muscles: { side: 19.5, rear: 13, lats: 18, upperBack: 19, abs: 16, quads: 11, chest: 10, hams: 8, calves: 8 } });
   });
 
   it('meldet Verstoesse', () => {
@@ -35,6 +35,8 @@ describe('Trainingsplan (docs/plan.md)', () => {
     const issues = validatePlan(planData, broken).join('\n');
     expect(issues).toContain('Saetze > 5');
     expect(issues).toContain('Min. (60-90)');
+    const few = { ...plan, dayPlans: plan.dayPlans.map((d) => ({ ...d, rows: d.rows.map((r) => (r.focus === 'rear' ? { ...r, focus: 'lateral' as const } : r)) })) };
+    expect(validatePlan(planData, few)).toEqual(expect.arrayContaining(['4 Tage: rear: 4 anteilige Saetze pro Woche (12-20)', '4 Tage: rear nur 0x pro Woche direkt trainiert']));
     const short = { ...plan, dayPlans: [{ ...first, rows: first.rows.slice(0, 6) }, ...rest] };
     expect(validatePlan(planData, short).join('\n')).toContain('6 Kraftuebungen (7-8)');
   });

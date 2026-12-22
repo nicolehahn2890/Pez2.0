@@ -213,8 +213,8 @@ describe('Woche und Tag', () => {
   });
 
   it('Rueckfrage nur, wenn Zeilen mit Werten wegfallen', () => {
-    const data = [entry(1, 3, 'chest_8-12_a', 'chest_press_machine', '60', [10]), entry(1, 3, SQUAT, BS, '100', [6])];
-    expect(pausedSlotsWithValues(data, 1, 3, plans[3])).toEqual(['chest_8-12_a']);
+    const data = [entry(1, 3, 'triceps_8-12_a', 'triceps_pushdown', '30', [10]), entry(1, 3, SQUAT, BS, '100', [6])];
+    expect(pausedSlotsWithValues(data, 1, 3, plans[3])).toEqual(['triceps_8-12_a']);
     expect(pausedSlotsWithValues(data, 1, 3, plans[5])).toEqual([]);
   });
 
@@ -230,7 +230,7 @@ describe('Woche und Tag', () => {
     const skipped = day.rows.filter((r) => !day.short.includes(r.slotId)).map((r) => r.slotId);
     expect(dayProgress(context(data, {}, skipped), day, at(1, 3), { items, record: undefined })).toEqual({ done: 1, total: 2, jump: true, complete: false, started: true });
     // Sprungteil vorzeitig beendet zaehlt als fertig, ohne Sprungteil (Basketball) zaehlt nur die Kraft
-    const both = [...data, entry(1, 3, 'shoulders_12-15_a', 'lateral_raise_cable', '10', [15, 15, 15])];
+    const both = [...data, entry(1, 3, 'shoulders_12-15_a', 'lateral_raise_cable', '10', [15, 15, 15, 15])];
     const complete = (jump: { items: typeof items; record: JumpRecord | undefined }) => dayProgress(context(both, {}, skipped), day, at(1, 3), jump).complete;
     expect(complete({ items, record: rec({ done: { box_jump: 1 } }) })).toBe(false);
     expect(complete({ items, record: rec({ done: { box_jump: 1 }, finished: true }) })).toBe(true);
