@@ -10,7 +10,7 @@ const LENGTH = 2 * Math.PI * R;
 export function RankRing({ awards, onOpen }: { awards: Awards; onOpen: () => void }) {
   const rank = awardData.ranks[awards.rank]?.name ?? '';
   return (
-    <button type="button" className="rank-ring" aria-label={fmt(text.awards.stripAria, { rank, points: whole(awards.points) })} onClick={onOpen}>
+    <button type="button" className="rank-ring" aria-label={fmt(text.awards.ringAria, { rank, points: whole(awards.points) })} onClick={onOpen}>
       <svg width="50" height="50" viewBox="0 0 50 50" aria-hidden="true" focusable="false">
         <circle cx="25" cy="25" r={R} fill="var(--field-bg)" stroke="var(--ink)" strokeWidth="9.5" />
         <circle cx="25" cy="25" r={R} fill="none" stroke="var(--field-bg)" strokeWidth="4.5" />

@@ -1,17 +1,19 @@
 # Design
 
-Neobrutalismus, nur hell: flache, knallige Flächen aus dem Fischbild, schwarze Rahmen, harte Schatten ohne Unschärfe. Alle Werte stehen in `src/ui/theme/tokens.css`, gemeinsame Bausteine in `src/ui/theme/ui.css`.
+Neobrutalismus, nur hell: flache, knallige Flächen aus dem Fischbild, schwarze Rahmen, harte Schatten ohne Unschärfe. Alle Werte stehen in `src/ui/theme/tokens.css`, gemeinsame Bausteine in `src/ui/theme/ui.css`. So sieht die App aus: `docs/app.png`.
 
 ## Farben und was sie bedeuten
 
 | Farbe | Bedeutung | Nicht benutzen für |
 |---|---|---|
-| Gelb | Hauptknopf, Wortmarke, „Übung wählen“, Jubel-Banner | Nebenknöpfe, schwebende Leisten (Tag C ist gelb) |
+| Gelb | Hauptknopf, Wortmarke, „Übung wählen“, gewählte Übung, Jubel-Banner, „Kraft für den Sprung“ | Nebenknöpfe, schwebende Leisten (Tag C ist gelb) |
 | Schwarz | Pausentimer, Zähler, gewählte Woche: hebt sich an jedem Tag ab | große Flächen |
-| Cyan | Auswahl (Reiter, Schalter), Sprungteil | Fortschritt „gut“ |
+| Cyan | Auswahl (Reiter, Schalter), Sprungteil, große Karten mit Fisch (nächstes Training, Rang), vergangene Wochen im Verlauf | Fortschritt „gut“ |
+| Lime | „Satz hinzufügen“, Phasenkarte im Reiter Sprung | Status |
 | Pink | aktuelle Woche, Füllung von Fortschrittsbalken und Rang-Ring | Text |
-| Orange | nur Basketball | alles andere |
+| Orange | nur Basketball und „Am Korb“ | alles andere |
 | Grün, Blau, Gelb, Rot | gesteigert, mehr Wdh., gleich, weniger; im Wdh.-Feld: oben, im Bereich, darunter | Dekoration |
+| Grau | andere Übung im Verlauf, noch offene Woche | |
 | Pink, Cyan, Gelb, Lime, Violett | Tag A bis E, immer zusammen mit dem Buchstaben | |
 
 Text ist Tinte (`--ink`), Nebentext auf Creme abgestuft (`--text-soft`, `--text-mid`), nie weiß auf Farbe. Umgekehrt nur auf schwarzen Flächen (Zähler, gewählte Woche, geschaffte Sprungwoche): Creme, Lime oder die Tagesfarbe. Status nie nur über Farbe zeigen, immer mit Wort, Zahl oder Haken.
@@ -24,7 +26,7 @@ Text ist Tinte (`--ink`), Nebentext auf Creme abgestuft (`--text-soft`, `--text-
 
 ## Form
 
-- Rahmen `--border-w`, Radien nach Größe: Felder 10, Listenkarten 14, große Karten 16, Fenster 20, Knöpfe rund.
+- Rahmen `--border-w`, Radien nach Größe: Balken 8, Felder 10, Bilder und Aufklapper 12, Listenkarten und Reiter 14, große Karten 16, Fenster 20, Knöpfe rund.
 - Schatten heißt „kann man drücken“ oder „eigene Karte“. Gesperrte Knöpfe sind flach und blass.
 - Abstand in Listen `--gap-list`, zwischen großen Karten `--gap-block`.
 
@@ -35,11 +37,19 @@ Text ist Tinte (`--ink`), Nebentext auf Creme abgestuft (`--text-soft`, `--text-
 | `btn btn-primary` | die eine wichtigste Aktion einer Ansicht |
 | `btn`, `btn btn-small` | normale Aktion, auch jeder Pausenknopf |
 | `btn-quiet` | Schließen, Abbrechen, Zurück |
-| `btn btn-icon` | runde Knöpfe mit Zeichen, brauchen `aria-label` |
+| `btn btn-icon` | runde Knöpfe mit Zeichen, brauchen `aria-label`; Plus zusätzlich `btn-add` |
+| `btn-large`, `btn-block` | Zusatz: größer, volle Breite |
+| `exercise-pick` | Übungsauswahl in der Karte; gelb, solange noch keine Übung gewählt ist |
 
 Die Reiter unten sind gleich breite Kacheln mit Zeichen und Wort (`TabIcon`), Zeichen nie allein. Rechts im Kopf der Startseite sitzt nur der Rang-Ring (`RankRing`).
 
+Der Pausentimer schwebt über der Reiterleiste und wird grün, wenn die Pause vorbei ist. Der Jubel-Banner liegt über dem Kopf und verdeckt nie Eingabefelder.
+
 Jede Tippfläche ist mindestens 44 px hoch (`--tap`). Aufklapper (`summary`) sind auf ganzer Breite antippbar und zeigen denselben Pfeil wie Tage und Übungen.
+
+## Eingabefelder
+
+Das Gewichtsfeld zeigt „kg“ hinter der Zahl. Das entfällt, wenn der Platz fehlt: bei einer Spanne wie 105-107, ab 5 Sätzen und unter 360 px Breite. Die Wdh.-Felder müssen breit genug für zwei Ziffern bleiben.
 
 ## Balken im Verlauf
 

@@ -3,7 +3,7 @@
 Trainings-App (installierbare Web-App, iPhone zuerst): V-Form (Schultern, Rücken, Bauch) und Sprungkraft für Basketball, mit Steigerung in 12-Wochen-Zyklen. Nur deutsch, nur hell, alle Daten bleiben auf dem Gerät.
 
 - Live: https://nicolehahn2890.github.io/Pez2.0/ (GitHub Pages, baut bei jedem Push auf `main`, siehe `.github/workflows/ci.yml`)
-- Trainingsplan mit Begründung: `docs/plan.md`, Belege: `docs/recherche.md`, Design-Regeln: `docs/design.md`, erster Entwurf (noch mit festen Übungen): `docs/entwurf.png`
+- Trainingsplan mit Begründung: `docs/plan.md`, Belege: `docs/recherche.md`, Design-Regeln: `docs/design.md`, so sieht die App aus (mit erfundenen Werten): `docs/app.png`
 
 ## Befehle
 
@@ -17,11 +17,13 @@ npm run lighthouse # Barrierefreiheit und Best Practices mindestens 0,95
 
 ## Aufbau
 
-- `data/*.json`: das gesamte Trainingswissen (Plan, Übungen, Sprungteil). Änderungen am Training nur hier; `src/core/plan/data.test.ts` prüft die Regeln aus dem Plan.
-- `src/core/`: reine Funktionen ohne React und ohne Speicher. `plan` (Wochenplan bauen und prüfen), `progression` (Vergleich, Steigerung, Vererbung, Zyklus, Verlauf), `jump` (Sprungteil, Basketball-Regeln), `awards` (Punkte, Fisch-Ränge, Abzeichen; Daten in `data/awards.json`).
+- `data/*.json`: das gesamte Trainingswissen (`plan`, `exercises`, `jump`) sowie Punkte, Ränge und Abzeichen (`awards`). Änderungen am Training nur hier; `src/core/plan/data.test.ts` prüft die Regeln aus dem Plan. Zahlen, die auch in `docs/plan.md` stehen (Sätze, Sprünge, Punkte), dort mitändern.
+- `src/core/`: reine Funktionen ohne React und ohne Speicher. `plan` (Wochenplan bauen und prüfen), `progression` (Vergleich, Steigerung, Vererbung, Zyklus, Verlauf samt Balkenhöhe), `jump` (Sprungteil, Basketball-Regeln), `awards` (Punkte, Fisch-Ränge, Abzeichen; Daten in `data/awards.json`).
 - `src/storage/`: IndexedDB (Dexie, Datenbank `pez`), Backup, Migrationen. `journal.ts` notiert jede Änderung zuerst in localStorage (`pez_pending`), weil IndexedDB beim sofortigen Schließen der App Werte verliert; der nächste Start holt sie nach. Neue Schreibwege immer über `write()` in `dexie.ts`. Eingabefelder speichern beim Tippen (`onChange`), nie erst beim Verlassen (`onBlur`).
-- `src/ui/state/`: `store` (Daten), `model` (daraus Abgeleitetes), `actions` (alle Änderungen), `ui` (Reiter, Woche, Pausentimer in localStorage `pez_ui`).
+- `src/ui/state/`: `store` (Daten), `model` (daraus Abgeleitetes), `actions` (alle Änderungen), `ui` (Reiter, Woche, offener Tag, Pausentimer in localStorage `pez_ui`), `awards` (Erfolge aus den Einträgen).
+- `src/ui/screens/`: die vier Reiter `Today` (Plan), `Jump` (Sprung), `Progress` (Verlauf, darin `Awards`), `More` (Mehr) sowie `Welcome`. `src/ui/components/`: Bausteine, die mehrere Seiten nutzen oder die einzeln stehen (Kopf, Reiterleiste, Pausentimer, Jubel-Banner, Fenster).
 - `src/i18n/de.json`: alle Texte der Oberfläche.
+- `tests/e2e/app.spec.ts`: Browser-Tests in zwei iPhone-Breiten. Jeder Push auf `main` läuft durch Lint, Typen, Tests, Browser-Tests und Lighthouse; nur wenn alles grün ist, geht er online.
 - `src/ui/theme/tokens.css`: einzige Stelle mit Farbwerten, Schriftgrößen und Radien; Komponenten nutzen `var(--...)` (ein Test prüft das). Was welche Farbe und welcher Knopf bedeutet: `docs/design.md`.
 - `art/pez-original.webp`: Fischmotiv. `node scripts/make-art.mjs` erzeugt daraus Bilder und App-Icons.
 

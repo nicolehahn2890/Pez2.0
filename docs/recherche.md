@@ -105,7 +105,7 @@ Diese Frage wurde am 22.12.2026 noch einmal eigens geprüft, vor allem mit Arbei
 ## 6. Was daraus für den Plan folgt
 
 1. Sätze pro Woche bei 4 Tagen (anteilig): seitliche Schulter 14, hintere Schulter 12, Latissimus 15, oberer Rücken 16, Bauch 14, Brust 10, Quadrizeps 11, Beinbeuger und Waden je 8. Mehr Umfang über Zusatzsätze oder einen fünften Tag.
-2. Sprünge immer zuerst und ausgeruht, zweimal pro Woche, 24 bis 40 je Einheit.
+2. Sprünge immer zuerst und ausgeruht, zweimal pro Woche, 24 bis 34 je Einheit (erlaubt sind im Plan höchstens 40).
 3. Eine schwere Beinübung (Kniebeuge empfohlen), eine einbeinige und eine für den Quadrizeps pro Woche. Klassisches Kreuzheben ohne Empfehlung.
 4. Fortschritt beim Springen ohne Zentimeter: Liste "Am Korb", geschaffte Sprungeinheiten, Kraft in der Beinübung von Tag A.
 5. Basketball zählt als Sprungbelastung [P].

@@ -87,9 +87,14 @@ Jede einzelne Woche lässt sich umstellen. Auch hier hat jeder Tag 7 Kraftübung
 ## Steigerung
 
 - 12 Wochen pro Zyklus. Woche 1 ohne Vergleich, danach Vergleich mit der letzten Woche im gleichen Wiederholungsbereich.
-- Oberes Ende des Bereichs erreicht: Die App schlägt mehr Gewicht vor.
+- Gewicht geht vor Wiederholungen: Mehr Gewicht gilt als gesteigert, auch mit weniger Wiederholungen.
+- Oberes Ende des Bereichs im ersten Satz erreicht: Die App schlägt mehr Gewicht vor.
 - Dreimal in Folge kein Fortschritt: Die App schlägt einen Zusatzsatz vor, höchstens 5 Sätze je Übung.
-- Keine feste Entlastungswoche. Der nächste Zyklus startet etwas leichter.
+- Keine feste Entlastungswoche. Der nächste Zyklus startet mit 5 bis 10 % weniger Gewicht.
+
+## Kurze Einheit
+
+Jeder Tag lässt sich auf „Kurz, bis 45 Min.“ stellen. Dann bleiben der Sprungteil oder das Schulter-Aufwärmen und die 2 bis 4 wichtigsten Übungen des Tages. Die anderen sind an diesem Tag freiwillig.
 
 ## Sprungteil (Tag A und C, immer zuerst)
 
@@ -97,7 +102,7 @@ Jede einzelne Woche lässt sich umstellen. Auch hier hat jeder Tag 7 Kraftübung
 |---|---|---|---|
 | 1 Grundlage | 1-4 | Sauber landen, Sprung aus dem Stand, Box Jump, kleine federnde Sprünge | 24 bis 32 Sprünge |
 | 2 Kraft & Tempo | 5-8 | Leichte schnelle Kniebeugen, Weitsprung, Sprung mit Anlauf, einbeinige Sprünge | 24 bis 32 Sprünge plus 3 x 4 Kniebeugen |
-| 3 Explosiv | 9-12 | Drop Jump vom niedrigen Kasten, maximale Anlaufsprünge | 24 bis 40 Sprünge, Woche 12 die Hälfte |
+| 3 Explosiv | 9-12 | Drop Jump vom niedrigen Kasten, maximale Anlaufsprünge | 24 bis 34 Sprünge, Woche 12 die Hälfte |
 
 Abbruchregel: Werden die Sprünge spürbar langsamer oder die Landungen lauter, ist der Sprungteil für heute fertig. Das ist eine Praxisregel.
 
@@ -109,3 +114,18 @@ Fortschritt ohne Zentimeter: Liste "Am Korb" (Netz, Brett, Ring berühren, Ring 
 - Zweimal oder öfter in den letzten 7 Tagen gespielt: Der zweite Sprungteil der Woche entfällt.
 - Morgen geplant: Die App schlägt einen Oberkörper-Tag vor.
 - Nicht gespielt: voller Sprungteil.
+- Der Vorschlag lässt sich beim Sprungteil von Hand ändern (voller oder halber Umfang, trotzdem springen).
+
+## Punkte und Ränge
+
+Belohnt wird, was im Plan steht. Zusätzliche Sätze oder Tage geben keine Punkte, damit niemand für Punkte zu viel trainiert.
+
+| Dafür | Punkte |
+|---|---|
+| Übung fertig eingetragen | 10 |
+| dabei gesteigert | 5 dazu |
+| Sprungteil geschafft | 20 |
+| Basketball gespielt | 10 |
+| alle Trainingstage einer Woche geschafft | 50 |
+
+Ränge: Hering (0), Forelle (400), Hecht (1.500), Barrakuda (3.500), Thunfisch (6.000), Schwertfisch (10.000), Weißer Hai (16.000), Megalodon (24.000). Dazu kommen 14 Abzeichen mit mehreren Stufen in den Gruppen Dranbleiben, Kraft, V-Form sowie Sprung & Basketball. Alle Werte stehen in `data/awards.json`.

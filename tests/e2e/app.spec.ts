@@ -302,8 +302,8 @@ test('Aufklappen wie in Peach: Tage und Uebungsauswahl oeffnen auf derselben Sei
 
 test('Erfolge: Abzeichen wird einmal gefeiert, Punkte und Rang stehen auf der Startseite und im Verlauf', async ({ page }) => {
   await begin(page, 4, TUESDAY, true);
-  const strip = page.locator('.rank-ring');
-  await expect(strip).toHaveAttribute('aria-label', 'Rang Hering, 0 Punkte, Erfolge ansehen');
+  const ring = page.locator('.rank-ring');
+  await expect(ring).toHaveAttribute('aria-label', 'Rang Hering, 0 Punkte, Erfolge ansehen');
   const toast = page.locator('.award-toast');
   await openDay(page, 'A');
   const squat = await choose(page, 'Beine', SQUAT);
@@ -316,7 +316,7 @@ test('Erfolge: Abzeichen wird einmal gefeiert, Punkte und Rang stehen auf der St
   await expect(toast).toContainText('Neues Abzeichen');
   await expect(toast).toContainText('Zwei Scheiben je Seite');
   await noOverflow(page);
-  await expect(strip).toHaveAttribute('aria-label', /^Rang Hering, 10 Punkte/);
+  await expect(ring).toHaveAttribute('aria-label', /^Rang Hering, 10 Punkte/);
   await toast.getByRole('button', { name: /Neues Abzeichen/ }).click();
   await expect(toast).toHaveCount(0);
 
@@ -341,7 +341,7 @@ test('Erfolge: Abzeichen wird einmal gefeiert, Punkte und Rang stehen auf der St
   await toast.getByRole('button', { name: 'Schließen' }).click();
   await expect(toast).toHaveCount(0);
   await page.getByRole('button', { name: 'Pez, zur Startseite' }).click();
-  await strip.click();
+  await ring.click();
   await expect(page.locator('.rank-name')).toBeVisible();
   await page.getByRole('button', { name: 'Übungen', exact: true }).click();
   await expect(page.locator('.progress-card')).toHaveCount(1);

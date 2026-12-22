@@ -215,7 +215,7 @@
     "points": "{n} Punkte",
     "toNext": "Noch {n} Punkte bis {rank}",
     "topRank": "Größer wird kein Fisch. Höchster Rang erreicht.",
-    "stripAria": "Rang {rank}, {points} Punkte, Erfolge ansehen",
+    "ringAria": "Rang {rank}, {points} Punkte, Erfolge ansehen",
     "rules": "So gibt es Punkte",
     "rule": {
       "exercise": "Übung fertig eingetragen: {n}",
