@@ -64,12 +64,18 @@ Stand: 22.12.2026. Grundlage für den Trainingsplan dieser App. Zielgruppe: erfa
 
 ## 5. Was sich durch das Lesen geändert hat
 
-1. **Der erste Stand gab eine Angabe aus einer Übersichtsarbeit weiter, die nicht stimmt:** PMC10160442 führt die Basketball-Studie von Sanchez-Sixto 2021 als Männer-Studie mit 5,71 % Zuwachs. Im Original waren es Frauen mit 7,2 % (nur Sprünge) und 12,2 % (mit leichten Kniebeugen).
-2. **"30 % der Maximalkraft ist ideal für den Sprung" ist nicht gesichert.** Der Wert ist aus einer Kurve abgelesen, ohne Angabe der Unsicherheit.
-3. **"28 % weniger Schulterprobleme" gilt nur für eine einzelne Studie.** Zusammengenommen ist der Effekt nicht gesichert.
-4. **"Zweimal pro Woche Sprungtraining ist belegt besser als dreimal" stimmt so nicht.** In der Studie verbesserte keine der beiden Gruppen ihren Hochsprung. Zweimal ist gut vertretbar, aber nicht bewiesen optimal.
-5. **Beinpresse ist keine Hauptübung mehr für den Sprung.** Kniebeuge und einbeinige Kniebeugen stehen vorn.
-6. **Neu im Sprungteil:** leichte, schnelle Kniebeugen in Phase 2.
+**Korrigiert gegenüber dem ersten Stand**
+
+1. "Ca. 30 % der Maximalkraft sind ideal für den Sprung" ist nicht gesichert. Der Wert ist aus einer Kurve abgelesen, ohne Angabe der Unsicherheit.
+2. "28 % weniger Schulterprobleme" gilt nur für eine einzelne Studie. Zusammengenommen ist der Effekt nicht gesichert.
+3. "Kniebeuge und Kreuzheben verbessern die Sprungkraft ähnlich": Gemessen wurde berechnete Leistung in Watt, und beide Gruppen sprangen zusätzlich. Der Zuwachs lässt sich nicht den Übungen allein zuschreiben.
+4. Hip Thrust als Ersatz für Kreuzheben ist gestrichen. Kniebeuge und einbeinige Kniebeuge stehen vorn, Beinpresse ist keine Hauptübung.
+5. Neu im Sprungteil: leichte, schnelle Kniebeugen in Phase 2.
+
+**Fehler in den Quellen selbst, hier nicht übernommen**
+
+- PMC10160442 führt die Basketball-Studie von Sanchez-Sixto 2021 als Männer-Studie mit 5,71 % Zuwachs. Im Original waren es Frauen mit 7,2 % (nur Sprünge) und 12,2 % (mit leichten Kniebeugen).
+- PMC12515833 wird leicht als Beleg für zwei statt drei Sprungtage gelesen. Den Hochsprung verbesserte dort aber keine der beiden Gruppen. Zweimal pro Woche ist gut vertretbar, aber nicht als optimal bewiesen.
 
 ## 6. Was daraus für den Plan folgt
 
