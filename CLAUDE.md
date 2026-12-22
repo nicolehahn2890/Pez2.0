@@ -19,7 +19,7 @@ npm run lighthouse # Barrierefreiheit und Best Practices mindestens 0,95
 
 - `data/*.json`: das gesamte Trainingswissen (Plan, Übungen, Sprungteil). Änderungen am Training nur hier; `src/core/plan/data.test.ts` prüft die Regeln aus dem Plan.
 - `src/core/`: reine Funktionen ohne React und ohne Speicher. `plan` (Wochenplan bauen und prüfen), `progression` (Vergleich, Steigerung, Vererbung, Zyklus, Verlauf), `jump` (Sprungteil, Basketball-Regeln).
-- `src/storage/`: IndexedDB (Dexie, Datenbank `pez`), Backup, Migrationen.
+- `src/storage/`: IndexedDB (Dexie, Datenbank `pez`), Backup, Migrationen. `journal.ts` notiert jede Änderung zuerst in localStorage (`pez_pending`), weil IndexedDB beim sofortigen Schließen der App Werte verliert; der nächste Start holt sie nach. Neue Schreibwege immer über `write()` in `dexie.ts`.
 - `src/ui/state/`: `store` (Daten), `model` (daraus Abgeleitetes), `actions` (alle Änderungen), `ui` (Reiter, Woche, Pausentimer in localStorage `pez_ui`).
 - `src/i18n/de.json`: alle Texte der Oberfläche.
 - `src/ui/theme/tokens.css`: einzige Stelle mit Farbwerten; Komponenten nutzen `var(--...)` (ein Test prüft das).

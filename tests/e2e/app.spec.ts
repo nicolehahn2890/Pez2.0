@@ -249,6 +249,48 @@ test('Sprungteil: voller Umfang, Saetze abhaken, fertig melden, Sprung-Seite zae
   await expect(page.getByText(/\bcm\b/)).toHaveCount(0);
 });
 
+test('Antippen und sofort schliessen: Werte bleiben, auch wenn die Datenbank gerade besetzt ist', async ({ page, context }) => {
+  await begin(page);
+  await openDay(page, 'A');
+  const other = await context.newPage();
+  await other.goto('./favicon.png');
+  /** Eine zweite Seite haelt die Datenbank besetzt, damit das Speichern beim Neuladen sicher noch laeuft. */
+  const holdDatabase = () =>
+    other.evaluate(
+      () =>
+        new Promise<void>((ready) => {
+          const request = indexedDB.open('pez');
+          request.onsuccess = () => {
+            const rows = request.result.transaction(['rim', 'entries'], 'readwrite').objectStore('rim');
+            const start = performance.now();
+            const loop = () => {
+              rows.get('x').onsuccess = () => {
+                if (performance.now() - start < 400) loop();
+                else request.result.close();
+              };
+            };
+            loop();
+            ready();
+          };
+        }),
+    );
+  const squat = card(page, 'Kniebeuge (Langhantel)');
+  await holdDatabase();
+  await weight(squat).fill('102,5');
+  await page.reload();
+  await expect(weight(squat)).toHaveValue('102,5');
+
+  await tab(page, 'Sprung');
+  const ring = page.getByRole('button', { name: 'Ring berühren' });
+  for (const pressed of ['true', 'false']) {
+    await holdDatabase();
+    await ring.click();
+    await page.reload();
+    await expect(ring).toHaveAttribute('aria-pressed', pressed);
+  }
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('pez_pending'))).toBeNull();
+});
+
 test('Basketball gestern halbiert den Sprungteil, Uebersteuern geht hin und zurueck', async ({ page }) => {
   await begin(page);
   await openDay(page, 'A');

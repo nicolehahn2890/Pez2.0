@@ -4,6 +4,7 @@ import type { Entry, Profile } from '../core/plan/types';
 import { createBackup, parseBackup, serializeBackup } from './backup';
 import { DexieStorage } from './dexie';
 import { emptyData, SCHEMA_VERSION, type StoredData } from './interface';
+import { Journal } from './journal';
 import { migrate, type Migration } from './migrations';
 
 const profile: Profile = { days: 4, equipment: ['barbell', 'machine', 'bodyweight'], increments: { barbell: 5 }, createdAt: '2026-12-01' };
@@ -132,5 +133,71 @@ describe('Migrationen', () => {
     expect(() => migrate(emptyData(), 4, steps, 3)).toThrow();
     expect(() => migrate(emptyData(), 1, [], 2)).toThrow();
     expect(migrate(sample(), SCHEMA_VERSION)).toEqual(sample());
+  });
+});
+
+describe('Merkzettel fuer Aenderungen, die noch nicht gespeichert sind', () => {
+  const memory = () => {
+    const map = new Map<string, string>();
+    return { getItem: (k: string) => map.get(k) ?? null, setItem: (k: string, v: string) => void map.set(k, v), removeItem: (k: string) => void map.delete(k) };
+  };
+
+  it('ist nach dem Speichern leer', async () => {
+    const box = memory();
+    store = new DexieStorage(`t${Math.random()}`, new Journal('p', box));
+    const saving = store.putRim({ id: 'net', cycle: 1, week: 2 });
+    expect(new Journal('p', box).list()).toHaveLength(1);
+    await saving;
+    expect(box.getItem('p')).toBeNull();
+    expect((await store.loadAll()).rim).toEqual([{ id: 'net', cycle: 1, week: 2 }]);
+  });
+
+  it('holt beim Start nach, was nicht fertig wurde: neue, geaenderte und geloeschte Zeilen', async () => {
+    const box = memory();
+    store = new DexieStorage(`t${Math.random()}`, new Journal('p', box));
+    await store.replaceAll(sample());
+    const late = new Journal('p', box);
+    late.add({ table: 'entries', key: '1:1:legs_4-6_a', row: { ...entry(1, 'legs_4-6_a', '90'), key: '1:1:legs_4-6_a' } });
+    late.add({ table: 'entries', key: '1:1:legs_4-6_a', row: { ...entry(1, 'legs_4-6_a', '105'), key: '1:1:legs_4-6_a' } });
+    late.add({ table: 'rim', key: 'net' });
+    late.add({ table: 'rim', key: 'board', row: { id: 'board', cycle: 1, week: 3 } });
+    const data = await store.loadAll();
+    expect(data.entries.find((e) => e.week === 1)?.weight).toBe('105');
+    expect(data.entries).toHaveLength(3);
+    expect(data.rim).toEqual([{ id: 'board', cycle: 1, week: 3 }]);
+    expect(box.getItem('p')).toBeNull();
+  });
+
+  it('streicht nur die gespeicherte Fassung, eine neuere derselben Zeile bleibt', () => {
+    const journal = new Journal('p', memory());
+    const first = journal.add({ table: 'rim', key: 'net', row: { id: 'net', cycle: 1, week: 1 } });
+    journal.add({ table: 'rim', key: 'net' });
+    journal.remove([first]);
+    expect(journal.list()).toMatchObject([{ table: 'rim', key: 'net' }]);
+    expect(journal.list()[0]?.row).toBeUndefined();
+  });
+
+  it('ueberschreibt kein eingespieltes Backup mit alten Notizen', async () => {
+    const box = memory();
+    store = new DexieStorage(`t${Math.random()}`, new Journal('p', box));
+    await store.loadAll();
+    void store.putRim({ id: 'dunk', cycle: 1, week: 1 });
+    await store.replaceAll(sample());
+    expect(box.getItem('p')).toBeNull();
+    expect(await store.loadAll()).toEqual(sample());
+  });
+
+  it('kaputter Inhalt oder gesperrter Speicher haelt die App nicht auf', async () => {
+    const box = memory();
+    box.setItem('p', JSON.stringify({ a: 5, b: { id: 'x', table: 'rim', key: 'net', row: { falsch: 1 } }, c: { id: 'y', table: 'gibtsnicht', key: 'k' } }));
+    store = new DexieStorage(`t${Math.random()}`, new Journal('p', box));
+    expect(await store.loadAll()).toEqual(emptyData());
+    await store.destroy();
+    const blocked = () => {
+      throw new Error('gesperrt');
+    };
+    store = new DexieStorage(`t${Math.random()}`, new Journal('p', { getItem: blocked, setItem: blocked, removeItem: blocked }));
+    await store.putRim({ id: 'net', cycle: 1, week: 2 });
+    expect((await store.loadAll()).rim).toHaveLength(1);
   });
 });

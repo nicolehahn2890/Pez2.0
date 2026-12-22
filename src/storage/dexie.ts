@@ -5,6 +5,7 @@ import type { Game, JumpRecord, RimMark } from '../core/jump/types';
 import type { CustomExercise, Entry, ExerciseNote, Profile, Week } from '../core/plan/types';
 import { entryKey } from '../core/progression/entries';
 import { SCHEMA_VERSION, type Storage, type StoredData } from './interface';
+import { Journal } from './journal';
 import { migrate } from './migrations';
 
 type Keyed<T> = T & { key: string };
@@ -42,6 +43,8 @@ class PezDb extends Dexie {
   }
 }
 
+type TableName = 'profile' | 'entries' | 'weeks' | 'notes' | 'custom' | 'jumps' | 'games' | 'rim';
+
 const keyedEntry = (e: Entry) => ({ ...e, key: entryKey(e.cycle, e.week, e.slotId) });
 const keyedWeek = (w: Week) => ({ ...w, key: `${w.cycle}:${w.week}` });
 const keyedJump = (r: JumpRecord) => ({ ...r, key: jumpKey(r) });
@@ -51,12 +54,45 @@ const without = <T extends object>(row: T, field: 'key' | 'id'): T => Object.fro
 export class DexieStorage implements Storage {
   private db: PezDb;
 
-  constructor(name = 'pez') {
+  constructor(
+    name = 'pez',
+    private journal = new Journal(`${name}_pending`),
+  ) {
     this.db = new PezDb(name);
+  }
+
+  /** Aenderung notieren, speichern, streichen. Ohne row wird die Zeile geloescht. */
+  private async write(table: TableName, key: string, row?: object): Promise<void> {
+    const id = this.journal.add({ table, key, ...(row && { row }) });
+    await (row ? this.db.table(table).put(row) : this.db.table(table).delete(key));
+    this.journal.remove([id]);
+  }
+
+  /** Aenderungen nachtragen, die beim letzten Mal nicht mehr fertig wurden. Klappt das nicht, startet die App trotzdem. */
+  private async replay(): Promise<void> {
+    if (!this.journal.list().length) return;
+    const db = this.db;
+    let done: string[] = [];
+    try {
+      await db.transaction('rw', db.tables, async () => {
+        // Erst warten, bis die Datenbank frei ist, dann den Zettel lesen: So gilt immer der neueste Stand
+        await db.meta.get('schema');
+        const rest = this.journal.list();
+        for (const { table, key, row } of rest) {
+          const target = db.tables.find((t) => t.name === table && table !== 'meta');
+          if (target) await (row ? target.put(row) : target.delete(key)).catch(() => undefined);
+        }
+        done = rest.map((n) => n.id);
+      });
+      this.journal.remove(done);
+    } catch {
+      // Der Zettel bleibt liegen, der naechste Start versucht es wieder
+    }
   }
 
   async loadAll(): Promise<StoredData> {
     const db = this.db;
+    await this.replay();
     const [profile, entries, weeks, notes, custom, jumps, games, rim, schema] = await Promise.all([
       db.profile.get('me'),
       db.entries.toArray(),
@@ -89,51 +125,54 @@ export class DexieStorage implements Storage {
   }
 
   async saveProfile(profile: Profile): Promise<void> {
-    await this.db.profile.put({ ...profile, id: 'me' });
+    await this.write('profile', 'me', { ...profile, id: 'me' });
   }
 
   async putEntry(entry: Entry): Promise<void> {
-    await this.db.entries.put(keyedEntry(entry));
+    const row = keyedEntry(entry);
+    await this.write('entries', row.key, row);
   }
 
   async putWeek(week: Week): Promise<void> {
-    await this.db.weeks.put(keyedWeek(week));
+    const row = keyedWeek(week);
+    await this.write('weeks', row.key, row);
   }
 
   async putNote(note: ExerciseNote): Promise<void> {
-    await this.db.notes.put(note);
+    await this.write('notes', note.exerciseId, note);
   }
 
   async deleteNote(exerciseId: string): Promise<void> {
-    await this.db.notes.delete(exerciseId);
+    await this.write('notes', exerciseId);
   }
 
   async putCustom(exercise: CustomExercise): Promise<void> {
-    await this.db.custom.put(exercise);
+    await this.write('custom', exercise.id, exercise);
   }
 
   async deleteCustom(id: string): Promise<void> {
-    await this.db.custom.delete(id);
+    await this.write('custom', id);
   }
 
   async putJump(record: JumpRecord): Promise<void> {
-    await this.db.jumps.put(keyedJump(record));
+    const row = keyedJump(record);
+    await this.write('jumps', row.key, row);
   }
 
   async putGame(game: Game): Promise<void> {
-    await this.db.games.put(game);
+    await this.write('games', game.date, game);
   }
 
   async deleteGame(date: string): Promise<void> {
-    await this.db.games.delete(date);
+    await this.write('games', date);
   }
 
   async putRim(mark: RimMark): Promise<void> {
-    await this.db.rim.put(mark);
+    await this.write('rim', mark.id, mark);
   }
 
   async deleteRim(id: string): Promise<void> {
-    await this.db.rim.delete(id);
+    await this.write('rim', id);
   }
 
   async replaceAll(data: StoredData): Promise<void> {
@@ -148,6 +187,8 @@ export class DexieStorage implements Storage {
   /** Schreibt alles in einer Transaktion; der alte Stand wird vorher als Sicherheitskopie abgelegt. */
   private async writeAll(data: StoredData, previous: StoredData): Promise<void> {
     const db = this.db;
+    // Offene Notizen gehoeren zum alten Stand und duerfen den neuen nicht ueberschreiben
+    const outdated = this.journal.list().map((n) => n.id);
     await db.transaction('rw', db.tables, async () => {
       await db.meta.put({ id: 'safety', date: new Date().toISOString(), data: previous });
       await Promise.all(db.tables.filter((t) => t.name !== 'meta').map((t) => t.clear()));
@@ -161,6 +202,7 @@ export class DexieStorage implements Storage {
       await db.rim.bulkPut(data.rim);
       await db.meta.put({ id: 'schema', version: SCHEMA_VERSION });
     });
+    this.journal.remove(outdated);
   }
 
   /** Nur fuer Tests: Datenbank schliessen und loeschen. */
