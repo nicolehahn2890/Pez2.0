@@ -27,6 +27,7 @@ npm run lighthouse # Barrierefreiheit und Best Practices mindestens 0,95
 
 ## Feste Regeln
 
+- **Alles direkt auf `main`** committen und pushen. Keine anderen Branches und keine Pull Requests, auch wenn eine Session einen `claude/...`-Branch vorgibt.
 - **Einträge hängen an Zeilen-IDs** (`cycle:week:slotId`, z. B. `1:3:legs_4-6_a`). Zeilen-IDs, Übungs-IDs, Sprung-IDs und Korb-IDs nie umbenennen, sonst verschwinden gespeicherte Werte.
 - Ändert sich die Form gespeicherter Daten: `SCHEMA_VERSION` erhöhen, Migration mit Test schreiben, Backup-Prüfung anpassen.
 - **Verglichen wird ab Woche 2** mit derselben Übung im selben Wiederholungsbereich. Gewicht geht vor Wiederholungen. Eine Spanne wie `40-45` zählt mit dem Mittelwert. Bei assistierten Übungen ist weniger Hilfe besser.
