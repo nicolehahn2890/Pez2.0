@@ -289,6 +289,20 @@ test('Antippen und sofort schliessen: Werte bleiben, auch wenn die Datenbank ger
     await expect(ring).toHaveAttribute('aria-pressed', pressed);
   }
   await expect.poll(() => page.evaluate(() => localStorage.getItem('pez_pending'))).toBeNull();
+
+  // Auch Textfelder speichern beim Tippen: Neu geladen wird, ohne sie vorher zu verlassen
+  await openDay(page, 'A');
+  await squat.locator('.exercise-more').click();
+  await squat.getByLabel('Notiz').fill('Schuhe an');
+  await page.reload();
+  await squat.locator('.exercise-more').click();
+  await expect(squat.getByLabel('Notiz')).toHaveValue('Schuhe an');
+  await tab(page, 'Mehr');
+  const step = page.getByLabel('Kurzhanteln', { exact: true });
+  await step.pressSequentially('1,25');
+  await expect(step).toHaveValue('1,25');
+  await page.reload();
+  await expect(step).toHaveValue('1,25');
 });
 
 test('Basketball gestern halbiert den Sprungteil, Uebersteuern geht hin und zurueck', async ({ page }) => {

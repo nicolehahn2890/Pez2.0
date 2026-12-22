@@ -21,6 +21,24 @@ const WEIGHTED: Equipment[] = ['barbell', 'dumbbell', 'cable', 'smith', 'pullup_
 /** Ohne Geraet geht immer. */
 const CHOICES = exerciseData.equipment.filter((id) => id !== 'bodyweight') as Equipment[];
 
+/** Gewichtsschritt. Speichert beim Tippen; bis man das Feld verlaesst, bleibt die Eingabe stehen ("2," vor "2,5"). */
+function IncrementInput({ value, placeholder, onSave }: { value: number | null | undefined; placeholder: string; onSave: (value: string) => void }) {
+  const [draft, setDraft] = useState<string | null>(null);
+  return (
+    <input
+      className="input"
+      inputMode="decimal"
+      placeholder={placeholder}
+      value={draft ?? (value != null ? num(value) : '')}
+      onChange={(e) => {
+        setDraft(e.target.value);
+        onSave(e.target.value);
+      }}
+      onBlur={() => setDraft(null)}
+    />
+  );
+}
+
 export function More({ model, pos }: { model: AppModel; pos: Position }) {
   const t = text.more;
   const { profile, data } = model;
@@ -89,14 +107,7 @@ export function More({ model, pos }: { model: AppModel; pos: Position }) {
         {WEIGHTED.map((eq) => (
           <label key={eq} className="field-label">
             {text.equipment[eq]}
-            <input
-              className="input"
-              inputMode="decimal"
-              placeholder={num(exerciseData.increments[eq] ?? 0)}
-              key={`${eq}:${profile.increments[eq] ?? ''}`}
-              defaultValue={profile.increments[eq] != null ? num(profile.increments[eq]) : ''}
-              onBlur={(e) => setIncrement(eq, e.target.value)}
-            />
+            <IncrementInput value={profile.increments[eq]} placeholder={num(exerciseData.increments[eq] ?? 0)} onSave={(value) => setIncrement(eq, value)} />
           </label>
         ))}
       </div>
