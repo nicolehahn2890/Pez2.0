@@ -1,20 +1,23 @@
 import { useLayoutEffect, useRef, useState } from 'react';
+import type { Awards } from '../../core/awards/awards';
 import { addDays } from '../../core/jump/dates';
 import { suggestDay, unconfirmed } from '../../core/jump/basketball';
-import { planData } from '../../core/plan/data';
+import { awardData, planData } from '../../core/plan/data';
 import type { DaysPerWeek } from '../../core/plan/types';
 import { followingWeek, type Position } from '../../core/progression/position';
 import { weekStats } from '../../core/progression/state';
 import { pausedSlotsWithValues } from '../../core/progression/week';
-import { fmt, text, weekdayLong } from '../../i18n';
+import { fmt, text, weekdayLong, whole } from '../../i18n';
 import fish from '../brand/pez.webp';
 import { AppHeader } from '../components/AppHeader';
+import { Arrow } from '../components/Arrow';
 import { Ball } from '../components/Ball';
 import { Check } from '../components/Check';
 import { Chevron } from '../components/Chevron';
 import { DaysChoice } from '../components/DaysChoice';
 import { FishMoment } from '../components/FishMoment';
 import { GameSheet } from '../components/GameSheet';
+import { RankFish } from '../components/RankFish';
 import { RestTimer } from '../components/RestTimer';
 import { Sheet } from '../components/Sheet';
 import { WeekSheet } from '../components/WeekSheet';
@@ -34,6 +37,8 @@ interface Props {
   onGoToWeek: (pos: Position) => void;
   restEndsAt: number | null;
   onRest: (endsAt: number | null) => void;
+  awards: Awards;
+  onOpenAwards: () => void;
 }
 
 /**
@@ -48,7 +53,7 @@ function reveal(day: number, opened: boolean) {
 }
 
 /** Startseite: naechstes Training, Basketball und die Tage der Woche zum Aufklappen. */
-export function Today({ model, pos, today, openDay, onOpenDay, onGoToWeek, restEndsAt, onRest }: Props) {
+export function Today({ model, pos, today, openDay, onOpenDay, onGoToWeek, restEndsAt, onRest, awards, onOpenAwards }: Props) {
   const t = text.today;
   const rules = planData.progression;
   const { cycle, week } = pos;
@@ -122,6 +127,7 @@ export function Today({ model, pos, today, openDay, onOpenDay, onGoToWeek, restE
       {hint && <p className="note">{hint}</p>}
 
       <GameCard model={model} today={today} onOpen={() => setSheet('games')} />
+      <RankStrip awards={awards} onOpen={onOpenAwards} />
 
       <div className="row-between today-week-head">
         <h2 className="section-title">{t.thisWeek}</h2>
@@ -207,6 +213,28 @@ export function Today({ model, pos, today, openDay, onOpenDay, onGoToWeek, restE
 
       {restEndsAt !== null && <RestTimer endsAt={restEndsAt} onChange={onRest} />}
     </main>
+  );
+}
+
+/** Rang und Weg zum naechsten, fuehrt zu den Erfolgen. */
+function RankStrip({ awards, onOpen }: { awards: Awards; onOpen: () => void }) {
+  const t = text.awards;
+  const rank = awardData.ranks[awards.rank]?.name ?? '';
+  const points = whole(awards.points);
+  return (
+    <button type="button" className="rank-strip" aria-label={fmt(t.stripAria, { rank, points })} onClick={onOpen}>
+      <RankFish width={46} state="current" />
+      <span className="rank-strip-body">
+        <span className="row-between">
+          <strong>{rank}</strong>
+          <span>{fmt(t.points, { n: points })}</span>
+        </span>
+        <span className="award-bar small">
+          <span style={{ width: `${Math.round(awards.rankProgress * 100)}%` }} />
+        </span>
+      </span>
+      <Arrow dir="right" />
+    </button>
   );
 }
 

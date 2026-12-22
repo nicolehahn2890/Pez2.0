@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { planData } from '../../core/plan/data';
+import { rowPoints } from '../../core/awards/awards';
+import { awardData, planData } from '../../core/plan/data';
 import type { PlanDay, PlanRow } from '../../core/plan/types';
 import type { Position } from '../../core/progression/position';
 import { rowState, weekStats } from '../../core/progression/state';
@@ -40,6 +41,8 @@ export function DayPanel({ model, pos, day, today, onRest, onClose }: Props) {
     return st.skipped && !st.started;
   };
   const rest = day.rows.filter(optional);
+
+  const points = rowPoints(awardData, day.rows.map((row) => rowState(ctx, row, pos))) + (jump?.record?.finished ? awardData.points.jump : 0);
 
   const card = (row: PlanRow) => (
     <ExerciseCard
@@ -93,7 +96,7 @@ export function DayPanel({ model, pos, day, today, onRest, onClose }: Props) {
 
       {progress.complete && (
         <FishMoment title={t.dayDone} level="h4">
-          {stats.total > 0 ? fmt(t.dayDoneImproved, { improved: stats.improved, total: stats.total }) : fmt(t.dayDoneText, { done: progress.done, total: progress.total })}
+          {stats.total > 0 ? fmt(t.dayDoneImproved, { improved: stats.improved, total: stats.total }) : fmt(t.dayDoneText, { done: progress.done, total: progress.total })} {fmt(text.awards.dayPoints, { n: points })}
         </FishMoment>
       )}
 

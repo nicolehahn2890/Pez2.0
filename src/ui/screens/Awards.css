@@ -1,0 +1,193 @@
+.progress-view {
+  margin: 4px 0 16px;
+}
+
+/* Balken: Rang und Weg zum naechsten Ziel */
+.award-bar {
+  height: 18px;
+  overflow: hidden;
+  background: var(--field-bg);
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--r-pill);
+}
+
+.award-bar.small {
+  height: 12px;
+  border-width: 2px;
+}
+
+.award-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--pink);
+  border-right: 2px solid var(--ink);
+}
+
+.award-bar > span[style*='width: 0%'] {
+  border-right: none;
+}
+
+.rank-card {
+  background: var(--cyan-art);
+}
+
+.rank-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+
+.rank-top img {
+  flex-shrink: 0;
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--r-md);
+}
+
+.rank-name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 31px;
+}
+
+.rank-next {
+  margin-top: 8px;
+  font-size: var(--fs-label);
+  line-height: 18px;
+  font-weight: 600;
+}
+
+.rank-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 3px;
+  margin: 14px 0;
+}
+
+.rank-fish {
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.rank-list-title {
+  margin-top: 10px;
+  font-weight: 700;
+}
+
+.next-goals {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+}
+
+.next-goal {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px 10px 12px;
+  background: var(--surface);
+  border: var(--border-w) solid var(--ink);
+  border-radius: 14px;
+  box-shadow: var(--sh-sm);
+}
+
+.next-goal > svg {
+  flex-shrink: 0;
+}
+
+.next-goal > div {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+}
+
+.next-goal h3 {
+  font-size: var(--fs-body);
+  line-height: 19px;
+  font-weight: 700;
+}
+
+.badge-group + .badge-group {
+  margin-top: 20px;
+}
+
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 11px;
+  margin-top: 8px;
+  list-style: none;
+}
+
+.badge-tile {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+  padding: 14px 10px 12px;
+  background: var(--surface);
+  border: var(--border-w) solid var(--ink);
+  border-radius: 14px;
+  box-shadow: var(--sh-sm);
+  text-align: center;
+}
+
+/* Zwei Spalten: Eine einzelne Kachel am Ende fuellt die Zeile */
+@media (max-width: 519px) {
+  .badge-tile:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Noch nicht erreicht: flach, damit Geschafftes heraussticht */
+.badge-tile.locked {
+  box-shadow: none;
+  border-style: dashed;
+}
+
+.medal.locked g {
+  opacity: 0.45;
+}
+
+.badge-tile h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.badge-tile .award-bar {
+  width: 100%;
+}
+
+.badge-pips {
+  display: flex;
+  gap: 4px;
+}
+
+.badge-pips span {
+  width: 11px;
+  height: 11px;
+  background: var(--field-bg);
+  border: 2px solid var(--ink);
+  border-radius: var(--r-round);
+}
+
+.badge-pips .on {
+  background: var(--pink);
+}
+
+.badge-goal {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+  font-size: var(--fs-label);
+  line-height: 17px;
+  font-weight: 600;
+}

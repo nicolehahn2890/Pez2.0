@@ -3,7 +3,7 @@ import type { JumpItem, JumpRecord } from '../jump/types';
 import { jumpStarted } from '../jump/jump';
 import type { PlanDay, ProgressionRules } from '../plan/types';
 import { hasValues, type EntryIndex } from './entries';
-import { rowState, type RowContext } from './state';
+import { rowState, type RowContext, type RowState } from './state';
 
 export interface Position {
   cycle: number;
@@ -23,14 +23,20 @@ export interface DayProgress {
   started: boolean;
 }
 
-export function dayProgress(ctx: RowContext, day: PlanDay, q: Position, jump: { items: JumpItem[]; record: JumpRecord | undefined }): DayProgress {
-  const { items, record } = jump;
+export interface DayJumpState {
+  items: JumpItem[];
+  record: JumpRecord | undefined;
+}
+
+export const dayProgress = (ctx: RowContext, day: PlanDay, q: Position, jump: DayJumpState): DayProgress => progressOfRows(day.rows.map((row) => rowState(ctx, row, q)), jump);
+
+/** Tagesstand aus den Zustaenden seiner Zeilen. */
+export function progressOfRows(rows: RowState[], { items, record }: DayJumpState): DayProgress {
   const jumpDone = items.every((i) => record && (record.finished || (record.done[i.exercise.id] ?? 0) >= i.sets));
   let done = 0;
   let total = 0;
   let started = jumpStarted(record);
-  for (const row of day.rows) {
-    const st = rowState(ctx, row, q);
+  for (const st of rows) {
     if (st.skipped && !st.started) continue;
     total++;
     if (st.done) done++;

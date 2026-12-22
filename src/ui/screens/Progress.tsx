@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { planData } from '../../core/plan/data';
+import type { Awards as AwardsData } from '../../core/awards/awards';
 import type { Position } from '../../core/progression/position';
 import { weekStats } from '../../core/progression/state';
 import { slotTrend, type Trend } from '../../core/progression/trend';
@@ -8,36 +9,34 @@ import { AppHeader } from '../components/AppHeader';
 import { FishMoment } from '../components/FishMoment';
 import { WeekSheet } from '../components/WeekSheet';
 import { exerciseName, planFor, rowContext, type AppModel } from '../state/model';
+import type { UiState } from '../state/ui';
+import { Awards } from './Awards';
 import './Progress.css';
 
-/** Verlauf je Plan-Zeile im gewaehlten Zyklus, mit der zuletzt trainierten Uebung. */
-export function Progress({ model, pos, onGoToWeek }: { model: AppModel; pos: Position; onGoToWeek: (pos: Position) => void }) {
-  const t = text.progress;
-  const [picker, setPicker] = useState(false);
-  const plan = planFor(model, pos);
-  const ctx = rowContext(model, pos);
-  const stats = weekStats(ctx, plan.dayPlans, pos);
-  const days = plan.dayPlans
-    .map((day) => ({ day, trends: day.rows.map((row) => slotTrend(model.index, planData.progression.cycleWeeks, { cycle: pos.cycle, slotId: row.slotId }, ctx.loadOf)).filter((x) => x !== null) }))
-    .filter((d) => d.trends.length);
+interface Props {
+  model: AppModel;
+  pos: Position;
+  awards: AwardsData;
+  view: UiState['progressView'];
+  onView: (view: UiState['progressView']) => void;
+  onGoToWeek: (pos: Position) => void;
+}
 
+/** Verlauf je Plan-Zeile im gewaehlten Zyklus mit der zuletzt trainierten Uebung, oder die Erfolge. */
+export function Progress({ model, pos, awards, view, onView, onGoToWeek }: Props) {
+  const [picker, setPicker] = useState(false);
   return (
     <main className="screen">
       <AppHeader context={fmt(text.week.line, { ...pos, weeks: planData.progression.cycleWeeks })} onPick={() => setPicker(true)} />
       <h1 className="screen-title">{text.tabs.progress}</h1>
-      {stats.total > 0 && <p className="note progress-balance">{fmt(t.week, { week: pos.week, improved: stats.improved, total: stats.total })}</p>}
-      {days.length ? <p className="muted">{t.legend}</p> : <FishMoment title={fmt(t.context, { cycle: pos.cycle })}>{t.empty}</FishMoment>}
-
-      {days.map(({ day, trends }) => (
-        <section key={day.index} className="progress-day">
-          <h2 className="progress-day-label" style={{ background: `var(--day-${day.letter.toLowerCase()})` }}>
-            {day.letter}: {day.name}
-          </h2>
-          {trends.map((trend) => (
-            <TrendCard key={trend.latest.slotId} model={model} trend={trend} week={pos.week} />
-          ))}
-        </section>
-      ))}
+      <div className="segmented progress-view" role="group" aria-label={text.tabs.progress}>
+        {(['lifts', 'awards'] as const).map((v) => (
+          <button key={v} type="button" className="btn btn-small" aria-pressed={view === v} onClick={() => onView(v)}>
+            {v === 'awards' ? text.awards.title : text.awards.lifts}
+          </button>
+        ))}
+      </div>
+      {view === 'awards' ? <Awards awards={awards} /> : <Lifts model={model} pos={pos} />}
 
       {picker && (
         <WeekSheet
@@ -51,6 +50,34 @@ export function Progress({ model, pos, onGoToWeek }: { model: AppModel; pos: Pos
         />
       )}
     </main>
+  );
+}
+
+function Lifts({ model, pos }: { model: AppModel; pos: Position }) {
+  const t = text.progress;
+  const plan = planFor(model, pos);
+  const ctx = rowContext(model, pos);
+  const stats = weekStats(ctx, plan.dayPlans, pos);
+  const days = plan.dayPlans
+    .map((day) => ({ day, trends: day.rows.map((row) => slotTrend(model.index, planData.progression.cycleWeeks, { cycle: pos.cycle, slotId: row.slotId }, ctx.loadOf)).filter((x) => x !== null) }))
+    .filter((d) => d.trends.length);
+
+  return (
+    <>
+      {stats.total > 0 && <p className="note progress-balance">{fmt(t.week, { week: pos.week, improved: stats.improved, total: stats.total })}</p>}
+      {days.length ? <p className="muted">{t.legend}</p> : <FishMoment title={fmt(t.context, { cycle: pos.cycle })}>{t.empty}</FishMoment>}
+
+      {days.map(({ day, trends }) => (
+        <section key={day.index} className="progress-day">
+          <h2 className="progress-day-label" style={{ background: `var(--day-${day.letter.toLowerCase()})` }}>
+            {day.letter}: {day.name}
+          </h2>
+          {trends.map((trend) => (
+            <TrendCard key={trend.latest.slotId} model={model} trend={trend} week={pos.week} />
+          ))}
+        </section>
+      ))}
+    </>
   );
 }
 

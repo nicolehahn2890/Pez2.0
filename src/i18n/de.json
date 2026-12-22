@@ -208,6 +208,35 @@
     "once": "Nur diese Woche",
     "always": "Ab jetzt"
   },
+  "awards": {
+    "title": "Erfolge",
+    "lifts": "Übungen",
+    "rankOf": "Rang {n} von {total}",
+    "points": "{n} Punkte",
+    "toNext": "Noch {n} Punkte bis {rank}",
+    "topRank": "Größer wird kein Fisch. Höchster Rang erreicht.",
+    "stripAria": "Rang {rank}, {points} Punkte, Erfolge ansehen",
+    "rules": "So gibt es Punkte",
+    "rule": {
+      "exercise": "Übung fertig eingetragen: {n}",
+      "improved": "Dabei gesteigert: {n} dazu",
+      "jump": "Sprungteil geschafft: {n}",
+      "game": "Basketball gespielt: {n}",
+      "week": "Alle Trainingstage einer Woche geschafft: {n}"
+    },
+    "allRanks": "Alle Ränge",
+    "rankFrom": "{rank}: ab {n} Punkten",
+    "next": "Als Nächstes",
+    "badges": "Abzeichen",
+    "goal": "Ziel: {goal}",
+    "progress": "{value} von {goal}",
+    "complete": "Alle Stufen geschafft",
+    "levelAria": "Stufe {level} von {levels}",
+    "toastOne": "Neues Abzeichen",
+    "toastRank": "Neuer Rang",
+    "toastMany": "{n} neue Erfolge",
+    "dayPoints": "Das sind {n} Punkte."
+  },
   "progress": {
     "context": "Zyklus {cycle}",
     "week": "Woche {week}: {improved} von {total} Übungen gesteigert",

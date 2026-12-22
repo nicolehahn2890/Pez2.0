@@ -1,0 +1,104 @@
+/* Liegt genau ueber dem Kopf der Seite */
+.award-toast {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 77px;
+  padding: max(10px, env(safe-area-inset-top)) 10px 10px;
+  background: var(--yellow);
+  border-bottom: var(--border-w-bold) solid var(--ink);
+  animation: toastIn 0.32s var(--ease);
+}
+
+.award-toast-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 2px 6px;
+  background: none;
+  border: none;
+  text-align: left;
+}
+
+.award-toast-main > svg {
+  flex-shrink: 0;
+  animation: medalPop 0.55s var(--ease) 0.12s both;
+}
+
+.award-toast-main > span {
+  min-width: 0;
+}
+
+.award-toast strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-card-title);
+  line-height: 21px;
+}
+
+.award-toast-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: var(--fs-label);
+  line-height: 17px;
+  font-weight: 600;
+}
+
+.award-toast-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: none;
+}
+
+.award-shards {
+  position: absolute;
+  left: 40px;
+  bottom: 24px;
+  pointer-events: none;
+}
+
+.award-shards span {
+  position: absolute;
+  width: 15px;
+  height: 21px;
+  opacity: 0;
+  clip-path: polygon(0 0, 100% 22%, 38% 100%);
+  animation: shard 1.1s cubic-bezier(.12, .7, .4, 1) 0.15s;
+}
+
+@keyframes toastIn {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes medalPop {
+  0% { transform: scale(0.3) rotate(-14deg); }
+  60% { transform: scale(1.18) rotate(5deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+@keyframes shard {
+  0% { opacity: 1; transform: translateX(0) scale(0.4); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(150px) rotate(160deg) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .award-shards {
+    display: none;
+  }
+}

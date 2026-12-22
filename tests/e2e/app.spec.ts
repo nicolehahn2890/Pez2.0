@@ -6,7 +6,11 @@ import { join } from 'node:path';
 /** Dienstag, 22.12.2026, abends. Die Uhr steht, damit Basketball-Regeln planbar sind. */
 const TUESDAY = new Date('2026-12-22T18:00:00');
 
-async function begin(page: Page, days = 4, now = TUESDAY) {
+/** Der Jubel-Banner liegt fuer ein paar Sekunden ueber dem Kopf; steht er im Weg, wird er wie von Hand geschlossen. */
+const dismissToast = (page: Page) => page.addLocatorHandler(page.locator('.award-toast'), () => page.locator('.award-toast-close').click(), { noWaitAfter: true });
+
+async function begin(page: Page, days = 4, now = TUESDAY, toast = false) {
+  if (!toast) await dismissToast(page);
   await page.clock.setFixedTime(now);
   await page.goto('./');
   if (days !== 4) await page.getByRole('button', { name: `${days} Tage` }).click();
@@ -136,6 +140,10 @@ for (const days of [3, 4, 5]) {
       await tab(page, name);
       await check(name);
     }
+    await tab(page, 'Verlauf');
+    await page.getByRole('button', { name: 'Erfolge', exact: true }).click();
+    await page.getByText('So gibt es Punkte').click();
+    await check('Erfolge');
     expect(errors).toEqual([]);
   });
 }
@@ -272,6 +280,53 @@ test('Aufklappen wie in Peach: Tage und Uebungsauswahl oeffnen auf derselben Sei
   await expect(row('D')).toBeInViewport();
   await row('D').click();
   await expect(page.locator('.day-panel')).toHaveCount(0);
+});
+
+test('Erfolge: Abzeichen wird einmal gefeiert, Punkte und Rang stehen auf der Startseite und im Verlauf', async ({ page }) => {
+  await begin(page, 4, TUESDAY, true);
+  const strip = page.locator('.rank-strip');
+  await expect(strip).toHaveAttribute('aria-label', 'Rang Hering, 0 Punkte, Erfolge ansehen');
+  const toast = page.locator('.award-toast');
+  await openDay(page, 'A');
+  const squat = await choose(page, 'Beine', SQUAT);
+  await fillCard(squat, '100', [6, 6, 5]);
+  await page.waitForTimeout(1500);
+  await expect(toast).toHaveCount(0);
+
+  // Mit dem letzten Satz ist die Uebung fertig: Banner ueber dem Kopf, die Felder bleiben frei
+  await reps(squat).nth(3).fill('5');
+  await expect(toast).toContainText('Neues Abzeichen');
+  await expect(toast).toContainText('Zwei Scheiben je Seite');
+  await noOverflow(page);
+  await expect(strip).toHaveAttribute('aria-label', /^Rang Hering, 10 Punkte/);
+  await toast.getByRole('button', { name: /Neues Abzeichen/ }).click();
+  await expect(toast).toHaveCount(0);
+
+  await expect(page.locator('.rank-name')).toHaveText('Hering');
+  await expect(page.getByText('Noch 390 Punkte bis Forelle')).toBeVisible();
+  const plates = page.locator('.badge-tile', { has: page.getByRole('heading', { name: 'Scheiben', exact: true }) });
+  await expect(plates.getByRole('img', { name: 'Stufe 2 von 5' })).toBeVisible();
+  await expect(plates).toContainText('100 von 140');
+  await expect(page.locator('.next-goal')).toHaveCount(3);
+  await noOverflow(page);
+
+  // Nach dem Neuladen bleibt die Ansicht, gefeiert wird nicht noch einmal
+  await page.reload();
+  await expect(page.locator('.rank-name')).toHaveText('Hering');
+  await page.waitForTimeout(1500);
+  await expect(toast).toHaveCount(0);
+
+  // Mehreres auf einmal steht in einem Banner; der Korb zaehlt mit
+  await tab(page, 'Sprung');
+  await page.getByRole('button', { name: 'Ring berühren' }).click();
+  await expect(toast).toContainText('Am Korb: Ring berühren');
+  await toast.getByRole('button', { name: 'Schließen' }).click();
+  await expect(toast).toHaveCount(0);
+  await page.getByRole('button', { name: 'Pez, zur Startseite' }).click();
+  await strip.click();
+  await expect(page.locator('.rank-name')).toBeVisible();
+  await page.getByRole('button', { name: 'Übungen', exact: true }).click();
+  await expect(page.locator('.progress-card')).toHaveCount(1);
 });
 
 test('Uebung wechseln: Woche 1 direkt, ab Woche 2 Rueckfrage; eigene Uebung; keine Hip Thrusts', async ({ page }) => {
@@ -504,6 +559,7 @@ test('Kurzfassung: hoechstens 45 Minuten, der Rest ist freiwillig; Training gesc
   expect(Number(/\d+/.exec(minutes)?.[0])).toBeLessThanOrEqual(45);
   await expect(page.locator('.exercise-card')).toHaveCount(total);
   await fillDay(page, '20', '10');
+  await expect(page.locator('.day-panel .fish-moment')).toContainText('Das sind 30 Punkte.');
   await expect(page.getByRole('heading', { name: 'Training geschafft' })).toBeVisible();
   await page.getByRole('button', { name: 'Normal' }).click();
   await expect(page.getByRole('heading', { name: 'Training geschafft' })).toHaveCount(0);

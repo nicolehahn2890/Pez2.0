@@ -18,7 +18,7 @@ npm run lighthouse # Barrierefreiheit und Best Practices mindestens 0,95
 ## Aufbau
 
 - `data/*.json`: das gesamte Trainingswissen (Plan, Übungen, Sprungteil). Änderungen am Training nur hier; `src/core/plan/data.test.ts` prüft die Regeln aus dem Plan.
-- `src/core/`: reine Funktionen ohne React und ohne Speicher. `plan` (Wochenplan bauen und prüfen), `progression` (Vergleich, Steigerung, Vererbung, Zyklus, Verlauf), `jump` (Sprungteil, Basketball-Regeln).
+- `src/core/`: reine Funktionen ohne React und ohne Speicher. `plan` (Wochenplan bauen und prüfen), `progression` (Vergleich, Steigerung, Vererbung, Zyklus, Verlauf), `jump` (Sprungteil, Basketball-Regeln), `awards` (Punkte, Fisch-Ränge, Abzeichen; Daten in `data/awards.json`).
 - `src/storage/`: IndexedDB (Dexie, Datenbank `pez`), Backup, Migrationen. `journal.ts` notiert jede Änderung zuerst in localStorage (`pez_pending`), weil IndexedDB beim sofortigen Schließen der App Werte verliert; der nächste Start holt sie nach. Neue Schreibwege immer über `write()` in `dexie.ts`. Eingabefelder speichern beim Tippen (`onChange`), nie erst beim Verlassen (`onBlur`).
 - `src/ui/state/`: `store` (Daten), `model` (daraus Abgeleitetes), `actions` (alle Änderungen), `ui` (Reiter, Woche, Pausentimer in localStorage `pez_ui`).
 - `src/i18n/de.json`: alle Texte der Oberfläche.
@@ -35,6 +35,7 @@ npm run lighthouse # Barrierefreiheit und Best Practices mindestens 0,95
 - **Umfang wird je Muskelpartie begründet**, nie geschätzt: `targets` in `data/plan.json` (Sätze pro Woche, Hauptmuskel 1, Mitarbeit 0,5; seitliche, hintere, vordere Schulter sowie Latissimus und oberer Rücken einzeln), Belege in `docs/recherche.md`. `validatePlan` prüft jede Wochenart. Wer Sätze ändert, zieht `docs/plan.md` nach.
 - **Tage und Übungsauswahl klappen auf derselben Seite auf** (Wunsch, wie Peach), kein neues Fenster und keine eigene Seite: `Today` öffnet höchstens einen Tag (`DayPanel`), darin höchstens eine Auswahl (`ExercisePicker` in der Karte). Kleine Fenster (`Sheet`) nur für Rückfragen, Wochenwahl, Trainingstage und Basketball.
 - **Effekte in React nie direkt `scrollIntoView` zurückgeben lassen** (`() => el.scrollIntoView()`): Neue Browser liefern ein Promise, React hält es für eine Aufräumfunktion und die Seite stürzt ab.
+- **Erfolge werden immer aus den Einträgen berechnet**, nie als eigener Stand gespeichert (`awardsOf` in `src/ui/state/awards.ts`). Gemerkt wird nur, was schon gefeiert wurde (`celebrated` in `pez_ui`), deshalb Abzeichen-IDs und die Reihenfolge der Stufen nicht ändern. Keine Punkte für zusätzliche Sätze oder Tage: Belohnt wird der Plan, nicht möglichst viel. Der Jubel-Banner liegt über dem Kopf und verdeckt nie Eingabefelder.
 - **7 Kraftübungen an jedem Tag** (`exercisesPerSession`). Der Sprungteil kommt dazu und zählt nirgends als Kraftübung mit.
 - **Sprungteil** steht immer zuerst (Tag A und C). Basketball gestern oder heute halbiert ihn, ab zwei Spielen in 7 Tagen entfällt der zweite der Woche. Sobald der erste Satz abgehakt oder ein Kraftwert eingetragen ist, bleibt der Umfang, wie er ist; eine Übung nur auszuwählen, legt ihn nicht fest.
 - Keine Sprunghöhe in Zentimetern abfragen. Fortschritt zeigen „Am Korb“ und die Beinübung von Tag A.

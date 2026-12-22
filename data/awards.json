@@ -1,0 +1,35 @@
+{
+  "_doc": "Punkte, Ränge und Abzeichen (Reiter Verlauf, Erfolge). Alles wird aus den Einträgen berechnet, gespeichert wird nur, was schon gefeiert wurde. IDs nie umbenennen, sonst feiert die App dasselbe noch einmal. Belohnt wird nur, was im Plan steht: keine Punkte für zusätzliche Sätze. levels = Stufen, aufsteigend; labels = eigene Namen der Stufen; first = Text für die Stufe 1 bei Ziel 1.",
+  "points": { "exercise": 10, "improved": 5, "jump": 20, "game": 10, "week": 50 },
+  "ranks": [
+    { "name": "Hering", "points": 0 },
+    { "name": "Forelle", "points": 400 },
+    { "name": "Hecht", "points": 1500 },
+    { "name": "Barrakuda", "points": 3500 },
+    { "name": "Thunfisch", "points": 6000 },
+    { "name": "Schwertfisch", "points": 10000 },
+    { "name": "Weißer Hai", "points": 16000 },
+    { "name": "Megalodon", "points": 24000 }
+  ],
+  "groups": { "training": "Dranbleiben", "strength": "Kraft", "shape": "V-Form", "jump": "Sprung & Basketball" },
+  "badges": [
+    { "id": "sessions", "group": "training", "name": "Trainings", "goal": "{n} Trainings geschafft", "first": "Erstes Training geschafft", "levels": [1, 10, 25, 50, 100, 200] },
+    { "id": "weeks", "group": "training", "name": "Volle Woche", "goal": "{n} volle Wochen", "first": "Eine volle Woche", "levels": [1, 4, 12, 24, 48] },
+    { "id": "streak", "group": "training", "name": "Serie", "goal": "{n} volle Wochen in Folge", "levels": [2, 4, 8, 12] },
+    { "id": "cycles", "group": "training", "name": "Langer Atem", "goal": "{n} Zyklen durchgezogen", "first": "Ein Zyklus, 10 Wochen trainiert", "levels": [1, 2, 4] },
+    { "id": "improved", "group": "strength", "name": "Stärker", "goal": "{n}-mal gesteigert", "first": "Zum ersten Mal gesteigert", "levels": [1, 25, 100, 250, 500] },
+    {
+      "id": "plates", "group": "strength", "name": "Scheiben", "goal": "{n} kg auf der Langhantel", "levels": [60, 100, 140, 180, 220],
+      "labels": ["Eine Scheibe je Seite", "Zwei Scheiben je Seite", "Drei Scheiben je Seite", "Vier Scheiben je Seite", "Fünf Scheiben je Seite"],
+      "exercises": ["back_squat_barbell", "front_squat_barbell", "split_squat_barbell", "rdl_barbell", "good_morning", "deadlift_barbell", "barbell_row", "overhead_press_barbell", "incline_press_barbell", "bench_press_barbell", "close_grip_bench"]
+    },
+    { "id": "pullup", "group": "strength", "name": "Klimmzug plus", "goal": "Klimmzug mit {n} kg Zusatz", "levels": [5, 10, 20, 30, 40], "exercises": ["pull_up", "chin_up"] },
+    { "id": "tons", "group": "strength", "name": "Tonnen", "goal": "{n} Tonnen bewegt", "levels": [10, 100, 250, 500, 1000, 2000] },
+    { "id": "shoulders", "group": "shape", "name": "Breite Schultern", "goal": "{n} Sätze Schultern", "levels": [50, 250, 500, 1000], "categories": ["shoulders"] },
+    { "id": "back", "group": "shape", "name": "Breiter Rücken", "goal": "{n} Sätze Rücken", "levels": [50, 250, 500, 1000], "categories": ["back"] },
+    { "id": "abs", "group": "shape", "name": "Sixpack", "goal": "{n} Sätze Bauch", "levels": [25, 150, 300, 600], "categories": ["abs"] },
+    { "id": "jumps", "group": "jump", "name": "Sprungfeder", "goal": "{n} Sprungeinheiten", "first": "Erste Sprungeinheit", "levels": [1, 8, 24, 48] },
+    { "id": "rim", "group": "jump", "name": "Am Korb", "goal": "", "levels": [1, 2, 3, 4, 5], "labels": ["Netz", "Brett", "Ring berühren", "Ring greifen", "Dunk"] },
+    { "id": "games", "group": "jump", "name": "Auf dem Feld", "goal": "{n}-mal Basketball gespielt", "first": "Erstes Spiel eingetragen", "levels": [1, 10, 25, 50] }
+  ]
+}

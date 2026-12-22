@@ -12,6 +12,9 @@ export function fmt(template: string, values: Record<string, string | number>): 
 /** Zahl deutsch: 27.5 -> "27,5". */
 export const num = (n: number) => String(Math.round(n * 100) / 100).replace('.', ',');
 
+/** Ganze Zahl mit Tausenderpunkt: 1500 -> "1.500". */
+export const whole = (n: number) => Math.floor(n).toLocaleString('de-DE');
+
 /** Wdh.-Bereich mit Halbgeviertstrich: "8-12" -> "8\u201312". */
 export const range = (r: string) => r.replace('-', '\u2013');
 

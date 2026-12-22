@@ -14,12 +14,16 @@ export interface UiState {
   day: number | null;
   /** Ende der Pause als Zeitstempel (ms); laeuft auch weiter, wenn die App im Hintergrund war. */
   restEndsAt: number | null;
+  /** Ansicht im Reiter Verlauf. */
+  progressView: 'lifts' | 'awards';
+  /** Schon gefeierte Erfolge (Kennungen aus core/awards), damit jeder nur einmal erscheint. */
+  celebrated: string[];
 }
 
 const KEY = 'pez_ui';
 /** Eine Pause, die laenger als das vorbei ist, wird beim Start nicht mehr angezeigt (App war zu). */
 const STALE_REST_MS = 10 * 60 * 1000;
-const initial: UiState = { tab: 'plan', cycle: null, week: null, day: null, restEndsAt: null };
+const initial: UiState = { tab: 'plan', cycle: null, week: null, day: null, restEndsAt: null, progressView: 'lifts', celebrated: [] };
 
 function load(): UiState {
   try {
