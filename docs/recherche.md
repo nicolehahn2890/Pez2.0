@@ -1,61 +1,80 @@
 # Recherche: V-Form und Sprungkraft
 
-Stand: 22.12.2026. Grundlage für den Trainingsplan dieser App (Ziel: Schultern, Rücken, Bauch und Sprungkraft für Basketball, viele Jahre Krafttraining, große und schwere Person).
+Stand: 22.12.2026. Grundlage für den Trainingsplan dieser App. Zielgruppe: erfahrene Kraftsportler mit viel Trainingsumfang, Fokus Schultern, Rücken, Bauch und Sprungkraft für Basketball.
 
-**So wurde geprüft**
+## So wurde geprüft
 
-- **[A]** Zusammenfassung (Abstract) direkt in Europe PMC gelesen.
-- **[V]** zusätzlich im frei zugänglichen Volltext nach den genannten Stellen gesucht.
-- **[P]** Praxisregel oder eigene Ableitung. Dafür gibt es keinen direkten Studienbeleg.
+- **[V]** Volltext komplett gelesen (27 Arbeiten). Zu 26 davon wurden 358 Aussagen mit wörtlichem Zitat festgehalten und per Skript mit dem Originaltext abgeglichen.
+- **[A]** nur die Zusammenfassung (Abstract) gelesen, weil der Volltext nicht frei ist.
+- **[P]** Praxisregel oder eigene Ableitung ohne direkten Studienbeleg.
 
-## 1. Muskelaufbau: Wie viel Training?
+**Grenze, die für alles gilt:** Keine der gelesenen Arbeiten untersucht gezielt Menschen mit rund zehn Jahren Krafttraining oder rund 100 kg Körpergewicht. In der größten Auswertung zu Trainingslasten waren nur 5 % der Gruppen hoch trainiert. Abbildungen und Zusatzdateien konnten nicht geprüft werden.
 
-| Aussage | Quelle |
+## 1. Muskelaufbau
+
+| Aussage | Beleg |
 |---|---|
-| Mehr Sätze pro Woche bringen mehr Muskeln, der Zusatznutzen wird aber immer kleiner. Die Häufigkeit pro Woche ist für Muskelaufbau kaum entscheidend, für Kraft schon. Am besten passt die anteilige Zählung (direkt 1, Mitarbeit 0,5). 67 Studien, 2.058 Personen. | [A] Pelland u. a. 2026, PMID 41343037 |
-| Richtwerte für gesunde Erwachsene: Muskelaufbau ab ca. 10 Sätzen je Muskel und Woche. Kraft mit mindestens 80 % der Maximalkraft, 2 bis 3 Sätze, am Anfang der Einheit, mindestens 2x pro Woche. Schnellkraft mit 30 bis 70 %, wenig Umfang (Wiederholungen mal Sätze höchstens 24), zügig nach oben. | [V] ACSM Position Stand 2026, PMID 41843416 |
-| Training bis zum völligen Muskelversagen und eine bestimmte Periodisierung brachten keinen durchgehenden Vorteil. | [V] ACSM 2026 |
+| Mehr Sätze bringen mehr Muskeln, der Zusatznutzen wird immer kleiner. Die Häufigkeit zählt für Kraft, kaum für Muskelaufbau. Anteilige Zählung (direkt 1, Mitarbeit 0,5) passt am besten. 67 Studien, 2.058 Personen. | [A] Pelland 2026, PMID 41343037 |
+| Muskelaufbau ab ca. 10 Sätzen je Muskel und Woche, ab ca. 18 bis 20 Sätzen wird der Zusatznutzen klein. Kraft: mindestens 80 % der Maximalkraft, 2 bis 3 Sätze, am Anfang der Einheit, mindestens 2x pro Woche. Die Daten stammen meist von wenig Erfahrenen. | [V] ACSM 2026, PMC12965823 |
+| Trainierte Männer: Mehr als 20 Sätze waren bei Oberschenkel und Bizeps nicht nachweisbar besser als 12 bis 20, beim Trizeps schon. Hier zählen Grundübungen voll mit. | [V] Baz-Valle 2022, PMC8884877 |
+| 1, 3 oder 5 Sätze je Übung bei Trainierten: Beim Muskelaufbau war nur 5 gegen 1 klar besser. Bei der Kraft gab es keinen Unterschied. 34 Männer, 8 Wochen. | [V] Schoenfeld 2019, PMC6303131 |
+| Umfang vom bisherigen Training aus um ca. 20 % erhöhen: für 10 von 16 Trainierten besser als feste 20 Sätze. | [V] beschrieben in PMC8884877 (Scarpelli 2020 selbst nicht gelesen) |
+| Bis kurz vor das Versagen reicht. Echtes Versagen brachte keinen gesicherten Vorteil, zu frühes Aufhören war schlechter. | [V] Refalo 2023, PMC9935748; [V] ACSM 2026 |
+| Pausen über 60 Sekunden sind leicht besser. Über ca. 90 Sekunden ist kein weiterer Vorteil belegt. | [V] PMC11349676 |
+| Eine Woche Komplettpause nach vier Wochen: gleicher Muskelaufbau, Kraft eher schlechter. Eine feste Entlastungswoche ist deshalb nicht nötig. 39 Trainierte. | [V] Coleman 2024, PMC10809978 |
+| Periodisierung ist nicht klar besser, solange regelmäßig gesteigert wird. | [V] ACSM 2026 |
+| Trainierte: Ganzkörper an 5 Tagen und Split mit einem Tag je Muskel brachten ähnliche Kraft und Muskelmasse, der Split deutlich mehr Muskelkater. 23 Männer. | [V] PMC11236007 |
 
-**Folge für den Plan:** Rücken 17, Schultern 19,5 und Bauch 10 anteilige Sätze pro Woche. Alles andere 6 bis 9.
+## 2. V-Form
 
-## 2. V-Form: Welche Übungen?
-
-| Aussage | Quelle |
+| Aussage | Beleg |
 |---|---|
-| Seitheben mit Kabel und mit Kurzhanteln wirkt gleich gut. Die seitliche Schulter wuchs in 8 Wochen um 3,3 bis 4,6 % (24 Trainierte, 2x pro Woche je 5 Sätze). | [A] Larsen u. a. 2025, PMID 40692697 |
-| Verschiedene Klimmzug-Varianten aktivieren den Latissimus ähnlich. Das ist eine Messung der Muskelaktivität, kein Beleg für Wachstum. | [A] PMID 28828073 |
-| Eine Studie, die Latzug, Rudern und Klimmzug direkt beim Muskelwachstum vergleicht, wurde nicht gefunden. Der Mix aus Ziehen von oben, Rudern und Überzug ist deshalb eine Ableitung. | [P] |
-| Eine längere Studie zum Muskelwachstum durch Crunches wurde nicht gefunden. Sichtbar wird der Bauch vor allem über einen niedrigeren Körperfettanteil. | [P] |
-| Gezielter Fettabbau am Bauch: eine kleine Studie (16 übergewichtige Männer, 10 Wochen) fand einen kleinen Zusatzeffekt, die Forschungslage insgesamt ist uneinheitlich. | [A] PMID 38010201 |
-| Schulter-Vorbeugung im Handball (660 Spielerinnen und Spieler): Aufwärmprogramm mit Außenrotation und Schulterblatt-Übungen, 28 % geringeres Risiko für Schulterprobleme. | [A] Andersson u. a. 2017, PMID 27313171 |
+| Seitheben wirkt mit Kabel und Kurzhantel gleich gut. 10 harte Sätze pro Woche brachten 3,3 bis 4,6 % in 8 Wochen. 24 Trainierte mit im Schnitt rund 7 Jahren Erfahrung. Der Messfehler war im Verhältnis groß. | [V] Larsen 2025, PMC12277279 |
+| Schulterdrücken und Seitheben aktivieren die seitliche Schulter ähnlich stark, Bankdrücken kaum. Reine Aktivitätsmessung, kein Wachstum. | [V] PMC7706677 |
+| Vordere Schulter arbeitet bei jedem Drücken mit. Extra Frontheben ist deshalb nicht eingeplant. | [V] PMC7706677, PMC7503819; Folgerung [P] |
+| Klimmzug-Varianten aktivieren den Latissimus gleich stark. Reine Aktivitätsmessung. | [V] PMC5548150 |
+| Für Rücken, hintere Schulter und Bauch wurde keine Studie gefunden, die Übungen beim Muskelwachstum direkt vergleicht. Die Auswahl ist eine Ableitung. | [P] |
+| Gezielter Fettabbau am Bauch: Eine kleine Studie fand etwas mehr Fettverlust am Rumpf, der Bauchumfang sank aber in beiden Gruppen gleich. Das war Ausdauer-Bauchtraining mit 84 Minuten je Einheit, nicht vergleichbar mit normalen Sätzen. | [V] PMC10680576 |
+| Schulter-Vorbeugung (Außenrotation, Schulterblatt, Rumpf) kann helfen, ist aber unsicher belegt. Die Auswertung der Handball-Studien war nicht eindeutig (OR 0,73, Spanne 0,45 bis 1,17). | [V] PMC12481263 |
 
 ## 3. Sprungkraft
 
-| Aussage | Quelle |
+| Aussage | Beleg |
 |---|---|
-| Sprungtraining verbessert Sprungkraft, Sprint und Kraft bei Basketballern. Dauer, Häufigkeit und Gesamtzahl der Einheiten sagten den Erfolg nicht voraus. 32 Studien, 818 Personen. | [V] Ramirez-Campillo u. a. 2022, PMID 33359798 |
-| 4 Wochen mit 400 Sprüngen wirkten bei Amateur-Basketballern ähnlich gut wie 800 Sprünge. | [A] 2025, PMID 41098690 |
-| Mehr als 10 Wochen, mehr als 20 Einheiten und eine Mischung verschiedener Sprungarten waren günstig. Zusatzgewicht bei Sprüngen brachte keinen Extra-Nutzen. 56 Studien. Hier war auch mehr als 50 Sprünge je Einheit günstig, neuere Daten zeigen das nicht so klar. | [A] Saez de Villarreal u. a. 2009, PMID 19197203 |
-| Kraft und Sprünge kombiniert: ca. 3 cm mehr Sprunghöhe gegenüber keinem Training. Keine Anordnung (Complex, Contrast, klassisch) war klar besser. 24 Studien. | [A] 2023, PMID 37459857 |
-| Für die Sprunghöhe sind leichte Lasten (ca. 30 % der Maximalkraft) günstig, für Maximalkraft schwere. 295 Studien. | [V] Swinton u. a. 2024, PMID 38652410 |
-| Sätze, die vor starker Ermüdung enden, haben kleine Vorteile für Sprung und Sprint. | [A] 2026, PMID 42903080 |
-| Einbeiniges Krafttraining brachte Basketballern mehr einbeinige Sprunghöhe als beidbeiniges. 9 Studien, 163 Personen. | [A] 2026, PMID 42376604 |
-| Kniebeuge und Kreuzheben verbessern die Sprungkraft ähnlich. In der Kreuzheben-Gruppe schieden 3 Personen wegen Schmerzen im unteren Rücken aus. | [A] 2020, PMID 32774546 |
-| Weniger Umfang vor dem Test (Taper) passt gut zu Sprungtraining. 14 Studien. | [A] 2021, PMID 32674540 |
+| Sprungtraining verbessert die Sprunghöhe von Basketballern deutlich. Dauer und Häufigkeit sagten den Erfolg beim Hochsprung nicht voraus. 32 Studien, 818 Personen, die schwerste Gruppe im Schnitt ca. 83 kg. | [V] Ramirez-Campillo 2022, PMC9729929 |
+| Viele Sprünge bringen nicht mehr: Ca. 100 pro Einheit an zwei Tagen hintereinander verbesserten die Sprunghöhe nicht, 18 bis 34 pro Einheit an vier Tagen schon. | [V] PMC12518302 |
+| Leichte, schnelle Kniebeugen (50 bis 65 %) plus Sprünge: +12,2 %. Nur Sprünge: +7,2 %. 2x pro Woche, 6 Wochen, 29 bis 51 Wiederholungen je Einheit, vor dem Basketballtraining. 36 erfahrene Basketballerinnen. | [V] Sanchez-Sixto 2021, PMC8008314 |
+| Kniebeuge statt Beinpresse: Kniebeuge +12,0 %, Beinpresse +0,5 % beim Sprung mit Ausholen. 78 Studierende, 8 Wochen. | [A] Wirth 2016, PMID 26439782 |
+| Sprünge allein und Kraft plus Sprünge verbessern den Sprung mit Ausholen ähnlich, Krafttraining allein war dort nicht gesichert. 83 Studien, Qualität gemischt. | [V] PMC10870238 |
+| Leichte, maximal schnelle Lasten passen eher zum Sprung, schwere zur Maximalkraft. Eine genaue Prozentzahl ist nicht gesichert. 295 Studien. | [V] Swinton 2024, PMC11239729 |
+| Einbeiniges Training hilft beim einbeinigen Sprung minimal mehr (0,64 cm). Beidbeinig kein klarer Unterschied. | [V] PMC13310738 |
+| Kniebeuge und Kreuzheben: kein Unterschied bei der Sprungleistung (berechnet in Watt). In der Kreuzheben-Gruppe hörten 3 von 14 wegen Rückenschmerzen auf, in der Kniebeugen-Gruppe niemand. Kleine Zahlen. | [V] PMC7386153 |
+| Sätze beenden, wenn das Tempo deutlich sinkt: kleiner Vorteil für den Sprung. | [V] PMC13680193 |
+| Drop Jumps: Kastenhöhe individuell wählen. Zu hoch macht den Bodenkontakt länger und den Sprung niedriger. Höhe oder Umfang erst steigern, wenn die Leistung stimmt. | [V] PMC10160442 |
+| Drei sehr harte Sprungeinheiten pro Woche (je ca. 190 Kontakte) kosteten Kraft und brachten keinen Vorteil. | [V] PMC12515833 |
+| Ausdauer direkt vor oder nach dem Krafttraining bremst die Schnellkraft leicht, mit mindestens 3 Stunden Abstand war das nicht nachweisbar. Maximalkraft und Muskelaufbau litten nicht. | [V] Schumann 2022, PMC8891239 |
 
-## 4. Knie, Sehnen, Verletzungen
+## 4. Knie und Sehnen
 
-| Aussage | Quelle |
+| Aussage | Beleg |
 |---|---|
-| Schmerzen an der Kniescheibensehne hängen leicht mit höherem Körpergewicht und mehr Aktivität zusammen. Starke Belege für einzelne Risikofaktoren gibt es nicht. | [A] Sprague u. a. 2018, PMID 30054341 |
-| 21 % von 95 College-Basketballern hatten eine schmerzhafte Kniescheibensehne. | [A] 2019, PMID 31424974 |
-| Vorbeuge-Programme mit Nordic Curls: rund 51 % weniger Verletzungen der hinteren Oberschenkel im Fußball. | [A] 2017, PMID 27752982 |
-| Bei hohem Körpergewicht niedrige Kästen für Drop Jumps, 48 Stunden Abstand zwischen harten Sprungtagen, Umfang langsam steigern. | [P] |
+| Schmerzen der Kniescheibensehne: 32 % bei Basketball-Profis, 11,8 % bei Freizeitspielern. Viel Trainingszeit geht mit mehr Fällen einher, beim Körpergewicht sind die Daten widersprüchlich. Vorbeugung ist schlecht erforscht. | [V] PMC10541843 |
+| Nordic Curls: rund 51 % weniger Verletzungen der hinteren Oberschenkel im Fußball. | [A] PMID 27752982 |
+| Niedrige Kästen, keine Sprungtage direkt hintereinander, Umfang langsam steigern. | [P] |
 
-## 5. Was daraus folgt
+## 5. Was sich durch das Lesen geändert hat
 
-1. Vier Einheiten: zweimal Sprung und Beine, zweimal Oberkörper. Schultern dreimal, Rücken dreimal, Bauch dreimal pro Woche.
-2. Sprünge immer zuerst, ausgeruht, wenige und gute: 24 bis 40 pro Einheit, zweimal pro Woche.
-3. Drei Sprungphasen zu je vier Wochen, Test in Woche 1, 4, 8 und 12.
-4. Kein klassisches Kreuzheben. Ersatz: Kniebeuge, Hip Thrust, einbeinige Übungen und Rückenstrecker.
-5. Basketball zählt als Sprungtraining: Wer gespielt hat, springt im Studio weniger.
+1. **Der erste Stand gab eine Angabe aus einer Übersichtsarbeit weiter, die nicht stimmt:** PMC10160442 führt die Basketball-Studie von Sanchez-Sixto 2021 als Männer-Studie mit 5,71 % Zuwachs. Im Original waren es Frauen mit 7,2 % (nur Sprünge) und 12,2 % (mit leichten Kniebeugen).
+2. **"30 % der Maximalkraft ist ideal für den Sprung" ist nicht gesichert.** Der Wert ist aus einer Kurve abgelesen, ohne Angabe der Unsicherheit.
+3. **"28 % weniger Schulterprobleme" gilt nur für eine einzelne Studie.** Zusammengenommen ist der Effekt nicht gesichert.
+4. **"Zweimal pro Woche Sprungtraining ist belegt besser als dreimal" stimmt so nicht.** In der Studie verbesserte keine der beiden Gruppen ihren Hochsprung. Zweimal ist gut vertretbar, aber nicht bewiesen optimal.
+5. **Beinpresse ist keine Hauptübung mehr für den Sprung.** Kniebeuge und einbeinige Kniebeugen stehen vorn.
+6. **Neu im Sprungteil:** leichte, schnelle Kniebeugen in Phase 2.
+
+## 6. Was daraus für den Plan folgt
+
+1. Rücken 17, Schultern 22,5 (davon 10 Sätze Seitheben) und Bauch 12 anteilige Sätze pro Woche. Mehr Umfang über Zusatzsätze oder einen fünften Tag.
+2. Sprünge immer zuerst und ausgeruht, zweimal pro Woche, 24 bis 40 je Einheit.
+3. Schwere Kniebeuge einmal, einbeinige Kniebeuge einmal pro Woche. Kein klassisches Kreuzheben.
+4. Fortschritt beim Springen ohne Zentimeter: Liste "Am Korb", geschaffte Sprungeinheiten, Kraft in der Kniebeuge.
+5. Basketball zählt als Sprungbelastung [P].
