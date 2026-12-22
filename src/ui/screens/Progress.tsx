@@ -3,7 +3,7 @@ import { planData } from '../../core/plan/data';
 import type { Awards as AwardsData } from '../../core/awards/awards';
 import type { Position } from '../../core/progression/position';
 import { weekStats } from '../../core/progression/state';
-import { slotTrend, type Trend } from '../../core/progression/trend';
+import { barHeight, slotTrend, type Trend } from '../../core/progression/trend';
 import { fmt, num, range, text } from '../../i18n';
 import { AppHeader } from '../components/AppHeader';
 import { FishMoment } from '../components/FishMoment';
@@ -81,38 +81,41 @@ function Lifts({ model, pos }: { model: AppModel; pos: Position }) {
   );
 }
 
+/** Auf eine Nachkommastelle. */
+const short = (value: number) => num(Math.round(value * 10) / 10);
+
 function TrendCard({ model, trend, week }: { model: AppModel; trend: Trend; week: number }) {
   const t = text.progress;
   const { latest, unit, points, gain } = trend;
   const ex = model.exercises.get(latest.exerciseId);
   const assisted = ex?.load === 'assisted' && unit === 'kg';
   const name = exerciseName(model, latest.exerciseId);
-  const known = points.flatMap((p) => (p.value === null ? [] : [p.value]));
-  const max = Math.max(...known, 1);
-  const min = Math.min(...known, max);
-  // Gegengewicht: weniger Hilfe = hoeherer Balken
-  const height = (value: number) => Math.max(8, Math.round(((assisted ? max + min - value : value) / max) * 100));
+  const comparable = points.flatMap((p) => (p.same && p.value !== null ? [p.value] : []));
+  const first = comparable[0];
+  const last = comparable.at(-1);
   const gainText = assisted ? t.gainAssisted : unit === 'kg' ? t.gainKg : ex?.timed ? t.gainSeconds : t.gainReps;
   const label = unit === 'kg' ? text.workout.kg : ex?.timed ? 'Sek.' : 'Wdh.';
+  // "von 100 auf 105 kg"; ohne Veraenderung nur der Wert, ohne Zusatzgewicht nichts
+  const values = !first && !last ? '' : first === undefined || last === undefined || first === last ? `${short(last ?? 0)} ${label}` : fmt(t.fromTo, { from: short(first), to: short(last), unit: label });
 
   return (
     <article className="card progress-card">
       <div className="row-between">
         <h3 className="progress-name">{name}</h3>
-        {gain !== null && gain > 0 && <span className="pill status-w">{fmt(gainText, { n: num(Math.round(gain * 10) / 10) })}</span>}
+        {gain !== null && gain > 0 && <span className="pill status-w">{fmt(gainText, { n: short(gain) })}</span>}
       </div>
-      {!ex?.timed && <p className="muted">{fmt(text.workout.reps, { range: range(latest.repRange) })}</p>}
+      <p className="muted">{[!ex?.timed && fmt(text.workout.reps, { range: range(latest.repRange) }), values].filter(Boolean).join(', ')}</p>
       <div
         className="bars"
         role="img"
         aria-label={fmt(t.chart, {
           name,
-          values: points.flatMap((p) => (p.value === null ? [] : [fmt(t.chartValue, { week: p.week, value: `${num(Math.round(p.value * 10) / 10)} ${label}` })])).join(', '),
+          values: points.flatMap((p) => (p.value === null ? [] : [fmt(t.chartValue, { week: p.week, value: `${short(p.value)} ${label}` })])).join(', '),
         })}
       >
         {points.map((p) => (
           <span key={p.week} className="bar">
-            {p.value !== null && <span className={`bar-fill${!p.same ? ' other' : p.week === week ? ' current' : ''}`} style={{ height: `${height(p.value)}%` }} />}
+            {p.value !== null && <span className={`bar-fill${!p.same ? ' other' : p.week === week ? ' current' : ''}`} style={{ height: `${barHeight(p.value, comparable, assisted)}%` }} />}
           </span>
         ))}
       </div>

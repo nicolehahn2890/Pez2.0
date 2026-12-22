@@ -245,7 +245,8 @@
     "gainReps": "+{n} Wdh.",
     "gainSeconds": "+{n} Sek.",
     "gainAssisted": "{n} kg weniger Hilfe",
-    "legend": "Ein Balken je Woche. Grau: andere Übung.",
+    "fromTo": "von {from} auf {to} {unit}",
+    "legend": "Ein Balken je Woche, der höchste ist dein bester Wert. Grau: andere Übung.",
     "chart": "{name}, Werte je Woche: {values}",
     "chartValue": "Woche {week} {value}"
   },

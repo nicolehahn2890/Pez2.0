@@ -181,6 +181,11 @@ test('Training: Werte bleiben nach Neuladen, Woche 2 schlaegt mehr Gewicht vor u
   await expect(squat.getByText('Gewicht steigern')).toBeVisible();
   await expect(squat).toContainText('Heute 102,5 kg');
   await expect(weight(squat)).toHaveAttribute('placeholder', '102,5');
+  // "kg" steht im Feld, bei einer Spanne fehlt der Platz
+  await expect(squat.locator('.weight-unit')).toHaveText('kg');
+  await weight(squat).fill('100-105');
+  await expect(squat.locator('.weight-unit')).toHaveCount(0);
+  await weight(squat).fill('');
   await expect(reps(squat).nth(0)).toHaveAttribute('placeholder', '6');
   await fillCard(squat, '102,5', [6]);
   await expect(squat.getByText('Mehr Gewicht')).toBeVisible();
@@ -194,6 +199,7 @@ test('Training: Werte bleiben nach Neuladen, Woche 2 schlaegt mehr Gewicht vor u
   const trend = page.locator('.progress-card', { hasText: SQUAT });
   await expect(trend.getByText('+2,5 kg')).toBeVisible();
   await expect(trend.locator('.bar-fill')).toHaveCount(2);
+  await expect(trend).toContainText('von 100 auf 102,5 kg');
   await expect(page.getByText('Woche 2: 1 von 1 Übungen gesteigert')).toBeVisible();
   await tab(page, 'Sprung');
   await expect(page.locator('.strength-card')).toContainText('+2,5 kg seit Woche 1');
@@ -296,7 +302,7 @@ test('Aufklappen wie in Peach: Tage und Uebungsauswahl oeffnen auf derselben Sei
 
 test('Erfolge: Abzeichen wird einmal gefeiert, Punkte und Rang stehen auf der Startseite und im Verlauf', async ({ page }) => {
   await begin(page, 4, TUESDAY, true);
-  const strip = page.locator('.rank-strip');
+  const strip = page.locator('.rank-ring');
   await expect(strip).toHaveAttribute('aria-label', 'Rang Hering, 0 Punkte, Erfolge ansehen');
   const toast = page.locator('.award-toast');
   await openDay(page, 'A');

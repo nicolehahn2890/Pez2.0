@@ -83,6 +83,9 @@ export function ExerciseCard({ model, ctx, pos, day, row, today, picking, onPick
 
   const weightLabel = st.load === 'assisted' ? t.weightAssisted : st.load === 'body' ? t.weightAdded : t.weight;
   const placeholder = suggested !== null ? num(suggested) : prev?.weight.trim() || (st.load === 'assisted' ? t.kgAssisted : st.load === 'body' ? t.kgAdded : t.kg);
+  // Einheit im Feld, solange sie neben der Zahl Platz hat (nicht bei Spannen wie 105-107 oder ab 5 Saetzen)
+  const tight = st.totalSets > 4;
+  const unit = !tight && /^[\d.,]{1,5}$/.test(st.weight.trim() || placeholder);
 
   return (
     <li className={`exercise-card${st.skipped && !st.started ? ' optional' : ''}`}>
@@ -126,15 +129,22 @@ export function ExerciseCard({ model, ctx, pos, day, row, today, picking, onPick
         <>
           <div className="exercise-fields" role="group" aria-label={name}>
             {!st.timed && (
-              <input
-                className="input field-weight"
-                inputMode="decimal"
-                autoComplete="off"
-                aria-label={weightLabel}
-                placeholder={placeholder}
-                value={st.weight}
-                onChange={(e) => edit((x) => ({ ...x, weight: e.target.value }))}
-              />
+              <div className={`weight-box${unit ? ' unit' : ''}${tight ? ' tight' : ''}`}>
+                <input
+                  className="input field-weight"
+                  inputMode="decimal"
+                  autoComplete="off"
+                  aria-label={weightLabel}
+                  placeholder={placeholder}
+                  value={st.weight}
+                  onChange={(e) => edit((x) => ({ ...x, weight: e.target.value }))}
+                />
+                {unit && (
+                  <span className="weight-unit" aria-hidden="true">
+                    {t.kg}
+                  </span>
+                )}
+              </div>
             )}
             {Array.from({ length: st.totalSets }, (_, i) => {
               const value = st.reps[i] ?? null;

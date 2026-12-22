@@ -251,8 +251,47 @@
   font-weight: 500;
 }
 
-.exercise-fields .field-weight {
-  flex: 0 0 82px;
+.exercise-fields .weight-box {
+  position: relative;
+  flex: 0 0 86px;
+}
+
+.exercise-fields .weight-box.unit .input {
+  padding-right: 24px;
+}
+
+.weight-unit {
+  position: absolute;
+  right: 10px;
+  top: 0;
+  line-height: 46px;
+  font-size: var(--fs-badge);
+  font-weight: 600;
+  color: var(--text-mid);
+  pointer-events: none;
+}
+
+.exercise-fields .weight-box.tight {
+  flex-basis: 72px;
+}
+
+@media (max-width: 359px) {
+  .exercise-fields {
+    gap: 4px;
+  }
+
+  .exercise-fields .weight-box,
+  .exercise-fields .weight-box.tight {
+    flex-basis: 60px;
+  }
+
+  .exercise-fields .weight-box.unit .input {
+    padding-right: 2px;
+  }
+
+  .weight-unit {
+    display: none;
+  }
 }
 
 .exercise-fields .field-reps {
@@ -277,6 +316,11 @@
   justify-content: space-between;
   gap: 10px;
   margin-top: 10px;
+}
+
+.exercise-foot .btn {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .btn-mini,
@@ -330,14 +374,20 @@
   gap: 8px;
   margin-top: 16px;
   padding: 10px 12px;
-  background: var(--yellow);
+  background: var(--ink);
+  color: var(--yellow);
   border: var(--border-w) solid var(--ink);
   border-radius: var(--r-lg);
-  box-shadow: var(--sh-card);
 }
 
 .rest-timer.rest-over {
   background: var(--green);
+  color: var(--ink);
+}
+
+.rest-timer .btn {
+  color: var(--ink);
+  box-shadow: none;
 }
 
 .rest-label {

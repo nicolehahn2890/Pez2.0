@@ -6,9 +6,10 @@ Neobrutalismus, nur hell: flache, knallige Flächen aus dem Fischbild, schwarze 
 
 | Farbe | Bedeutung | Nicht benutzen für |
 |---|---|---|
-| Gelb | Hauptknopf, Wortmarke, „Übung wählen“, Jubel-Banner | Nebenknöpfe |
+| Gelb | Hauptknopf, Wortmarke, „Übung wählen“, Jubel-Banner | Nebenknöpfe, schwebende Leisten (Tag C ist gelb) |
+| Schwarz | Pausentimer, Zähler, gewählte Woche: hebt sich an jedem Tag ab | große Flächen |
 | Cyan | Auswahl (Reiter, Schalter), Sprungteil | Fortschritt „gut“ |
-| Pink | aktuelle Woche, Füllung der Fortschrittsbalken | Text |
+| Pink | aktuelle Woche, Füllung von Fortschrittsbalken und Rang-Ring | Text |
 | Orange | nur Basketball | alles andere |
 | Grün, Blau, Gelb, Rot | gesteigert, mehr Wdh., gleich, weniger; im Wdh.-Feld: oben, im Bereich, darunter | Dekoration |
 | Pink, Cyan, Gelb, Lime, Violett | Tag A bis E, immer zusammen mit dem Buchstaben | |
@@ -36,7 +37,13 @@ Text ist Tinte (`--ink`), Nebentext auf Creme abgestuft (`--text-soft`, `--text-
 | `btn-quiet` | Schließen, Abbrechen, Zurück |
 | `btn btn-icon` | runde Knöpfe mit Zeichen, brauchen `aria-label` |
 
+Die Reiter unten sind gleich breite Kacheln mit Zeichen und Wort (`TabIcon`), Zeichen nie allein. Rechts im Kopf der Startseite sitzt nur der Rang-Ring (`RankRing`).
+
 Jede Tippfläche ist mindestens 44 px hoch (`--tap`). Aufklapper (`summary`) sind auf ganzer Breite antippbar und zeigen denselben Pfeil wie Tage und Übungen.
+
+## Balken im Verlauf
+
+Der beste Wert der aktuellen Übung ist voll, die Spanne zum schwächsten füllt zwei Drittel (`barHeight`). Das zeigt den Unterschied absichtlich größer als er ist, deshalb steht immer „von … auf …“ mit echten Zahlen dabei.
 
 ## Was Tests prüfen
 

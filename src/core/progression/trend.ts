@@ -51,3 +51,16 @@ export function slotTrend(index: EntryIndex, cycleWeeks: number, q: { cycle: num
   const diff = first && last && first !== last ? last.value - first.value : null;
   return { latest, unit, points, gain: diff === null ? null : load === 'assisted' && unit === 'kg' ? -diff : diff, since: first?.week ?? null };
 }
+
+/**
+ * Balkenhoehe in Prozent, damit Fortschritt sichtbar ist: Der beste Wert ist voll, die Spanne bis zum schwaechsten
+ * fuellt zwei Drittel. Unter 15 % Unterschied bleibt der Anstieg flach, damit 1 kg nicht wie ein Sprung aussieht.
+ * Massstab ist nur die aktuelle Uebung; Wochen mit einer anderen Uebung werden auf den Rahmen begrenzt.
+ */
+export function barHeight(value: number, comparable: number[], lessIsBetter: boolean): number {
+  const max = Math.max(...comparable);
+  const min = Math.min(...comparable);
+  const span = Math.max(max - min, max * 0.15, 1);
+  const behind = lessIsBetter ? value - min : max - value;
+  return Math.min(100, Math.max(15, Math.round(100 - (behind / span) * 65)));
+}

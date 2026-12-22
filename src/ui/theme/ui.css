@@ -303,23 +303,28 @@
   z-index: 100;
   display: flex;
   justify-content: center;
-  gap: 6px;
-  padding: 10px 8px max(10px, env(safe-area-inset-bottom));
+  gap: 8px;
+  padding: 8px 10px max(10px, env(safe-area-inset-bottom));
   background: var(--bg);
   border-top: var(--border-w) solid var(--ink);
 }
 
 .tab {
-  flex: 1 1 auto;
-  max-width: 168px;
-  min-height: 44px;
-  padding: 6px;
+  flex: 1 1 0;
+  max-width: 150px;
+  min-height: 54px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 1px;
+  padding: 4px;
   box-shadow: var(--sh-sm);
   background: var(--surface);
   color: var(--on-accent);
   border: var(--border-w) solid var(--ink);
-  border-radius: var(--r-pill);
-  font-size: var(--fs-label);
+  border-radius: var(--r-item);
+  font-size: var(--fs-badge);
+  line-height: 15px;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -510,6 +515,24 @@ details[open] > summary::after {
   border: none;
   color: var(--text);
   text-align: left;
+}
+
+/* Rang rechts im Kopf */
+.rank-ring {
+  position: relative;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  margin-left: auto;
+  padding: 0;
+  background: none;
+  border: none;
+}
+
+.rank-ring > * {
+  grid-area: 1 / 1;
 }
 
 /* Wochenwahl */
