@@ -87,12 +87,12 @@ export function Jump({ model, pos }: { model: AppModel; pos: Position }) {
             {strengthName || categoryLabel(row?.category ?? '')}
           </h2>
           {gain !== null && trend?.since && (
-            <span className={`pill pill-big ${gain > 0 ? 'status-w' : ''}`}>
+            <span className={`pill ${gain > 0 ? 'status-w' : ''}`}>
               {gain > 0 ? fmt(t.strengthGain, { kg: num(gain), week: trend.since }) : gain === 0 ? fmt(t.strengthSame, { week: trend.since }) : `${num(gain).replace('-', '\u2212')} kg`}
             </span>
           )}
         </div>
-        {gain === null && <p className="muted-ink">{strengthId ? t.strengthEmpty : t.strengthChoose}</p>}
+        {gain === null && <p>{strengthId ? t.strengthEmpty : t.strengthChoose}</p>}
       </section>
     </main>
   );

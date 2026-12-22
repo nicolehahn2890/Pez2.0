@@ -1,14 +1,10 @@
 .jump {
   display: grid;
-  gap: 15px;
+  gap: var(--gap-block);
 }
 
 .jump .app-head {
   margin-bottom: 2px;
-}
-
-.jump .card {
-  border-radius: var(--r-lg);
 }
 
 .phase-card {
@@ -23,8 +19,8 @@
   margin: 3px 0 6px;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 24px;
-  line-height: 32px;
+  font-size: var(--fs-section);
+  line-height: 29px;
 }
 
 .phase-units {
@@ -41,8 +37,8 @@
   height: 32px;
   background: var(--surface);
   border: var(--border-w) solid var(--ink);
-  border-radius: 8px;
-  font-size: var(--fs-meta);
+  border-radius: var(--r-xs);
+  font-size: var(--fs-label);
   font-weight: 700;
 }
 
@@ -117,7 +113,7 @@
 
 .rim-new {
   margin-left: auto;
-  font-size: var(--fs-meta);
+  font-size: var(--fs-label);
   font-weight: 600;
 }
 

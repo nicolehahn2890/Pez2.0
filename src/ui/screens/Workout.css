@@ -6,7 +6,7 @@
 
 .day-panel > .section-title {
   margin: 18px 0 8px;
-  font-size: 18px;
+  font-size: var(--fs-title);
   line-height: 24px;
 }
 
@@ -30,10 +30,6 @@
   margin: 0;
 }
 
-.day-time .btn {
-  min-height: 44px;
-}
-
 .day-time .muted {
   color: var(--text);
   font-weight: 600;
@@ -44,7 +40,6 @@
 .jump-card {
   padding: 14px;
   background: var(--cyan);
-  border-radius: var(--r-lg);
 }
 
 .pill-ball {
@@ -67,7 +62,7 @@
   padding: 4px 12px 12px;
   background: var(--surface);
   border: var(--border-w) solid var(--ink);
-  border-radius: 14px;
+  border-radius: var(--r-item);
   box-shadow: var(--sh-sm);
 }
 
@@ -140,11 +135,6 @@
   display: none;
 }
 
-.jump-actions .btn,
-.jump-actions .btn-quiet {
-  min-height: 44px;
-}
-
 .jump-actions .btn-quiet {
   background: transparent;
 }
@@ -153,7 +143,7 @@
 .exercise-list {
   list-style: none;
   display: grid;
-  gap: 11px;
+  gap: var(--gap-list);
 }
 
 .exercise-list > li {
@@ -161,10 +151,10 @@
 }
 
 .exercise-card {
-  padding: 12px 12px 6px;
+  padding: 12px;
   background: var(--surface);
   border: var(--border-w) solid var(--ink);
-  border-radius: 14px;
+  border-radius: var(--r-item);
   box-shadow: var(--sh-sm);
 }
 
@@ -202,7 +192,7 @@
   border: var(--border-w) solid var(--ink);
   border-radius: var(--r-sm);
   text-align: left;
-  font-size: 15px;
+  font-size: var(--fs-item);
   line-height: 20px;
   font-weight: 700;
   overflow-wrap: anywhere;
@@ -286,7 +276,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-top: 4px;
+  margin-top: 10px;
 }
 
 .btn-mini,
@@ -298,7 +288,6 @@
   padding: 0;
   background: none;
   border: none;
-  box-shadow: none;
   font-size: var(--fs-label);
   font-weight: 700;
 }
@@ -308,15 +297,11 @@
   text-underline-offset: 3px;
 }
 
-.btn-mini:active {
-  box-shadow: none;
-}
-
 .exercise-panel {
   display: grid;
   gap: 12px;
-  margin-top: 4px;
-  padding: 12px 0 10px;
+  margin-top: 12px;
+  padding: 12px 0 4px;
   border-top: 2px dashed var(--ink);
 }
 
@@ -325,11 +310,6 @@
   white-space: pre-line;
   font-size: var(--fs-body);
   line-height: 21px;
-}
-
-.sets-stepper .btn-icon {
-  width: 44px;
-  height: 44px;
 }
 
 .sets-stepper .field-label {
@@ -352,7 +332,7 @@
   padding: 10px 12px;
   background: var(--yellow);
   border: var(--border-w) solid var(--ink);
-  border-radius: var(--r-xl);
+  border-radius: var(--r-lg);
   box-shadow: var(--sh-card);
 }
 
@@ -363,7 +343,7 @@
 .rest-label {
   flex: 1;
   font-family: var(--font-display);
-  font-size: 18px;
+  font-size: var(--fs-title);
   line-height: 22px;
   font-variant-numeric: tabular-nums;
 }
@@ -409,7 +389,7 @@
   padding: 6px 12px;
   background: var(--accent);
   border-bottom: 1.5px solid var(--ink);
-  font-size: var(--fs-meta);
+  font-size: var(--fs-label);
   line-height: 16px;
   font-weight: 700;
 }
@@ -442,7 +422,7 @@
 
 .picker-missing {
   display: block;
-  font-size: var(--fs-meta);
+  font-size: var(--fs-label);
   line-height: 16px;
   color: var(--text-mid);
 }
@@ -460,11 +440,8 @@
 }
 
 .picker-foot summary {
-  min-height: 44px;
   font-size: var(--fs-label);
-  line-height: 44px;
   font-weight: 700;
-  cursor: pointer;
 }
 
 .picker-foot .row {

@@ -257,15 +257,15 @@ function GameCard({ model, today, onOpen }: { model: AppModel; today: string; on
       </div>
       {asked ? (
         <span className="row">
-          <button type="button" className="btn-chip" onClick={() => confirmGame(asked.date, true)}>
+          <button type="button" className="btn btn-small" onClick={() => confirmGame(asked.date, true)}>
             {t.yes}
           </button>
-          <button type="button" className="btn-chip" onClick={() => confirmGame(asked.date, false)}>
+          <button type="button" className="btn btn-small" onClick={() => confirmGame(asked.date, false)}>
             {t.no}
           </button>
         </span>
       ) : (
-        <button type="button" className="btn-chip" aria-haspopup="dialog" onClick={onOpen}>
+        <button type="button" className="btn btn-small" aria-haspopup="dialog" onClick={onOpen}>
           {t.enter}
         </button>
       )}

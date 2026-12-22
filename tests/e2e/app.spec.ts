@@ -121,6 +121,18 @@ for (const days of [3, 4, 5]) {
       expect(unnamed, screen).toEqual([]);
       const cut = await page.evaluate(() => [...document.querySelectorAll('button, .pill, h1, h2, h3, h4, h5')].filter((el) => el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).display !== 'inline').map((el) => el.textContent));
       expect(cut, `${screen}: abgeschnitten`).toEqual([]);
+      // Mit schwitzigen Haenden im Studio: jede Tippflaeche mindestens 44 px hoch
+      const small = await page.evaluate(() =>
+        [...document.querySelectorAll('button, summary, input, textarea')]
+          .map((el) => ({ el, box: el.getBoundingClientRect() }))
+          .filter(({ box }) => box.height > 0 && box.height < 43.5)
+          .map(({ el, box }) => `${el.textContent || el.getAttribute('aria-label')}: ${box.height}`),
+      );
+      expect(small, `${screen}: Tippflaeche zu klein`).toEqual([]);
+      const unreadable = await page.evaluate(() =>
+        [...document.querySelectorAll('.count-pill')].filter((el) => getComputedStyle(el).color === getComputedStyle(el).backgroundColor).map((el) => el.textContent),
+      );
+      expect(unreadable, `${screen}: Schrift wie Hintergrund`).toEqual([]);
     };
     await check('Start');
     for (const letter of 'ABCDE'.slice(0, days)) {

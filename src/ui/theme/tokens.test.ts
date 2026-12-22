@@ -18,4 +18,12 @@ describe('Design-Tokens', () => {
     const hits = files.filter((f) => !f.endsWith('tokens.css')).flatMap((f) => [...read(f).matchAll(/#[0-9a-f]{3,8}\b|rgba?\(/gi)].map((m) => `${f}: ${m[0]}`));
     expect(hits).toEqual([]);
   });
+
+  it('Schriftgroessen und Radien kommen aus den Tokens, nichts ist kleiner als 12 px', () => {
+    const hits = files.filter((f) => f.endsWith('.css') && !f.endsWith('tokens.css')).flatMap((f) => [...read(f).matchAll(/(?:font-size|border-radius): *\d[^;]*/g)].map((m) => `${f}: ${m[0]}`));
+    expect(hits).toEqual([]);
+    const sizes = [...read('theme/tokens.css').matchAll(/--fs-[\w-]+: (\d+)px/g)].map((m) => Number(m[1]));
+    expect(sizes.length).toBeGreaterThan(5);
+    expect(Math.min(...sizes)).toBeGreaterThanOrEqual(12);
+  });
 });

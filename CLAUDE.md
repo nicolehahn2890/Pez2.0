@@ -3,7 +3,7 @@
 Trainings-App (installierbare Web-App, iPhone zuerst): V-Form (Schultern, Rücken, Bauch) und Sprungkraft für Basketball, mit Steigerung in 12-Wochen-Zyklen. Nur deutsch, nur hell, alle Daten bleiben auf dem Gerät.
 
 - Live: https://nicolehahn2890.github.io/Pez2.0/ (GitHub Pages, baut bei jedem Push auf `main`, siehe `.github/workflows/ci.yml`)
-- Trainingsplan mit Begründung: `docs/plan.md`, Belege: `docs/recherche.md`, erster Entwurf (noch mit festen Übungen): `docs/entwurf.png`
+- Trainingsplan mit Begründung: `docs/plan.md`, Belege: `docs/recherche.md`, Design-Regeln: `docs/design.md`, erster Entwurf (noch mit festen Übungen): `docs/entwurf.png`
 
 ## Befehle
 
@@ -22,7 +22,7 @@ npm run lighthouse # Barrierefreiheit und Best Practices mindestens 0,95
 - `src/storage/`: IndexedDB (Dexie, Datenbank `pez`), Backup, Migrationen. `journal.ts` notiert jede Änderung zuerst in localStorage (`pez_pending`), weil IndexedDB beim sofortigen Schließen der App Werte verliert; der nächste Start holt sie nach. Neue Schreibwege immer über `write()` in `dexie.ts`. Eingabefelder speichern beim Tippen (`onChange`), nie erst beim Verlassen (`onBlur`).
 - `src/ui/state/`: `store` (Daten), `model` (daraus Abgeleitetes), `actions` (alle Änderungen), `ui` (Reiter, Woche, Pausentimer in localStorage `pez_ui`).
 - `src/i18n/de.json`: alle Texte der Oberfläche.
-- `src/ui/theme/tokens.css`: einzige Stelle mit Farbwerten; Komponenten nutzen `var(--...)` (ein Test prüft das).
+- `src/ui/theme/tokens.css`: einzige Stelle mit Farbwerten, Schriftgrößen und Radien; Komponenten nutzen `var(--...)` (ein Test prüft das). Was welche Farbe und welcher Knopf bedeutet: `docs/design.md`.
 - `art/pez-original.webp`: Fischmotiv. `node scripts/make-art.mjs` erzeugt daraus Bilder und App-Icons.
 
 ## Feste Regeln

@@ -66,22 +66,25 @@
      und Inter 400-700 (variabel, fonts.css) */
   --font-display: 'Bowlby One SC', 'Inter Variable', system-ui, sans-serif;
   --font-sans: 'Inter Variable', system-ui, -apple-system, sans-serif;
-  --fs-display: 34px;
-  --fs-section: 22px;
-  --fs-logo: 20px;
-  --fs-card-title: 16px;
+  --fs-display: 30px;    /* Seitentitel */
+  --fs-section: 22px;    /* Abschnitte, Wortmarke, Phase und Rang */
+  --fs-lead: 20px;       /* naechstes Training */
+  --fs-title: 18px;      /* Kartentitel, Pausentimer */
+  --fs-card-title: 16px; /* Muskelgruppe, Fenster */
   --fs-prose: 16px;
+  --fs-item: 15px;       /* Uebungsname, Abzeichen */
   --fs-body: 14px;
-  --fs-label: 13px;
-  --fs-meta: 12px;
-  --fs-badge: 11px;
+  --fs-label: 13px;      /* Knoepfe, Hinweise, Beschriftungen */
+  --fs-badge: 12px;      /* Pillen; kleiner wird nichts */
   --fs-input: 16px; /* nie kleiner: iOS zoomt sonst beim Fokus */
 
-  /* Radien */
-  --r-sm: 10px;
-  --r-md: 12px;
-  --r-lg: 16px;
-  --r-xl: 20px;
+  /* Radien: je groesser die Flaeche, desto runder */
+  --r-xs: 8px;    /* Balken, Wochenkaestchen */
+  --r-sm: 10px;   /* Felder */
+  --r-md: 12px;   /* Bilder, Aufklapper */
+  --r-item: 14px; /* Listenkarten: Tag, Uebung, Abzeichen */
+  --r-lg: 16px;   /* grosse Karten */
+  --r-xl: 20px;   /* Fenster */
   --r-pill: 999px;
   --r-round: 50%;
 
@@ -105,6 +108,9 @@
   --dur-drop: 0.14s;
 
   /* Abstaende */
+  --gap-list: 10px;  /* zwischen Karten einer Liste */
+  --gap-block: 14px; /* zwischen grossen Karten */
+  --tap: 44px;       /* kleinste Tippflaeche */
   --content-pad: 16px;
   --content-max: 680px;
 }

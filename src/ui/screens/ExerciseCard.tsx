@@ -159,7 +159,7 @@ export function ExerciseCard({ model, ctx, pos, day, row, today, picking, onPick
           </div>
 
           <div className="exercise-foot">
-            <button type="button" className="btn btn-mini" onClick={() => onRest(restSeconds)}>
+            <button type="button" className="btn btn-small" onClick={() => onRest(restSeconds)}>
               {fmt(t.restStart, { time: mmss(restSeconds) })}
             </button>
             <button type="button" className="exercise-more" aria-expanded={open} aria-controls={panelId} aria-label={fmt(t.detailsAria, { name })} onClick={() => setOpen(!open)}>

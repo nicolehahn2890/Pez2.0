@@ -48,8 +48,8 @@
 .rank-name {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 24px;
-  line-height: 31px;
+  font-size: var(--fs-section);
+  line-height: 29px;
 }
 
 .rank-next {
@@ -79,7 +79,7 @@
 
 .next-goals {
   display: grid;
-  gap: 10px;
+  gap: var(--gap-list);
   list-style: none;
 }
 
@@ -90,7 +90,7 @@
   padding: 10px 14px 10px 12px;
   background: var(--surface);
   border: var(--border-w) solid var(--ink);
-  border-radius: 14px;
+  border-radius: var(--r-item);
   box-shadow: var(--sh-sm);
 }
 
@@ -118,7 +118,7 @@
 .badge-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 11px;
+  gap: var(--gap-list);
   margin-top: 8px;
   list-style: none;
 }
@@ -132,7 +132,7 @@
   padding: 14px 10px 12px;
   background: var(--surface);
   border: var(--border-w) solid var(--ink);
-  border-radius: 14px;
+  border-radius: var(--r-item);
   box-shadow: var(--sh-sm);
   text-align: center;
 }
@@ -157,7 +157,7 @@
 .badge-tile h4 {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 15px;
+  font-size: var(--fs-item);
   line-height: 20px;
 }
 

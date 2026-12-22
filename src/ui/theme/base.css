@@ -54,9 +54,10 @@ button:active {
   transform: translate(2px, 2px);
 }
 
-/* Disabled: halbe Deckkraft, kein Druck */
+/* Disabled: flach und blass, kein Druck */
 button:disabled {
   opacity: 0.5;
+  box-shadow: none;
   cursor: default;
 }
 
