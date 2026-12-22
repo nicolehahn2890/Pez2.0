@@ -1,0 +1,111 @@
+/* Design-Tokens (Neobrutalism, nur hell). Einzige Stelle mit Farbwerten: Komponenten nutzen ausschliesslich var(--...). */
+:root {
+  color-scheme: light;
+
+  /* Ink: Rahmen, harte Schatten, Text auf allen Flaechen */
+  --ink: #101010;
+  --on-accent: #101010;
+
+  /* Farben aus dem Fischbild: Pink, Cyan und Gelb fuehren; Orange gehoert dem Basketball */
+  --pink: #FF199B;
+  --cyan: #00DDE8;
+  /* Hintergrund des Fischbilds, damit Karte und Bild ineinander uebergehen */
+  --cyan-art: #04F1FC;
+  --yellow: #F5FF00;
+  --lime: #C8FF00;
+  --violet: #9B5CFF;
+  --orange: #FF8A1F;
+  --orange-soft: #FFB25C;
+  --cream: #FFF9E5;
+  --white: #FFFFFF;
+
+  /* Status */
+  --gold: #FFC23D;
+  --green: #4FD06A;
+  --blue: #4D9DF5;
+  --red: #FF5C5C;
+  --scrim: rgba(16, 16, 16, 0.35);
+
+  /* Seite */
+  --bg: var(--cream);
+  --scroll: var(--accent);
+
+  /* Auswahl (Reiter, Schalter) und Hauptknopf */
+  --accent: var(--cyan);
+  --action: var(--yellow);
+
+  /* Textstufen */
+  --text: #101010;
+  --text-soft: #45343D;
+  --text-mid: #5E4C55;
+  --text-dim: #7E6C76;
+  --text-ghost: #C7B8C0;
+
+  /* Flaechen und Felder */
+  --surface: var(--cream);
+  --chip-bg: var(--cream);
+  --field-bg: var(--white);
+  --input-border: var(--ink);
+  --bar-empty: rgba(16, 16, 16, 0.10);
+  --focus: var(--ink);
+
+  /* Tagesfarben A-E */
+  --day-a: var(--pink);
+  --day-b: var(--cyan);
+  --day-c: var(--yellow);
+  --day-d: var(--lime);
+  --day-e: var(--violet);
+
+  /* Fortschritt: gesteigert / mehr Wdh. / gleich / weniger */
+  --prog-up: var(--green);
+  --prog-reps: var(--blue);
+  --prog-same: var(--yellow);
+  --prog-down: var(--red);
+
+  /* Schriften: Bowlby One SC (ein Schnitt, Kapitaelchen, ohne verringerten Buchstabenabstand)
+     und Inter 400-700 (variabel, fonts.css) */
+  --font-display: 'Bowlby One SC', 'Inter Variable', system-ui, sans-serif;
+  --font-sans: 'Inter Variable', system-ui, -apple-system, sans-serif;
+  --fs-display: 34px;
+  --fs-section: 22px;
+  --fs-logo: 20px;
+  --fs-card-title: 16px;
+  --fs-prose: 16px;
+  --fs-body: 14px;
+  --fs-label: 13px;
+  --fs-meta: 12px;
+  --fs-badge: 11px;
+  --fs-input: 16px; /* nie kleiner: iOS zoomt sonst beim Fokus */
+
+  /* Radien */
+  --r-sm: 10px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+  --r-pill: 999px;
+  --r-round: 50%;
+
+  /* Rahmenbreite (fett nur fuer die Wortmarke) */
+  --border-w: 2.5px;
+  --border-w-bold: 3px;
+
+  /* Harte Schatten (Ink, ohne Blur); shadow-pop ist der cyanfarbene Druckversatz der Wortmarke */
+  --sh-xs: 2px 2px 0 var(--ink);
+  --sh-sm: 3px 3px 0 var(--ink);
+  --sh-card: 4px 4px 0 var(--ink);
+  --sh-header: 0 3px 0 var(--ink);
+  --sh-drop: 5px 5px 0 var(--ink);
+  --sh-press: 1px 1px 0 var(--ink);
+  --shadow-pop: 5px 5px 0 var(--cyan);
+
+  /* Bewegung */
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --dur-fast: 0.08s;
+  --dur-base: 0.12s;
+  --dur-drop: 0.14s;
+
+  /* Abstaende */
+  --content-pad: 16px;
+  --content-max: 680px;
+}
+

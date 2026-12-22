@@ -1,0 +1,136 @@
+.jump {
+  display: grid;
+  gap: 15px;
+}
+
+.jump .app-head {
+  margin-bottom: 2px;
+}
+
+.jump .card {
+  border-radius: var(--r-lg);
+}
+
+.phase-card {
+  padding: 14px 16px;
+  background: var(--lime);
+  font-size: var(--fs-label);
+  line-height: 19px;
+  font-weight: 500;
+}
+
+.phase-title {
+  margin: 3px 0 6px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 32px;
+}
+
+.phase-units {
+  list-style: none;
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.phase-unit {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  height: 32px;
+  background: var(--surface);
+  border: var(--border-w) solid var(--ink);
+  border-radius: 8px;
+  font-size: var(--fs-meta);
+  font-weight: 700;
+}
+
+.phase-unit.current {
+  background: var(--pink);
+}
+
+.phase-unit.started:not(.current) {
+  background: var(--yellow);
+}
+
+.phase-unit.done {
+  background: var(--ink);
+  color: var(--lime);
+}
+
+.phase-unit.replaced {
+  background: var(--orange);
+}
+
+.phase-count {
+  margin-top: 8px;
+  font-weight: 600;
+}
+
+.rim-card {
+  padding: 13px 16px 6px;
+  background: var(--orange);
+}
+
+.rim-hint {
+  font-size: var(--fs-label);
+  font-weight: 600;
+}
+
+.rim-card ul {
+  list-style: none;
+  margin-top: 4px;
+}
+
+.rim-card li + li {
+  border-top: 2px solid var(--ink);
+}
+
+.rim-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 46px;
+  background: none;
+  border: none;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  text-align: left;
+}
+
+.rim-dot {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  background: var(--surface);
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--r-round);
+}
+
+.rim-row[aria-pressed='true'] .rim-dot {
+  background: var(--green);
+}
+
+.rim-new {
+  margin-left: auto;
+  font-size: var(--fs-meta);
+  font-weight: 600;
+}
+
+.strength-card {
+  display: grid;
+  gap: 4px;
+  padding: 13px 16px;
+  background: var(--yellow);
+  font-size: var(--fs-label);
+  line-height: 18px;
+  font-weight: 500;
+}
+
+.strength-card .row-between {
+  flex-wrap: wrap;
+}

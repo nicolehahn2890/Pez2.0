@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "_doc": "Sprungteil (docs/plan.md). sets = Sätze je Woche der Phase. Sprünge je Einheit müssen in jumpsPerUnit liegen, die letzte Woche hat die Hälfte der Woche davor. IDs werden gespeichert: nie umbenennen. Prüfung: npm test (src/core/jump/jump.test.ts).",
+  "jumpsPerUnit": [24,40],
+  "warmup": ["3 Minuten locker Rad oder Seilspringen", "10 Kniebeugen ohne Gewicht, 10 Ausfallschritte", "2 × 5 lockere Sprünge, leise landen"],
+  "stopRule": "Werden die Sprünge spürbar langsamer oder die Landungen lauter, ist der Sprungteil für heute fertig.",
+  "exercises": [
+    {"id": "landing", "name": "Sauber landen", "jump": true, "perLeg": false, "restSeconds": 60, "tip": "Einstellung: Niedriger Kasten, etwa 30 cm. Nach vorne heruntertreten, nicht abspringen.\nAusführung: Auf beiden Füßen leise landen, Knie und Hüfte beugen, 2 Sekunden ruhig stehen. Die Knie fallen nicht nach innen."},
+    {"id": "standing_jump", "name": "Sprung aus dem Stand", "jump": true, "perLeg": false, "restSeconds": 60, "tip": "Einstellung: Füße hüftbreit, freie Fläche oder unter dem Korb.\nAusführung: Mit den Armen ausholen, schnell in die Knie und so hoch wie möglich springen. Weich landen, vor dem nächsten Sprung kurz neu hinstellen."},
+    {"id": "box_jump", "name": "Box Jump", "jump": true, "perLeg": false, "restSeconds": 60, "tip": "Einstellung: Kasten so hoch, dass du oben fast aufrecht landest. Eine tiefe Hocke oben heißt: Kasten zu hoch.\nAusführung: Mit Armschwung kräftig abspringen, leise landen, oben aufrichten. Heruntersteigen, nicht herunterspringen."},
+    {"id": "pogo", "name": "Kleine federnde Sprünge", "jump": true, "perLeg": false, "restSeconds": 60, "tip": "Einstellung: Aufrecht stehen, Knie fast gestreckt, Hände locker.\nAusführung: Nur aus den Fußgelenken schnell federn, so kurz wie möglich am Boden. Klein und schnell statt hoch."},
+    {"id": "speed_squat", "name": "Leichte schnelle Kniebeuge", "jump": false, "perLeg": false, "restSeconds": 60, "tip": "Einstellung: Etwa die Hälfte von dem Gewicht, das du einmal schaffst. Langhantel oder Multipresse.\nAusführung: Kontrolliert runter, dann so schnell wie möglich hoch. Wird ein Satz langsamer, weniger Gewicht nehmen."},
+    {"id": "broad_jump", "name": "Weitsprung aus dem Stand", "jump": true, "perLeg": false, "restSeconds": 60, "tip": "Einstellung: Rutschfester Boden, 3 Meter freie Fläche, Füße hüftbreit.\nAusführung: Weit ausholen und nach vorne oben springen. Auf beiden Füßen landen und stehen bleiben."},
+    {"id": "approach_jump", "name": "Sprung mit Anlauf", "jump": true, "perLeg": false, "restSeconds": 60, "tip": "Einstellung: Zwei bis drei Schritte Anlauf, am besten unter dem Korb.\nAusführung: Letzter Schritt schnell, beide Füße kräftig in den Boden, mit den Armen nach oben greifen. Nach jedem Sprung zurückgehen."},
+    {"id": "single_leg_jump", "name": "Einbeiniger Sprung", "jump": true, "perLeg": true, "restSeconds": 60, "tip": "Einstellung: Stand auf einem Bein, freie Fläche.\nAusführung: Aus der leichten Beuge hoch springen und auf beiden Füßen weich landen. Mit der schwächeren Seite anfangen."},
+    {"id": "drop_jump", "name": "Drop Jump", "jump": true, "perLeg": false, "restSeconds": 75, "tip": "Einstellung: Niedriger Kasten, etwa 20 bis 30 cm. Wird der Bodenkontakt lang, ist der Kasten zu hoch.\nAusführung: Heruntertreten und sofort wieder hoch springen, so kurz wie möglich am Boden. Erst höher, wenn das sicher klappt."},
+    {"id": "max_approach", "name": "Maximaler Anlaufsprung", "jump": true, "perLeg": false, "restSeconds": 75, "tip": "Einstellung: Dein normaler Anlauf aus dem Spiel, unter dem Korb.\nAusführung: Jeder Sprung mit vollem Einsatz und einem Ziel: Netz, Brett oder Ring. Zwischen den Sprüngen zurückgehen und durchatmen."}
+  ],
+  "phases": [
+    {"name": "Grundlage", "cue": "Sauber landen ist wichtiger als hoch.", "text": "Sauber landen, Sprung aus dem Stand, Box Jump und kleine federnde Sprünge.", "weeks": [1,4], "units": {"1": [{"exercise": "box_jump", "reps": 4, "sets": [3,3,4,4]},{"exercise": "standing_jump", "reps": 4, "sets": [3,4,4,4]}], "2": [{"exercise": "landing", "reps": 4, "sets": [3,3,3,3]},{"exercise": "pogo", "reps": 6, "sets": [2,3,3,3]}]}},
+    {"name": "Kraft & Tempo", "cue": "Voller Einsatz, volle Pause.", "text": "Leichte schnelle Kniebeugen, Weitsprung, Sprung mit Anlauf und einbeinige Sprünge.", "weeks": [5,8], "units": {"1": [{"exercise": "speed_squat", "reps": 4, "sets": [3,3,3,3]},{"exercise": "broad_jump", "reps": 4, "sets": [3,3,4,4]},{"exercise": "approach_jump", "reps": 4, "sets": [3,4,4,4]}], "2": [{"exercise": "speed_squat", "reps": 4, "sets": [3,3,3,3]},{"exercise": "approach_jump", "reps": 4, "sets": [3,3,3,3]},{"exercise": "single_leg_jump", "reps": 3, "sets": [2,2,3,3]}]}},
+    {"name": "Explosiv", "cue": "Voller Einsatz, volle Pause.", "text": "Drop Jump vom niedrigen Kasten und Anlaufsprünge mit vollem Einsatz. In Woche 12 nur noch die Hälfte.", "weeks": [9,12], "units": {"1": [{"exercise": "drop_jump", "reps": 4, "sets": [3,4,4,2]},{"exercise": "max_approach", "reps": 3, "sets": [4,5,6,3]}], "2": [{"exercise": "drop_jump", "reps": 4, "sets": [3,3,4,2]},{"exercise": "max_approach", "reps": 3, "sets": [4,5,6,3]}]}}
+  ],
+  "rim": [
+    {"id": "net", "label": "Netz"},
+    {"id": "board", "label": "Brett"},
+    {"id": "touch", "label": "Ring berühren"},
+    {"id": "grab", "label": "Ring greifen"},
+    {"id": "dunk", "label": "Dunk"}
+  ]
+}

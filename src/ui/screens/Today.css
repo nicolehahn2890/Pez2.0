@@ -1,0 +1,193 @@
+.next-day {
+  display: flex;
+  gap: 14px;
+  padding: 12px;
+  background: var(--cyan-art);
+  border-radius: var(--r-lg);
+}
+
+.next-day img {
+  flex-shrink: 0;
+  object-fit: cover;
+  object-position: 50% 40%;
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--r-md);
+}
+
+.next-body {
+  flex: 1;
+  min-width: 0;
+  padding-top: 4px;
+}
+
+.next-title {
+  margin: 5px 0 7px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-logo);
+  line-height: 24px;
+  overflow-wrap: anywhere;
+}
+
+.next-meta {
+  font-size: var(--fs-body);
+  line-height: 19px;
+  font-weight: 500;
+}
+
+.next-because {
+  margin-top: 6px;
+  font-size: var(--fs-label);
+  line-height: 18px;
+  font-weight: 600;
+}
+
+.today > .btn-large {
+  margin-top: 13px;
+}
+
+.today > .note {
+  margin-top: 14px;
+}
+
+.game-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 15px;
+  padding: 12px 14px;
+  background: var(--orange);
+  border-radius: var(--r-lg);
+}
+
+.game-body {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-label);
+  line-height: 18px;
+  font-weight: 500;
+}
+
+.game-body h2 {
+  font-size: var(--fs-body);
+  line-height: 20px;
+  font-weight: 700;
+}
+
+.btn-chip {
+  min-height: 44px;
+  min-width: 48px;
+  padding: 7px 13px;
+  background: var(--surface);
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-label);
+  font-weight: 700;
+}
+
+.game-row {
+  margin-bottom: 14px;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.game-day {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 4px;
+  min-height: 60px;
+  padding: 4px 0;
+  background: var(--field-bg);
+  border: 2px solid var(--ink);
+  border-radius: var(--r-sm);
+}
+
+.game-day[aria-pressed='true'] {
+  background: var(--orange);
+}
+
+.game-day.planned {
+  background: var(--surface);
+  border-style: dashed;
+}
+
+.game-weekday {
+  font-size: var(--fs-badge);
+  line-height: 14px;
+  font-weight: 700;
+}
+
+.game-date {
+  height: 24px;
+  font-size: var(--fs-prose);
+  line-height: 24px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.today-week-head {
+  margin: 20px 0 10px;
+}
+
+.today-week-head .section-title {
+  margin: 0;
+  font-size: 19px;
+}
+
+.day-list {
+  list-style: none;
+  display: grid;
+  gap: 9px;
+}
+
+.day-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 57px;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: var(--border-w) solid var(--ink);
+  border-radius: 14px;
+  box-shadow: var(--sh-sm);
+  text-align: left;
+}
+
+.day-row:active {
+  box-shadow: var(--sh-press);
+}
+
+.day-letter {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--r-round);
+  font-family: var(--font-display);
+  font-size: var(--fs-label);
+}
+
+.day-row-name {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-body);
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.today > .btn-quiet {
+  margin-top: 14px;
+  min-height: 44px;
+}
+
+.days-text {
+  margin-top: 12px;
+}

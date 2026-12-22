@@ -1,0 +1,66 @@
+.progress-balance {
+  margin: 4px 0 12px;
+  font-weight: 700;
+}
+
+.progress-day {
+  display: grid;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.progress-day-label {
+  justify-self: start;
+  padding: 5px 13px;
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--r-pill);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-label);
+  line-height: 18px;
+}
+
+.progress-card {
+  padding: 12px 14px;
+  border-radius: 14px;
+  box-shadow: var(--sh-sm);
+}
+
+.progress-name {
+  min-width: 0;
+  font-size: 15px;
+  line-height: 21px;
+  font-weight: 700;
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 48px;
+  margin-top: 8px;
+}
+
+.bar {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: var(--bar-empty);
+  border: 2px solid var(--ink);
+  border-radius: 7px;
+}
+
+.bar-fill {
+  width: 100%;
+  background: var(--cyan);
+}
+
+.bar-fill.current {
+  background: var(--pink);
+}
+
+.bar-fill.other {
+  background: var(--text-ghost);
+}

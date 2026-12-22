@@ -1,0 +1,37 @@
+# Pez
+
+Trainings-App (installierbare Web-App, iPhone zuerst): V-Form (Schultern, Rücken, Bauch) und Sprungkraft für Basketball, mit Steigerung in 12-Wochen-Zyklen. Nur deutsch, nur hell, alle Daten bleiben auf dem Gerät.
+
+- Live: https://nicolehahn2890.github.io/Pez2.0/ (GitHub Pages, baut bei jedem Push auf `main`, siehe `.github/workflows/ci.yml`)
+- Trainingsplan mit Begründung: `docs/plan.md`, Belege: `docs/recherche.md`, freigegebener Entwurf: `docs/entwurf.png`
+
+## Befehle
+
+```bash
+npm ci
+npm run dev
+npm run check      # Lint, Typen, Tests, Build
+npm run test:e2e   # Browser-Tests gegen dist/ (vorher bauen); in der Sandbox PW_CHROMIUM_PATH=/opt/pw-browsers/chromium und -- --trace off
+npm run lighthouse # Barrierefreiheit und Best Practices mindestens 0,95
+```
+
+## Aufbau
+
+- `data/*.json`: das gesamte Trainingswissen (Plan, Übungen, Sprungteil). Änderungen am Training nur hier; `src/core/plan/data.test.ts` prüft die Regeln aus dem Plan.
+- `src/core/`: reine Funktionen ohne React und ohne Speicher. `plan` (Wochenplan bauen und prüfen), `progression` (Vergleich, Steigerung, Vererbung, Zyklus, Verlauf), `jump` (Sprungteil, Basketball-Regeln).
+- `src/storage/`: IndexedDB (Dexie, Datenbank `pez`), Backup, Migrationen.
+- `src/ui/state/`: `store` (Daten), `model` (daraus Abgeleitetes), `actions` (alle Änderungen), `ui` (Reiter, Woche, Pausentimer in localStorage `pez_ui`).
+- `src/i18n/de.json`: alle Texte der Oberfläche.
+- `src/ui/theme/tokens.css`: einzige Stelle mit Farbwerten; Komponenten nutzen `var(--...)` (ein Test prüft das).
+- `art/pez-original.webp`: Fischmotiv. `node scripts/make-art.mjs` erzeugt daraus Bilder und App-Icons.
+
+## Feste Regeln
+
+- **Einträge hängen an Zeilen-IDs** (`cycle:week:slotId`, z. B. `1:3:legs_4-6_a`). Zeilen-IDs, Übungs-IDs, Sprung-IDs und Korb-IDs nie umbenennen, sonst verschwinden gespeicherte Werte.
+- Ändert sich die Form gespeicherter Daten: `SCHEMA_VERSION` erhöhen, Migration mit Test schreiben, Backup-Prüfung anpassen.
+- **Verglichen wird ab Woche 2** mit derselben Übung im selben Wiederholungsbereich. Gewicht geht vor Wiederholungen. Eine Spanne wie `40-45` zählt mit dem Mittelwert. Bei assistierten Übungen ist weniger Hilfe besser.
+- **Sprungteil** steht immer zuerst (Tag A und C). Basketball gestern oder heute halbiert ihn, ab zwei Spielen in 7 Tagen entfällt der zweite der Woche. Sobald der erste Satz abgehakt ist, bleibt der Umfang, wie er ist.
+- Keine Sprunghöhe in Zentimetern abfragen. Fortschritt zeigen „Am Korb“ und die Kniebeuge.
+- Keine Hip Thrusts, Kickbacks, Abduktion oder Ähnliches (`validateLibrary` lehnt sie ab). Klassisches Kreuzheben steht in der Auswahl, wird aber nicht vorgeschlagen.
+- Das Repository ist öffentlich: keine Namen, Körperdaten oder Trainingswerte von Personen einchecken.
+- Schriftgröße in Eingabefeldern mindestens 16 px, sonst zoomt iOS.

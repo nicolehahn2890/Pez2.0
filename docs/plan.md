@@ -1,4 +1,4 @@
-# Trainingsplan (Entwurf 2, wartet auf Freigabe)
+# Trainingsplan (freigegeben)
 
 Sätze x Wiederholungen. Alle Übungen sind Vorschläge und in der App tauschbar. Belege: `docs/recherche.md`.
 

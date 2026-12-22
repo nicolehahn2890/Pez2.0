@@ -1,0 +1,99 @@
+/* Globale Grundstile: Reset, Schrift, Press-Interaktion, Disabled, Fokus-Ring. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-prose);
+  line-height: 1.5;
+  min-height: 100vh;
+  min-height: 100dvh;
+  -webkit-tap-highlight-color: transparent;
+}
+
+input,
+textarea,
+select,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+input,
+textarea,
+select {
+  font-size: var(--fs-input);
+}
+
+/* Neobrutalism-Press: der Block sinkt in seinen Schatten */
+button {
+  cursor: pointer;
+  /* Schnelles Antippen (Saetze abhaken) zoomt sonst in Safari */
+  touch-action: manipulation;
+  transition:
+    transform var(--dur-fast) var(--ease),
+    box-shadow var(--dur-fast) var(--ease),
+    background var(--dur-base),
+    color var(--dur-base),
+    border-color var(--dur-base);
+}
+
+button:active {
+  transform: translate(2px, 2px);
+}
+
+/* Disabled: halbe Deckkraft, kein Druck */
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+button:disabled:active {
+  transform: none;
+}
+
+/* Tastatur-Fokus: Ink-Ring mit Abstand, auf jeder Farbflaeche sichtbar (a11y) */
+:focus-visible {
+  outline: 3px solid var(--focus) !important;
+  outline-offset: 3px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scroll);
+  border: 2px solid var(--ink);
+  border-radius: var(--r-pill);
+}
+
+@keyframes dropIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
