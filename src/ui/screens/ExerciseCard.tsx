@@ -43,6 +43,7 @@ export function ExerciseCard({ model, ctx, pos, day, row, today, picking, onPick
   const [open, setOpen] = useState(false);
   const [pending, setPending] = useState<string | null>(null);
   const pickButton = useRef<HTMLButtonElement>(null);
+  const removed = useRef<{ key: string; reps: (number | null)[] }>({ key: '', reps: [] });
 
   const st = rowState(ctx, row, pos);
   const ex = model.exercises.get(st.exerciseId);
@@ -61,7 +62,21 @@ export function ExerciseCard({ model, ctx, pos, day, row, today, picking, onPick
   const changeSets = (delta: number) => {
     // Vom sichtbaren Stand aus: Auch ein Plan-Satz laesst sich abwaehlen, einer bleibt immer
     const total = Math.max(1, Math.min(planData.limits.maxSetsPerSlot, st.totalSets + delta));
-    edit((e) => withExtraSets(e, total - st.baseSets - st.autoExtra, total));
+    if (total === st.totalSets) return;
+    // Der Wert eines abgewaehlten Satzes kommt mit Plus zurueck, solange die Karte offen ist (Schutz vor Vertippen)
+    const key = `${pos.cycle}:${pos.week}:${st.exerciseId}`;
+    if (removed.current.key !== key) removed.current = { key, reps: [] };
+    const kept = removed.current.reps;
+    edit((e) => {
+      const next = withExtraSets(e, total - st.baseSets - st.autoExtra, total);
+      if (delta < 0) {
+        kept[total] = e.reps[total] ?? null;
+        return next;
+      }
+      const back = kept[total - 1] ?? null;
+      kept.length = Math.min(kept.length, total - 1);
+      return back === null ? next : withReps(next, total - 1, back);
+    });
   };
 
   const closePicker = () => {

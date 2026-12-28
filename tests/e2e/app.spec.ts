@@ -387,7 +387,7 @@ test('Uebung wechseln: Woche 1 direkt, ab Woche 2 Rueckfrage; eigene Uebung; kei
   await expect(page.locator('.custom-list')).toContainText('Schlitten schieben');
 });
 
-test('Saetze: hinzufuegen und entfernen, entfernte Werte sind weg; Notiz und Einstellung bleiben je Uebung', async ({ page }) => {
+test('Saetze: hinzufuegen und entfernen, ein entfernter Wert kommt mit Plus zurueck, nach Neuladen nicht; Notiz und Einstellung bleiben je Uebung', async ({ page }) => {
   await begin(page);
   await openDay(page, 'A');
   const squat = await choose(page, 'Beine', SQUAT);
@@ -397,6 +397,12 @@ test('Saetze: hinzufuegen und entfernen, entfernte Werte sind weg; Notiz und Ein
   await reps(squat).nth(4).fill('4');
   await noOverflow(page);
   await squat.getByRole('button', { name: 'Satz entfernen' }).click();
+  await squat.getByRole('button', { name: 'Satz hinzufügen' }).click();
+  await expect(reps(squat).nth(4)).toHaveValue('4');
+  await squat.getByRole('button', { name: 'Satz entfernen' }).click();
+  await expect(reps(squat)).toHaveCount(4);
+  await page.reload();
+  await squat.locator('.exercise-more').click();
   await squat.getByRole('button', { name: 'Satz hinzufügen' }).click();
   await expect(reps(squat).nth(4)).toHaveValue('');
   // Auch ein Satz aus dem Plan laesst sich abwaehlen

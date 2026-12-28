@@ -75,13 +75,14 @@ export interface DayJump {
 }
 
 /**
- * Umfang einer Sprungeinheit: immer voll, Basketball aendert daran nichts. Nur Einheiten, die frueher halb oder als
- * ersetzt gespeichert wurden, bleiben, wie sie waren.
+ * Umfang einer Sprungeinheit: immer voll, Basketball aendert daran nichts. Frueher gekuerzt gespeicherte Einheiten
+ * bleiben nur, wenn sie begonnen, von Hand gewaehlt oder an einem frueheren Tag entfallen sind.
  */
 export function jumpFor(model: AppModel, pos: Position, unit: JumpUnit, today: string): DayJump {
   const inWeek = model.data.jumps.filter((r) => r.cycle === pos.cycle && r.week === pos.week);
   const record = inWeek.find((r) => r.unit === unit);
-  const fixed = !!record && (jumpStarted(record) || record.date !== today || !!record.chosen);
+  // Gekuerzt bleibt nur, was begonnen oder von Hand gewaehlt ist; eine entfallene Einheit frueherer Tage gilt als erledigt
+  const fixed = !!record && (jumpStarted(record) || !!record.chosen || (record.mode === 'replaced' && record.date !== today));
   const mode = fixed ? record.mode : 'full';
   const items = jumpItems(jumpData, pos.week, unit, mode);
   return { unit, record, mode, items, jumps: countJumps(items), fullJumps: countJumps(jumpItems(jumpData, pos.week, unit, 'full')) };

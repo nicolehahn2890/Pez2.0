@@ -100,7 +100,7 @@ export function JumpCard({ model, pos, jump, today, onRest }: Props) {
           </button>
         )}
         {mode === 'replaced' && (
-          <button type="button" className="btn btn-small" onClick={() => choose('half')}>
+          <button type="button" className="btn btn-small" onClick={() => choose('full')}>
             {t.anyway}
           </button>
         )}

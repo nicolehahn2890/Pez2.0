@@ -5,7 +5,7 @@ import { entry, plans } from '../../core/progression/testing';
 import { exerciseData } from '../../core/plan/data';
 import type { Entry } from '../../core/plan/types';
 import { awardsOf } from './awards';
-import { buildModel } from './model';
+import { buildModel, jumpFor } from './model';
 
 const TODAY = '2026-12-22';
 const pickFor = (category: string, n: number) => exerciseData.exercises.filter((e) => e.category === category && e.load === 'normal' && !e.timed)[n]?.id ?? '';
@@ -53,5 +53,22 @@ describe('Erfolge aus gespeicherten Daten', () => {
       best = Math.min(best, performance.now() - start);
     }
     expect(best).toBeLessThan(150);
+  });
+});
+
+describe('Sprungteil nach der Basketball-Regel von frueher', () => {
+  const at = { cycle: 1, week: 1 };
+  const mode = (r: Partial<JumpRecord>) => jumpFor(buildModel({ ...emptyData(), jumps: [{ ...at, unit: 1, mode: 'half', date: TODAY, done: {}, finished: false, ...r }] }, profile), at, 1, TODAY).mode;
+
+  it('gekuerzt bleibt nur, was begonnen oder von Hand gewaehlt ist', () => {
+    expect(mode({})).toBe('full');
+    expect(mode({ date: '2026-12-20' })).toBe('full');
+    expect(mode({ mode: 'replaced' })).toBe('full');
+    expect(mode({ done: { x: 1 } })).toBe('half');
+    expect(mode({ chosen: true })).toBe('half');
+  });
+
+  it('eine frueher entfallene Einheit bleibt erledigt, damit Punkte nicht verschwinden', () => {
+    expect(mode({ mode: 'replaced', date: '2026-12-20' })).toBe('replaced');
   });
 });
