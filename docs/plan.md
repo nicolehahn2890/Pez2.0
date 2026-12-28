@@ -90,6 +90,7 @@ Jede einzelne Woche lässt sich umstellen. Auch hier hat jeder Tag 7 Kraftübung
 - Gewicht geht vor Wiederholungen: Mehr Gewicht gilt als gesteigert, auch mit weniger Wiederholungen.
 - Oberes Ende des Bereichs im ersten Satz erreicht: Die App schlägt mehr Gewicht vor.
 - Dreimal in Folge kein Fortschritt: Die App schlägt einen Zusatzsatz vor, höchstens 5 Sätze je Übung.
+- Die Satzzahl lässt sich bei jeder Übung von Hand ändern, von 1 bis 5. Ein zusätzlicher Satz gilt auch in der Folgewoche, ein abgewählter nur in der einen Woche. Der begründete Umfang oben gilt für die Vorgabe.
 - Keine feste Entlastungswoche. Der nächste Zyklus startet mit 5 bis 10 % weniger Gewicht.
 
 ## Kurze Einheit
