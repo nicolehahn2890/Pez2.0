@@ -59,9 +59,9 @@ export function ExerciseCard({ model, ctx, pos, day, row, today, picking, onPick
   const edit = (change: (e: Entry) => Entry) => saveEntry(model, change(entryForEdit(model, row, pos, day, st)), today);
 
   const changeSets = (delta: number) => {
-    const extraSets = Math.max(0, st.extraSets + delta);
-    const total = Math.min(planData.limits.maxSetsPerSlot, st.baseSets + extraSets + st.autoExtra);
-    edit((e) => withExtraSets(e, extraSets, total));
+    // Vom sichtbaren Stand aus: Auch ein Plan-Satz laesst sich abwaehlen, einer bleibt immer
+    const total = Math.max(1, Math.min(planData.limits.maxSetsPerSlot, st.totalSets + delta));
+    edit((e) => withExtraSets(e, total - st.baseSets - st.autoExtra, total));
   };
 
   const closePicker = () => {
@@ -190,7 +190,7 @@ export function ExerciseCard({ model, ctx, pos, day, row, today, picking, onPick
                 </p>
               )}
               <div className="row sets-stepper">
-                <button type="button" className="btn btn-icon" aria-label={t.removeSet} disabled={st.extraSets === 0} onClick={() => changeSets(-1)}>
+                <button type="button" className="btn btn-icon" aria-label={t.removeSet} disabled={st.totalSets <= 1} onClick={() => changeSets(-1)}>
                   <PlusMinus sign="minus" />
                 </button>
                 <span className="field-label">{t.setsLabel}</span>

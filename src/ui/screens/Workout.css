@@ -42,10 +42,6 @@
   background: var(--cyan);
 }
 
-.pill-ball {
-  background: var(--orange);
-}
-
 .jump-line {
   margin-top: 5px;
   font-size: var(--fs-label);

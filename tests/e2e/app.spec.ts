@@ -387,22 +387,6 @@ test('Uebung wechseln: Woche 1 direkt, ab Woche 2 Rueckfrage; eigene Uebung; kei
   await expect(page.locator('.custom-list')).toContainText('Schlitten schieben');
 });
 
-test('Uebungen vorab waehlen legt den Sprungteil nicht fest: Basketball am Abend zaehlt noch', async ({ page }) => {
-  await begin(page);
-  await openDay(page, 'A');
-  await choose(page, 'Beine', SQUAT);
-  await tab(page, 'Plan');
-  await eintragen(page);
-  await tapGameDay(page, /^Dienstag, 22/);
-  await close(page);
-  await page.clock.setFixedTime(new Date('2026-12-23T09:00:00'));
-  await page.reload();
-  await openDay(page, 'A');
-  await expect(card(page, SQUAT)).toHaveCount(1);
-  await expect(page.locator('.jump-card').getByText('Basketball gestern')).toBeVisible();
-  await expect(page.locator('.jump-line')).toHaveText(/^Heute \d+ statt \d+ Sprünge\./);
-});
-
 test('Saetze: hinzufuegen und entfernen, entfernte Werte sind weg; Notiz und Einstellung bleiben je Uebung', async ({ page }) => {
   await begin(page);
   await openDay(page, 'A');
@@ -415,6 +399,10 @@ test('Saetze: hinzufuegen und entfernen, entfernte Werte sind weg; Notiz und Ein
   await squat.getByRole('button', { name: 'Satz entfernen' }).click();
   await squat.getByRole('button', { name: 'Satz hinzufügen' }).click();
   await expect(reps(squat).nth(4)).toHaveValue('');
+  // Auch ein Satz aus dem Plan laesst sich abwaehlen
+  await squat.getByRole('button', { name: 'Satz entfernen' }).click();
+  await squat.getByRole('button', { name: 'Satz entfernen' }).click();
+  await expect(reps(squat)).toHaveCount(3);
   await squat.getByLabel('Einstellung am Gerät').fill('Haken auf 12');
   await goToWeek(page, 5);
   await openDay(page, 'A');
@@ -506,65 +494,39 @@ test('Antippen und sofort schliessen: Werte bleiben, auch wenn die Datenbank ger
   await expect(step).toHaveValue('1,25');
 });
 
-test('Basketball gestern halbiert den Sprungteil, Uebersteuern geht hin und zurueck', async ({ page }) => {
+test('Basketball kommt dazu: Sprungteil und Reihenfolge bleiben, die Karte zaehlt mit', async ({ page }) => {
   await begin(page);
   await openDay(page, 'A');
   const jump = page.locator('.jump-card');
   const full = await jump.locator('.jump-circle').count();
+  const line = await jump.locator('.jump-line').innerText();
   await tab(page, 'Plan');
   await eintragen(page);
-  await tapGameDay(page, /^Montag, 21/);
-  await close(page);
-  await expect(page.locator('.game-card')).toContainText('1-mal in 7 Tagen');
-  await openDay(page, 'A');
-  await expect(jump.getByText('Basketball gestern')).toBeVisible();
-  await expect(jump.locator('.jump-line')).toHaveText(/^Heute \d+ statt \d+ Sprünge\./);
-  const half = await jump.locator('.jump-circle').count();
-  expect(half).toBeLessThan(full);
-  await jump.getByRole('button', { name: 'Doch voller Umfang' }).click();
-  await expect(jump.locator('.jump-circle')).toHaveCount(full);
-  await jump.getByRole('button', { name: 'Doch halber Umfang' }).click();
-  await expect(jump.locator('.jump-circle')).toHaveCount(half);
-});
-
-test('Zweimal Basketball in 7 Tagen: Der zweite Sprungteil entfaellt, laesst sich aber doch machen', async ({ page }) => {
-  await begin(page);
-  await eintragen(page);
   await tapGameDay(page, /^Freitag, 18/);
-  await tapGameDay(page, /^Sonntag, 20/);
-  await expect(page.getByRole('dialog').getByRole('button', { name: /^Sonntag, 20/ })).toBeFocused();
+  await tapGameDay(page, /^Montag, 21/);
+  await tapGameDay(page, /^Dienstag, 22/);
+  await tapGameDay(page, /^Mittwoch, 23/);
+  await expect(page.getByRole('dialog').getByRole('button', { name: /^Mittwoch, 23/ })).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toHaveCount(0);
-  await openDay(page, 'C');
-  const jump = page.locator('.jump-card');
-  await expect(jump).toContainText('Der zweite Sprungteil der Woche entfällt');
-  await expect(jump.getByText('2x Basketball')).toBeVisible();
-  await expect(jump.locator('.jump-circle')).toHaveCount(0);
-  await jump.getByRole('button', { name: 'Trotzdem springen' }).click();
-  expect(await jump.locator('.jump-circle').count()).toBeGreaterThan(0);
-  await jump.getByRole('button', { name: 'Doch weglassen' }).click();
-  await expect(jump.locator('.jump-circle')).toHaveCount(0);
-  await tab(page, 'Sprung');
-  await expect(page.locator('.phase-count')).toHaveText('0 von 8 Sprungeinheiten geschafft, 1 durch Basketball ersetzt');
-});
-
-test('Basketball morgen: Oberkoerper zuerst; danach fragt die App, ob gespielt wurde', async ({ page }) => {
-  await begin(page);
   await eintragen(page);
-  await tapGameDay(page, /^Mittwoch, 23/);
   await close(page);
+  await expect(page.locator('.game-card')).toContainText('3-mal in 7 Tagen');
   await expect(page.locator('.game-card')).toContainText('Geplant: Mittwoch');
-  await expect(page.locator('.next-day')).toContainText('Tag B');
-  await expect(page.getByText('Oberkörper zuerst, weil morgen Basketball ansteht.')).toBeVisible();
+  await expect(page.locator('.next-day')).toContainText('Tag A');
+  for (const day of ['A', 'C']) {
+    await openDay(page, day);
+    await expect(jump.locator('.jump-line')).toHaveText(day === 'A' ? line : /^\d+ Sprünge\./);
+    await expect(jump.getByRole('button', { name: /Umfang|springen/ })).toHaveCount(0);
+    if (day === 'A') await expect(jump.locator('.jump-circle')).toHaveCount(full);
+    await tab(page, 'Plan');
+  }
 
   await page.clock.setFixedTime(new Date('2026-12-24T09:00:00'));
   await page.reload();
   await expect(page.locator('.game-card')).toContainText('Am Mittwoch gespielt?');
-  await expect(page.locator('.next-day')).toContainText('Tag A');
   await page.locator('.game-card').getByRole('button', { name: 'Ja' }).click();
-  await expect(page.locator('.game-card')).toContainText('1-mal in 7 Tagen');
-  await openDay(page, 'A');
-  await expect(page.locator('.jump-card').getByText('Basketball gestern')).toBeVisible();
+  await expect(page.locator('.game-card')).toContainText('4-mal in 7 Tagen');
 });
 
 test('Kurzfassung: hoechstens 45 Minuten, der Rest ist freiwillig; Training geschafft', async ({ page }) => {

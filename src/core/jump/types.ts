@@ -49,7 +49,8 @@ export interface JumpItem {
 }
 
 /**
- * full = alles, half = halber Umfang wegen Basketball, replaced = entfaellt, Basketball hat den Reiz ersetzt.
+ * full = alles. half und replaced vergibt die App nicht mehr (frueher: wegen Basketball gekuerzt oder entfallen);
+ * gespeicherte Einheiten behalten sie.
  */
 export type JumpMode = 'full' | 'half' | 'replaced';
 
@@ -65,7 +66,7 @@ export interface JumpRecord {
   done: Record<string, number>;
   /** Vor dem letzten Satz beendet (Spruenge wurden langsamer) oder alles geschafft. */
   finished: boolean;
-  /** Umfang von Hand gewaehlt: Basketball aendert ihn nicht mehr. */
+  /** Umfang von Hand gewaehlt. */
   chosen?: boolean;
 }
 

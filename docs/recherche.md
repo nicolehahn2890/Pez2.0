@@ -108,4 +108,4 @@ Diese Frage wurde am 22.12.2026 noch einmal eigens geprüft, vor allem mit Arbei
 2. Sprünge immer zuerst und ausgeruht, zweimal pro Woche, 24 bis 34 je Einheit (erlaubt sind im Plan höchstens 40).
 3. Eine schwere Beinübung (Kniebeuge empfohlen), eine einbeinige und eine für den Quadrizeps pro Woche. Klassisches Kreuzheben ohne Empfehlung.
 4. Fortschritt beim Springen ohne Zentimeter: Liste "Am Korb", geschaffte Sprungeinheiten, Kraft in der Beinübung von Tag A.
-5. Basketball zählt als Sprungbelastung [P].
+5. Basketball kürzt den Plan nicht [P]: Es läuft hier als Ausdauer nebenher und kommt zum Training dazu (Wunsch). Die Abbruchregel des Sprungteils bleibt der Schutz vor müden Sprüngen.

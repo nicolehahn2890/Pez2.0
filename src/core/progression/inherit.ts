@@ -15,9 +15,9 @@ export function inheritExercise(index: EntryIndex, q: { cycle: number; week: num
   return undefined;
 }
 
-/** Zusatzsaetze erben nur von der direkten Vorwoche. */
+/** Zusatzsaetze erben nur von der direkten Vorwoche. Ein abgewaehlter Satz gilt nur fuer die eine Woche. */
 export function inheritExtraSets(index: EntryIndex, q: { cycle: number; week: number; slotId: string }): number {
-  return getEntry(index, q.cycle, q.week - 1, q.slotId)?.extraSets ?? 0;
+  return Math.max(0, getEntry(index, q.cycle, q.week - 1, q.slotId)?.extraSets ?? 0);
 }
 
 /** Neuer Eintrag mit dem Kontext der Plan-Zeile (Kategorie, Bereich, Basis-Saetze stehen im Eintrag). */

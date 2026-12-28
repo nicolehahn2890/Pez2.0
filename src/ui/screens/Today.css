@@ -34,13 +34,6 @@
   font-weight: 500;
 }
 
-.next-because {
-  margin-top: 6px;
-  font-size: var(--fs-label);
-  line-height: 18px;
-  font-weight: 600;
-}
-
 .today > .btn-large {
   margin-top: var(--gap-block);
 }

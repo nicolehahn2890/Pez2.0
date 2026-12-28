@@ -1,6 +1,5 @@
 // Abgeleitete Daten fuer die Oberflaeche: Plaene je Wochenart, Uebungen, Kontext fuer den Steigerungs-Kern,
 // Sprungteil eines Tages. Wird bei jeder Datenaenderung neu gebaut (unveraenderlich).
-import { jumpAdvice, type JumpAdvice } from '../../core/jump/basketball';
 import { countJumps, jumpItems, jumpStarted } from '../../core/jump/jump';
 import type { JumpItem, JumpMode, JumpRecord } from '../../core/jump/types';
 import { buildPlan } from '../../core/plan/buildPlan';
@@ -9,7 +8,7 @@ import { DAY_COUNTS, type CategoryId, type DaysPerWeek, type Exercise, type Jump
 import { roundMinutes, sessionMinutes } from '../../core/plan/validate';
 import { carryOver } from '../../core/progression/cycle';
 import { indexEntries, type EntryIndex } from '../../core/progression/entries';
-import { dayProgress, isBefore, latestWeek, type DayProgress, type Position } from '../../core/progression/position';
+import { dayProgress, latestWeek, type DayProgress, type Position } from '../../core/progression/position';
 import { rowState, type RowContext } from '../../core/progression/state';
 import { weekDays } from '../../core/progression/week';
 import type { StoredData } from '../../storage/interface';
@@ -73,23 +72,19 @@ export interface DayJump {
   /** Spruenge heute und bei vollem Umfang. */
   jumps: number;
   fullJumps: number;
-  /** Was Basketball fuer den Tag dieser Einheit bedeutet. */
-  advice: JumpAdvice;
 }
 
 /**
- * Umfang einer Sprungeinheit. Er folgt Basketball, bis der erste Satz steht, der Tag vorbei ist oder jemand ihn von
- * Hand waehlt; danach bleibt er, wie er war. In Wochen vor der juengsten zaehlt Basketball von heute nicht.
+ * Umfang einer Sprungeinheit: immer voll, Basketball aendert daran nichts. Nur Einheiten, die frueher halb oder als
+ * ersetzt gespeichert wurden, bleiben, wie sie waren.
  */
 export function jumpFor(model: AppModel, pos: Position, unit: JumpUnit, today: string): DayJump {
   const inWeek = model.data.jumps.filter((r) => r.cycle === pos.cycle && r.week === pos.week);
   const record = inWeek.find((r) => r.unit === unit);
-  const past = !record && isBefore(pos, model.latest);
-  const advice = jumpAdvice(past ? [] : model.data.games, record?.date ?? today, unit, inWeek);
   const fixed = !!record && (jumpStarted(record) || record.date !== today || !!record.chosen);
-  const mode = fixed ? record.mode : advice.mode;
+  const mode = fixed ? record.mode : 'full';
   const items = jumpItems(jumpData, pos.week, unit, mode);
-  return { unit, record, mode, items, jumps: countJumps(items), fullJumps: countJumps(jumpItems(jumpData, pos.week, unit, 'full')), advice };
+  return { unit, record, mode, items, jumps: countJumps(items), fullJumps: countJumps(jumpItems(jumpData, pos.week, unit, 'full')) };
 }
 
 export const jumpOfDay = (model: AppModel, pos: Position, day: PlanDay, today: string): DayJump | null => (day.jump ? jumpFor(model, pos, day.jump, today) : null);

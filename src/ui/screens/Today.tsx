@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import type { Awards } from '../../core/awards/awards';
 import { addDays } from '../../core/jump/dates';
-import { suggestDay, unconfirmed } from '../../core/jump/basketball';
+import { unconfirmed } from '../../core/jump/basketball';
 import { planData } from '../../core/plan/data';
 import type { DaysPerWeek } from '../../core/plan/types';
 import { followingWeek, type Position } from '../../core/progression/position';
@@ -72,9 +72,7 @@ export function Today({ model, pos, today, openDay, onOpenDay, onGoToWeek, restE
   const ctx = rowContext(model, pos);
   const progress = plan.dayPlans.map((d) => progressOf(model, ctx, d, pos, today));
   // Erst Tage, die noch nicht begonnen sind; sind alle begonnen, der erste unvollstaendige
-  const fresh = suggestDay(plan.dayPlans, (i) => !progress[i]?.started, model.data.games, today);
-  const suggestion = fresh.index !== null ? fresh : suggestDay(plan.dayPlans, (i) => !progress[i]?.complete, [], today);
-  const next = suggestion.index === null ? undefined : plan.dayPlans[suggestion.index];
+  const next = plan.dayPlans.find((d) => !progress[d.index]?.started) ?? plan.dayPlans.find((d) => !progress[d.index]?.complete);
   const nextProgress = next && progress[next.index];
   const stats = weekStats(ctx, plan.dayPlans, pos);
   const following = followingWeek(rules, pos);
@@ -105,7 +103,6 @@ export function Today({ model, pos, today, openDay, onOpenDay, onGoToWeek, restE
                 {fmt(t.dayTitle, { letter: next.letter, name: next.name })}
               </h1>
               <p className="next-meta">{fmt(nextProgress.jump ? t.metaJump : t.meta, { n: nextProgress.total, min: dayMinutes(model, ctx, next, pos, today) })}</p>
-              {suggestion.because && <p className="next-because">{suggestion.because === 'today' ? t.upperToday : t.upperTomorrow}</p>}
             </div>
           </section>
           <button type="button" className="btn btn-primary btn-large btn-block" onClick={() => start(next.index)}>

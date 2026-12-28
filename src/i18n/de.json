@@ -40,8 +40,6 @@
     "metaJump": "Sprungteil und {n} Kraftübungen, ca. {min} Min.",
     "start": "Training starten",
     "resume": "Weiter trainieren",
-    "upperToday": "Oberkörper zuerst, weil heute Basketball ansteht.",
-    "upperTomorrow": "Oberkörper zuerst, weil morgen Basketball ansteht.",
     "weekDone": "Woche {week} geschafft",
     "weekDoneText": "{improved} von {total} Übungen gesteigert.",
     "weekDonePlain": "Alle Trainingstage sind eingetragen.",
@@ -61,7 +59,7 @@
   "basketball": {
     "title": "Basketball",
     "ask": "Basketball gespielt?",
-    "askText": "Der Plan passt sich an.",
+    "askText": "Zur Übersicht, dein Training bleibt gleich.",
     "count": "{n}-mal in 7 Tagen",
     "next": "Geplant: {day}",
     "enter": "Eintragen",
@@ -73,13 +71,10 @@
     "past": "Letzte 7 Tage",
     "future": "Nächste 7 Tage",
     "today": "heute",
-    "rules": "Heute oder gestern gespielt: halber Sprungteil. Zweimal oder öfter in 7 Tagen: Der zweite Sprungteil der Woche entfällt. Morgen geplant: Oberkörper zuerst."
+    "rules": "Basketball kommt zum Training dazu. Am Plan ändert sich dadurch nichts."
   },
   "jump": {
     "title": "Sprung zuerst",
-    "badgeToday": "Basketball heute",
-    "badgeYesterday": "Basketball gestern",
-    "badgeOften": "{n}x Basketball",
     "full": "{n} Sprünge.",
     "half": "Heute {n} statt {full} Sprünge.",
     "replaced": "Der zweite Sprungteil der Woche entfällt: Basketball hat deine Beine schon genug gefordert.",
@@ -88,9 +83,7 @@
     "setAria": "{name}, Satz {n}",
     "warmup": "Aufwärmen",
     "more": "Doch voller Umfang",
-    "less": "Doch halber Umfang",
     "anyway": "Trotzdem springen",
-    "skip": "Doch weglassen",
     "finish": "Fertig für heute",
     "finished": "Sprungteil fertig.",
     "reopen": "Wieder öffnen",

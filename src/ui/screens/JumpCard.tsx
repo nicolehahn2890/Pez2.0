@@ -3,7 +3,6 @@ import { jumpData } from '../../core/plan/data';
 import { phaseOf } from '../../core/jump/jump';
 import type { Position } from '../../core/progression/position';
 import { fmt, mmss, text } from '../../i18n';
-import { Ball } from '../components/Ball';
 import { Check } from '../components/Check';
 import { Chevron } from '../components/Chevron';
 import { finishJump, setJumpMode, tapJump } from '../state/actions';
@@ -17,30 +16,19 @@ interface Props {
   onRest: (seconds: number) => void;
 }
 
-/** Sprungteil am Anfang von Tag A und C: Umfang nach Basketball, Saetze zum Antippen, eine Pause, Abbruchregel. */
+/** Sprungteil am Anfang von Tag A und C: immer voller Umfang (frueher gespeicherte halbe oder ersetzte Einheiten bleiben), Saetze zum Antippen, eine Pause, Abbruchregel. */
 export function JumpCard({ model, pos, jump, today, onRest }: Props) {
   const t = text.jump;
   const [tip, setTip] = useState<string | null>(null);
-  const { mode, items, advice, record } = jump;
+  const { mode, items, record } = jump;
   const { cue } = phaseOf(jumpData, pos.week).phase;
-  const badge = advice.reason === 'today' ? t.badgeToday : advice.reason === 'yesterday' ? t.badgeYesterday : advice.reason === 'often' ? fmt(t.badgeOften, { n: advice.games }) : null;
   const choose = (next: DayJump['mode']) => setJumpMode(model, pos, jump, next, today);
-  // Zurueck zum Rat der App, wenn von Hand mehr gewaehlt wurde
-  const undo = record?.chosen && advice.mode !== mode ? advice.mode : null;
 
   return (
     <section className="card jump-card" aria-labelledby="jump-title">
-      <div className="row-between">
-        <h4 id="jump-title" className="card-title">
-          {t.title}
-        </h4>
-        {badge && (
-          <span className="pill pill-ball">
-            <Ball size={14} />
-            {badge}
-          </span>
-        )}
-      </div>
+      <h4 id="jump-title" className="card-title">
+        {t.title}
+      </h4>
       <p className="jump-line">{mode === 'replaced' ? t.replaced : `${fmt(jump.jumps < jump.fullJumps ? t.half : t.full, { n: jump.jumps, full: jump.fullJumps })} ${cue}`}</p>
 
       {items.length > 0 && (
@@ -106,7 +94,7 @@ export function JumpCard({ model, pos, jump, today, onRest }: Props) {
               </button>
             </>
           ))}
-        {!record?.finished && mode === 'half' && !undo && (
+        {!record?.finished && mode === 'half' && (
           <button type="button" className="btn-quiet" onClick={() => choose('full')}>
             {t.more}
           </button>
@@ -114,11 +102,6 @@ export function JumpCard({ model, pos, jump, today, onRest }: Props) {
         {mode === 'replaced' && (
           <button type="button" className="btn btn-small" onClick={() => choose('half')}>
             {t.anyway}
-          </button>
-        )}
-        {!record?.finished && undo && (
-          <button type="button" className="btn-quiet" onClick={() => choose(undo)}>
-            {undo === 'replaced' ? t.skip : undo === 'half' ? t.less : t.more}
           </button>
         )}
       </div>

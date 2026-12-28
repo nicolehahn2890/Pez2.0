@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { jumpData, planData } from '../plan/data';
-import { jumpAdvice, suggestDay, toggleGame, unconfirmed } from './basketball';
+import { toggleGame, unconfirmed } from './basketball';
 import { addDays, isoDate } from './dates';
 import { countJumps, jumpItems, phaseOf, phaseUnits, tapSet, validateJump } from './jump';
 import type { Game, JumpRecord } from './types';
@@ -69,50 +69,6 @@ describe('Sprungteil', () => {
 });
 
 describe('Basketball', () => {
-  it('nicht gespielt: voll', () => {
-    expect(jumpAdvice([], TODAY, 1, [])).toEqual({ mode: 'full', reason: null, games: 0 });
-    expect(jumpAdvice(played('2026-12-20'), TODAY, 1, []).mode).toBe('full');
-  });
-
-  it('heute oder gestern gespielt: halb', () => {
-    expect(jumpAdvice(played(TODAY), TODAY, 1, [])).toMatchObject({ mode: 'half', reason: 'today' });
-    expect(jumpAdvice(played('2026-12-21'), TODAY, 1, [])).toMatchObject({ mode: 'half', reason: 'yesterday' });
-    expect(jumpAdvice(planned(TODAY), TODAY, 1, [])).toMatchObject({ mode: 'half', reason: 'today' });
-  });
-
-  it('zweimal in den letzten 7 Tagen: der zweite Sprungteil der Woche entfaellt, der erste nicht', () => {
-    const games = played('2026-12-16', '2026-12-19');
-    expect(jumpAdvice(games, TODAY, 1, []).mode).toBe('full');
-    expect(jumpAdvice(games, TODAY, 2, [record(3, 1, { finished: true })])).toEqual({ mode: 'replaced', reason: 'often', games: 2 });
-    // acht Tage her zaehlt nicht mehr
-    expect(jumpAdvice(played('2026-12-14', '2026-12-19'), TODAY, 2, []).mode).toBe('full');
-  });
-
-  it('Reihenfolge der Tage egal: hoechstens eine Einheit der Woche entfaellt', () => {
-    const games = played('2026-12-16', '2026-12-19');
-    // Tag C zuerst gemacht: dann ist Tag A der zweite Sprungteil
-    expect(jumpAdvice(games, TODAY, 1, [record(3, 2, { finished: true })]).mode).toBe('replaced');
-    // Tag C ist schon entfallen: Tag A bleibt
-    expect(jumpAdvice(games, TODAY, 1, [record(3, 2, { mode: 'replaced' })]).mode).toBe('full');
-  });
-
-  it('kuenftige Termine zaehlen nicht fuer den Umfang', () => {
-    expect(jumpAdvice(planned('2026-12-23', '2026-12-24'), TODAY, 2, []).mode).toBe('full');
-  });
-
-  it('morgen geplant: Oberkoerper-Tag vorschlagen, solange einer offen ist', () => {
-    const days = [{ index: 0, jump: 1 as const }, { index: 1 }, { index: 2, jump: 2 as const }, { index: 3 }];
-    const all = () => true;
-    expect(suggestDay(days, all, [], TODAY)).toEqual({ index: 0, because: null });
-    expect(suggestDay(days, all, planned('2026-12-23'), TODAY)).toEqual({ index: 1, because: 'tomorrow' });
-    expect(suggestDay(days, (i) => i !== 1, planned('2026-12-23'), TODAY)).toEqual({ index: 3, because: 'tomorrow' });
-    expect(suggestDay(days, (i) => i === 2, planned('2026-12-23'), TODAY)).toEqual({ index: 2, because: null });
-    expect(suggestDay(days, all, planned(TODAY), TODAY)).toEqual({ index: 1, because: 'today' });
-    // heute schon gespielt: kein Umstellen, der Sprungteil wird halb
-    expect(suggestDay(days, all, played(TODAY), TODAY)).toEqual({ index: 0, because: null });
-    expect(suggestDay(days, () => false, [], TODAY)).toEqual({ index: null, because: null });
-  });
-
   it('eintragen, planen, zuruecknehmen, nachfragen', () => {
     expect(toggleGame([], TODAY, TODAY)).toEqual({ date: TODAY, planned: false });
     expect(toggleGame([], '2026-12-23', TODAY)).toEqual({ date: '2026-12-23', planned: true });

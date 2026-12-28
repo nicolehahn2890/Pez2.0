@@ -42,7 +42,7 @@ function fixWeek(model: AppModel, pos: Position): void {
 
 /**
  * Speichert den Eintrag. An einem Sprungtag steht mit dem ersten Wert auch der Umfang des Sprungteils fest; wer nur
- * vorab Uebungen auswaehlt, legt ihn noch nicht fest (Basketball kann noch dazwischenkommen).
+ * vorab Uebungen auswaehlt, legt ihn noch nicht fest.
  */
 export function saveEntry(model: AppModel, entry: Entry, today: string): void {
   const pos = { cycle: entry.cycle, week: entry.week };
@@ -106,7 +106,7 @@ function saveJump(model: AppModel, pos: Position, record: JumpRecord): void {
   void store.putJump(record);
 }
 
-/** Satz antippen. Der Tag der Einheit bleibt der erste Eintrag, damit der Grund (Basketball gestern) stimmt. */
+/** Satz antippen. Der Tag der Einheit bleibt der erste Eintrag. */
 export function tapJump(model: AppModel, pos: Position, jump: DayJump, exerciseId: string, index: number, today: string): void {
   saveJump(model, pos, tapSet(recordOf(pos, jump, jump.record?.date ?? today), jump.items, exerciseId, index));
 }

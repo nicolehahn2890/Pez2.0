@@ -108,13 +108,11 @@ Abbruchregel: Werden die Sprünge spürbar langsamer oder die Landungen lauter, 
 
 Fortschritt ohne Zentimeter: Liste "Am Korb" (Netz, Brett, Ring berühren, Ring greifen, Dunk), geschaffte Sprungeinheiten, Kraft in der Beinübung von Tag A (am besten eine Kniebeuge).
 
-## Basketball (Praxisregeln)
+## Basketball
 
-- Heute oder gestern gespielt: halber Sprungteil.
-- Zweimal oder öfter in den letzten 7 Tagen gespielt: Der zweite Sprungteil der Woche entfällt.
-- Morgen geplant: Die App schlägt einen Oberkörper-Tag vor.
-- Nicht gespielt: voller Sprungteil.
-- Der Vorschlag lässt sich beim Sprungteil von Hand ändern (voller oder halber Umfang, trotzdem springen).
+Basketball läuft hier als Ausdauer nebenher, nicht als Wettkampf. Es kommt deshalb zum Training dazu: Der Sprungteil bleibt voll, und die Reihenfolge der Tage ändert sich nicht. Eingetragen wird es trotzdem, als Übersicht (Spiele in den letzten 7 Tagen, geplante Termine) und für Punkte und Abzeichen.
+
+Wer sich nach dem Spielen müde fühlt, hält sich an die Abbruchregel des Sprungteils.
 
 ## Punkte und Ränge
 

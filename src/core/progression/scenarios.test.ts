@@ -203,6 +203,13 @@ describe('Zusatzsatz nach Stillstand', () => {
     expect(rowState(context(data), rowOf(S), at(1, 2)).extraSets).toBe(1);
     expect(rowState(context(data), rowOf(S), at(1, 3)).extraSets).toBe(0);
   });
+
+  it('ein abgewaehlter Satz gilt nur fuer diese Woche; einer bleibt immer', () => {
+    const data = [entry(1, 1, S, EX, '12', [13, 13], { extraSets: -1 })];
+    expect(rowState(context(data), rowOf(S), at(1, 1)).totalSets).toBe(rowOf(S).sets - 1);
+    expect(rowState(context(data), rowOf(S), at(1, 2))).toMatchObject({ extraSets: 0, totalSets: rowOf(S).sets });
+    expect(rowState(context([entry(1, 1, S, EX, '12', [], { extraSets: -9 })]), rowOf(S), at(1, 1)).totalSets).toBe(1);
+  });
 });
 
 describe('Woche und Tag', () => {
