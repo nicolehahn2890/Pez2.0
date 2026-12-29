@@ -25,7 +25,7 @@ npm run lighthouse # Barrierefreiheit und Best Practices mindestens 0,95
 - `src/i18n/de.json`: alle Texte der Oberfläche.
 - `tests/e2e/app.spec.ts`: Browser-Tests in zwei iPhone-Breiten. Jeder Push auf `main` läuft durch Lint, Typen, Tests, Browser-Tests und Lighthouse; nur wenn alles grün ist, geht er online.
 - `src/ui/theme/tokens.css`: einzige Stelle mit Farbwerten, Schriftgrößen und Radien; Komponenten nutzen `var(--...)` (ein Test prüft das). Was welche Farbe und welcher Knopf bedeutet: `docs/design.md`.
-- `art/pez-original.webp`: Fischmotiv. `node scripts/make-art.mjs` erzeugt daraus Bilder und App-Icons.
+- `art/pez-original.webp`: Fischmotiv, `art/pez-gesichter.webp`: zwölf Gesichter. `node scripts/make-art.mjs` erzeugt daraus Bilder, App-Icons und die einzelnen Gesichter (`src/ui/brand/gesichter/`). Welches Gesicht bei „Training geschafft“ und „Woche geschafft“ erscheint, regelt `src/ui/brand/faces.ts` (nach Anteil gesteigerter Übungen, innerhalb der Gruppe abwechselnd).
 
 ## Feste Regeln
 

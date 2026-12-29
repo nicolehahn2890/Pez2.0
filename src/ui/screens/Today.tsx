@@ -14,6 +14,7 @@ import { Ball } from '../components/Ball';
 import { Check } from '../components/Check';
 import { Chevron } from '../components/Chevron';
 import { DaysChoice } from '../components/DaysChoice';
+import { faceFor } from '../brand/faces';
 import { FishMoment } from '../components/FishMoment';
 import { GameSheet } from '../components/GameSheet';
 import { RankRing } from '../components/RankRing';
@@ -112,6 +113,7 @@ export function Today({ model, pos, today, openDay, onOpenDay, onGoToWeek, restE
       ) : (
         <FishMoment
           title={fmt(t.weekDone, { week })}
+          face={faceFor(stats.improved, stats.total, cycle * 7 + week)}
           action={
             <button type="button" className="btn btn-primary btn-large btn-block" onClick={() => onGoToWeek(following)}>
               {followingLabel}

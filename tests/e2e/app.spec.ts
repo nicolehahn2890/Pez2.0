@@ -547,6 +547,10 @@ test('Kurzfassung: hoechstens 45 Minuten, der Rest ist freiwillig; Training gesc
   await fillDay(page, '20', '10');
   await expect(page.locator('.day-panel .fish-moment')).toContainText('Das sind 30 Punkte.');
   await expect(page.getByRole('heading', { name: 'Training geschafft' })).toBeVisible();
+  // Woche 1 ohne Vergleich: eines der freigestellten Gesichter, und das Bild ist geladen
+  const face = page.locator('.day-panel .fish-moment img.fish-face');
+  await expect(face).toBeVisible();
+  expect(await face.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
   await page.getByRole('button', { name: 'Normal' }).click();
   await expect(page.getByRole('heading', { name: 'Training geschafft' })).toHaveCount(0);
 });

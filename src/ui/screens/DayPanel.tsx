@@ -6,6 +6,7 @@ import type { Position } from '../../core/progression/position';
 import { rowState, weekStats } from '../../core/progression/state';
 import { fmt, text } from '../../i18n';
 import { Chevron } from '../components/Chevron';
+import { faceFor } from '../brand/faces';
 import { FishMoment } from '../components/FishMoment';
 import { setShort } from '../state/actions';
 import { dayMinutes, isShortDay, jumpOfDay, progressOf, rowContext, type AppModel } from '../state/model';
@@ -95,7 +96,7 @@ export function DayPanel({ model, pos, day, today, onRest, onClose }: Props) {
       <ol className="exercise-list">{day.rows.filter((r) => !rest.includes(r)).map(card)}</ol>
 
       {progress.complete && (
-        <FishMoment title={t.dayDone} level="h4">
+        <FishMoment title={t.dayDone} level="h4" face={faceFor(stats.improved, stats.total, pos.cycle * 100 + pos.week * 10 + day.index)}>
           {stats.total > 0 ? fmt(t.dayDoneImproved, { improved: stats.improved, total: stats.total }) : fmt(t.dayDoneText, { done: progress.done, total: progress.total })} {fmt(text.awards.dayPoints, { n: points })}
         </FishMoment>
       )}

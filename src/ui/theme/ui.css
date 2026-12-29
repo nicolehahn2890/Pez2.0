@@ -363,6 +363,10 @@
 
 .fish-moment img {
   flex-shrink: 0;
+}
+
+/* Rahmen nur um den Kopf; ein freigestelltes Gesicht (.fish-face) steht frei auf der Karte */
+.fish-moment img:not(.fish-face) {
   border: var(--border-w) solid var(--ink);
   border-radius: var(--r-md);
 }
