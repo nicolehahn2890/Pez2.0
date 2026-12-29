@@ -7,10 +7,12 @@ import kuss from './gesichter/kuss.webp';
 import lachen from './gesichter/lachen.webp';
 import staunen from './gesichter/staunen.webp';
 import verliebt from './gesichter/verliebt.webp';
+import weinen from './gesichter/weinen.webp';
+import wuetend from './gesichter/wuetend.webp';
 import zwinkern from './gesichter/zwinkern.webp';
 
-/** Gesichter des Fischs fuer gute Nachrichten. „weinen“ und „wuetend“ liegen als Bild bereit, passen aber zu keinem Erfolg. */
-export const faces = { bruellen, cool, frech, genervt, gruebeln, kuss, lachen, staunen, verliebt, zwinkern };
+/** Gesichter des Fischs neben einer Nachricht zum Training. */
+export const faces = { bruellen, cool, frech, genervt, gruebeln, kuss, lachen, staunen, verliebt, weinen, wuetend, zwinkern };
 export type Face = keyof typeof faces;
 
 /** Welche Gesichter zu welchem Ergebnis passen; innerhalb einer Gruppe wird abgewechselt. */
@@ -19,7 +21,7 @@ export const moods: Record<'plain' | 'all' | 'most' | 'some' | 'none', Face[]> =
   all: ['verliebt', 'bruellen', 'staunen', 'lachen'],
   most: ['cool', 'lachen', 'zwinkern'],
   some: ['zwinkern', 'kuss', 'frech'],
-  none: ['gruebeln', 'genervt'],
+  none: ['weinen', 'wuetend', 'gruebeln', 'genervt'],
 };
 
 /**
