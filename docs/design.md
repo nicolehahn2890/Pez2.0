@@ -27,6 +27,7 @@ Text ist Tinte (`--ink`), Nebentext auf Creme abgestuft (`--text-soft`, `--text-
 ## Form
 
 - Rahmen `--border-w`, Radien nach Größe: Balken 8, Felder 10, Bilder und Aufklapper 12, Listenkarten und Reiter 14, große Karten 16, Fenster 20, Knöpfe rund.
+- Fisch-Gesichter (freigestellt, ohne Rahmen) stehen nur neben „Training geschafft“ und „Woche geschafft“. Welches erscheint, hängt vom Anteil gesteigerter Übungen ab (`src/ui/brand/faces.ts`): alle gesteigert = verliebt, brüllen, staunen, lachen; nichts gesteigert = weinen, wütend, grübeln, genervt. Überall sonst bleibt der Kopf im Rahmen.
 - Schatten heißt „kann man drücken“ oder „eigene Karte“. Gesperrte Knöpfe sind flach und blass.
 - Abstand in Listen `--gap-list`, zwischen großen Karten `--gap-block`.
 
